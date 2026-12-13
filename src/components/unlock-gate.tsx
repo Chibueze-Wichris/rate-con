@@ -66,9 +66,9 @@ export function UnlockGate({ atRisk, recoverable, held }: Props) {
         <h3>You have seen three of ten evidence packets.</h3>
         <p>
           The remaining seven carry <strong>{atRisk} at risk</strong> — {recoverable} of it recoverable and {held}{' '}
-          held — including the duplicate submission, the fuel surcharge on an all-in rate and three charges that
-          cannot be settled from the paperwork. Add an email and they open immediately, with every dispute draft
-          attached.
+          held — including a TONU billed on a load that delivered, a fuel surcharge on an all-in rate, an early
+          arrival the carrier billed from the wrong end of the clock, and three charges the paperwork cannot settle
+          either way. Add an email and they open immediately, with every dispute draft attached.
         </p>
         <p className="form-note" style={{ marginTop: 12 }}>
           One email, used to send you the audit. No sequence, no sales call unless you ask for one.
