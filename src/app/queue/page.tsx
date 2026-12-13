@@ -2,10 +2,9 @@ import Link from 'next/link';
 
 import { Footer, Nav, VerdictChip } from '@/components/chrome';
 import { requireAccess } from '@/lib/auth/guards';
-import { listCards, type CardStatus } from '@/lib/cards';
+import { listCards, listWatchNotes, type CardStatus } from '@/lib/cards';
 import { cents, formatUsd } from '@/lib/money';
 import { missingIntegrations, pipelineReady } from '@/lib/integrations';
-import { listWatchNotes } from '@/lib/cards';
 
 export const metadata = { title: 'Card queue · MarginGuard' };
 
@@ -19,10 +18,6 @@ const STATUS_LABEL: Record<CardStatus, string> = {
 
 export default async function QueuePage() {
   const viewer = await requireAccess('/queue');
-  if (viewer.user.role !== 'admin') {
-    // The seed runs once; nothing else to do here.
-  }
-
   const cards = await listCards(viewer.user.id);
   const notes = await listWatchNotes(viewer.user.id);
   const open = cards.filter((card) => card.status === 'open');
