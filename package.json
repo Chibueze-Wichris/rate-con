@@ -9,15 +9,20 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "eval": "tsx evals/run-eval.ts",
-    "docs": "python3 scripts/generate_documents.py"
+    "docs": "python3 scripts/generate_documents.py",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "seed": "tsx scripts/seed-demo.ts",
+    "smoke": "tsx scripts/smoke.ts"
   },
   "dependencies": {
     "next": "^16.5.1",
+    "pg": "^8.13.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "22.15.3",
+    "@types/pg": "^8.11.11",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
     "tsx": "4.19.4",

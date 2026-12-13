@@ -1,8 +1,17 @@
 import Link from 'next/link';
 
+import { getViewer } from '@/lib/auth/guards';
 import type { LoadVerdict } from '@/lib/domain';
 
-export function Nav() {
+export async function Nav({ active }: { active?: string }) {
+  const viewer = await getViewer();
+
+  const link = (href: string, text: string) => (
+    <Link href={href} style={active === href ? { color: 'var(--ink)', fontWeight: 600 } : undefined}>
+      {text}
+    </Link>
+  );
+
   return (
     <header className="nav">
       <div className="nav-inner">
@@ -13,12 +22,31 @@ export function Nav() {
           MarginGuard
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          <Link href="/audit">Sample audit</Link>
-          <Link href="/method">The rules</Link>
-          <Link href="/#pricing">Pricing</Link>
-          <Link href="/audit" className="btn btn-primary btn-sm">
-            Run the free audit
-          </Link>
+          {viewer ? (
+            <>
+              {link('/queue', 'Queue')}
+              {link('/watch', 'Watch notes')}
+              {link('/inbox', 'Inbox')}
+              {link('/setup', 'Setup')}
+              {link('/account', 'Account')}
+            </>
+          ) : (
+            <>
+              {link('/pricing', 'Pricing')}
+              {link('/method', 'The rules')}
+              <Link href="/login" className="btn btn-ghost btn-sm">
+                Sign in
+              </Link>
+              <Link href="/signup" className="btn btn-accent btn-sm">
+                Start at $299/mo
+              </Link>
+            </>
+          )}
+          {viewer && (
+            <Link href="/account" className="btn btn-ghost btn-sm">
+              {viewer.user.email.split('@')[0]}
+            </Link>
+          )}
         </nav>
       </div>
     </header>
@@ -33,20 +61,20 @@ export function Footer() {
           <div>
             <strong style={{ color: 'var(--ink)' }}>MarginGuard</strong>
             <div className="small" style={{ marginTop: 4 }}>
-              Three-way match for carrier invoices.
+              The inbox watcher for carrier invoices.
             </div>
           </div>
           <div className="small" style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
-            <Link href="/audit">Sample audit</Link>
+            <Link href="/pricing">Pricing</Link>
             <Link href="/method">The rules</Link>
-            <Link href="/#pricing">Pricing</Link>
-            <Link href="/#faq">Questions</Link>
+            <Link href="/setup">Setup</Link>
+            <Link href="/login">Sign in</Link>
           </div>
         </div>
         <p className="fine">
-          Built as a lead magnet for a freight billing product. The brokerage, carriers, facilities and documents
-          in the sample audit are fictional; the arithmetic, the clause language and the dispute letters are real.
-          Nothing in this app is sent to a carrier automatically, and no document is processed by a language model.
+          Every figure is computed deterministically from the rate confirmation, the invoice and the POD. Drafts
+          are never sent automatically — a person sends them. The brokerage, carriers and sample documents in this
+          app are fictional; the arithmetic, clause language and letters are real.
         </p>
       </div>
     </footer>
@@ -72,4 +100,21 @@ export function StatusChip({ status }: { status: 'approve' | 'shortPay' | 'dispu
   } as const;
   const entry = map[status];
   return <span className={`chip ${entry.className}`}>{entry.label}</span>;
+}
+
+export function Notice({
+  tone = 'info',
+  title,
+  children,
+}: {
+  tone?: 'info' | 'error' | 'ok' | 'warn';
+  title: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={`notice notice-${tone}`}>
+      <strong>{title}</strong>
+      {children ? <div style={{ marginTop: 4 }}>{children}</div> : null}
+    </div>
+  );
 }

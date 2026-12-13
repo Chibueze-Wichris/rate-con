@@ -41,6 +41,3 @@ export function auditLoad(loadNumber: string): LoadAudit | undefined {
 export function findLoad(loadNumber: string): CorpusLoad | undefined {
   return CORPUS.find((candidate) => candidate.loadNumber === loadNumber);
 }
-
-/** The three loads whose full evidence packet is shown before the email gate. */
-export const FREE_PREVIEW_LOADS = ['MG-4472', 'MG-4473', 'MG-4475'] as const;

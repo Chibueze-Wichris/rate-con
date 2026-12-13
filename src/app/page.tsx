@@ -2,121 +2,116 @@ import Link from 'next/link';
 
 import { Footer, Nav } from '@/components/chrome';
 import { auditCorpus } from '@/lib/corpus';
+import { GUARANTEE, PLANS, dollars } from '@/lib/billing/plans';
 import { formatUsd } from '@/lib/money';
-import { atRiskOf, findingLabel, summarise } from '@/lib/summary';
+import { summarise } from '@/lib/summary';
 
 export default function Home() {
-  const audits = auditCorpus();
-  const summary = summarise(audits);
-
-  const findings = audits
-    .flatMap((audit) =>
-      audit.lines
-        .filter((line) => line.status !== 'approve')
-        .map((line) => ({ audit, line, atRisk: atRiskOf(line) })),
-    )
-    .sort((a, b) => b.atRisk - a.atRisk);
-
-  const headline = findings.slice(0, 4);
-  const atRiskRate = (summary.atRiskRate * 100).toFixed(1);
+  const summary = summarise(auditCorpus());
 
   return (
     <>
       <Nav />
-
       <main>
-        {/* ---------------------------------------------------------- hero */}
         <section className="hero">
           <div className="shell">
             <div className="hero-grid">
               <div>
-                <div className="eyebrow">Free 10-load margin leak audit</div>
+                <div className="eyebrow">The inbox watcher for carrier invoices</div>
                 <h1>
-                  Your carriers are invoicing you for detention you <em>never agreed to</em>.
+                  AP is paying detention your rate confirmation <em>never agreed to</em>.
                 </h1>
                 <p className="lede">
-                  Send ten recent carrier invoices with their rate confirmations and signed PODs. In three minutes
-                  you get a line-by-line three-way match: what was contractually valid, what to short-pay, and what
-                  to dispute — with the rate con clause and the POD timestamp attached to every dollar.
+                  One forwarding rule from the billing inbox. Every carrier invoice is matched against its rate
+                  confirmation and signed POD, and a card lands in Slack or Teams naming the mismatch, the clause and
+                  the number — with a dispute draft one click away.
                 </p>
                 <div className="hero-actions">
-                  <Link href="/audit" className="btn btn-accent">
-                    Run the audit on 10 sample loads →
+                  <Link href="/pricing" className="btn btn-accent">
+                    Start Core — $299/month
                   </Link>
                   <Link href="/method" className="btn btn-ghost">
-                    See the rules
+                    The nine rules
                   </Link>
                 </div>
                 <p className="hero-note">
-                  No card, no integration, no email required to see the first three evidence packets. Sample loads
-                  only — the tool runs on the documents in this app.
+                  No free audit, no trial, no card form pretending to be a demo. The first 30 days are covered by the
+                  {' '}{GUARANTEE.headline.toLowerCase()}.
                 </p>
 
                 <div className="stat-row">
                   <div className="stat">
                     <div className="n">{formatUsd(summary.totals.invoicedCents)}</div>
-                    <div className="l">Invoiced</div>
+                    <div className="l">Demo tenant invoiced</div>
                   </div>
                   <div className="stat">
-                    <div className="n">{formatUsd(summary.totals.recoverableCents)}</div>
-                    <div className="l">Should be credited</div>
+                    <div className="n">{formatUsd(summary.totals.atRiskCents)}</div>
+                    <div className="l">Caught before payment</div>
                   </div>
                   <div className="stat">
-                    <div className="n">{formatUsd(summary.totals.heldCents)}</div>
-                    <div className="l">Held for evidence</div>
+                    <div className="n">{summary.audits.length}</div>
+                    <div className="l">Seeded cards</div>
                   </div>
                   <div className="stat">
-                    <div className="n">10 / 10</div>
-                    <div className="l">Eval loads exact</div>
+                    <div className="n">0</div>
+                    <div className="l">Model calls in the money path</div>
                   </div>
                 </div>
               </div>
 
-              {/* receipt */}
-              <div className="receipt">
-                <div className="stamp">AT RISK</div>
-                <div className="receipt-top">
-                  <div className="receipt-label">Ten loads · one brokerage</div>
-                  <div className="receipt-total">{formatUsd(summary.totals.atRiskCents)}</div>
-                  <div className="receipt-sub">
-                    {formatUsd(summary.totals.recoverableCents)} recoverable ·{' '}
-                    {formatUsd(summary.totals.heldCents)} held · {atRiskRate}% of invoiced
-                  </div>
+              <div className="slack-mock">
+                <div className="slack-head">
+                  <span className="slack-dot" aria-hidden="true" />
+                  <span>#freight-billing</span>
+                  <span className="slack-app">MarginGuard</span>
                 </div>
-                <div className="receipt-rows">
-                  {headline.map(({ audit, line, atRisk }) => (
-                    <div className="receipt-row" key={`${audit.loadNumber}-${line.lineNo}`}>
-                      <div>
-                        <div style={{ fontWeight: 550 }}>{findingLabel(line)}</div>
-                        <div className="tiny muted">
-                          {audit.loadNumber} · {audit.carrierName}
-                        </div>
-                      </div>
-                      <div className="amt">{formatUsd(atRisk)}</div>
+                <div className="slack-card">
+                  <div className="slack-title">MG-4472 · Blackwater Haulage</div>
+                  <div className="slack-fields">
+                    <div>
+                      <span className="l">Invoiced</span>
+                      <span className="v">$2,450.00</span>
                     </div>
-                  ))}
+                    <div>
+                      <span className="l">At risk</span>
+                      <span className="v risk">$187.50</span>
+                    </div>
+                    <div>
+                      <span className="l">Lane</span>
+                      <span className="v">Laredo, TX → Memphis, TN</span>
+                    </div>
+                    <div>
+                      <span className="l">Charge</span>
+                      <span className="v">Detention, no terms agreed</span>
+                    </div>
+                  </div>
+                  <div className="slack-quote">
+                    &ldquo;Rate confirmation is silent on detention; invoice bills 3.75 hours at $50.00.&rdquo;
+                  </div>
+                  <div className="slack-actions">
+                    <span className="slack-btn primary">Open the evidence packet</span>
+                    <span className="slack-btn">Draft the dispute</span>
+                  </div>
+                  <div className="slack-foot">Draft only. MarginGuard never sends anything to a carrier.</div>
                 </div>
-                <div className="receipt-foot">
-                  <span>{findings.length} lines flagged across 10 loads</span>
-                  <Link href="/audit">Open the audit</Link>
+                <div className="slack-note">
+                  This is the whole product: a card where AP already works, with the arithmetic attached.
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- how */}
         <section className="section" id="how">
           <div className="shell">
             <div className="section-head">
               <div>
                 <div className="kicker">The job</div>
-                <h2>Twelve minutes per invoice, three documents, one number.</h2>
+                <h2>Twelve minutes an invoice, done by a rule instead of a person.</h2>
                 <p className="section-lede">
-                  A carrier emails a PDF invoice ten days after delivery with a $337.50 detention line. Someone in
-                  AP opens the rate confirmation, finds the free-time clause, opens the POD, reads the in and out
-                  times, does the arithmetic, and writes an email. That is the whole job — and it is done badly
-                  under time pressure, or not at all.
+                  A carrier emails a PDF invoice ten days after delivery with a $337.50 detention line. Someone opens
+                  the rate confirmation, finds the free-time clause, opens the POD, reads the in and out times, does the
+                  arithmetic, and writes an email. Or, more often, nobody does.
                 </p>
               </div>
             </div>
@@ -124,207 +119,114 @@ export default function Home() {
             <div className="steps">
               <div className="step">
                 <div className="num">01</div>
-                <h3>Assemble the three documents</h3>
+                <h3>Forward the billing inbox</h3>
                 <p>
-                  Rate confirmation, carrier invoice, signed POD — matched on the load number. If the POD is
-                  missing or the release time is blank, that is a finding, not a failure.
+                  One rule, ten seconds. Your address takes the invoice, the rate confirmation and the PODs — in any
+                  order, in any number of emails, matched on the load number.
                 </p>
               </div>
               <div className="step">
                 <div className="num">02</div>
-                <h3>Recompute every charge</h3>
+                <h3>The match runs on arrival</h3>
                 <p>
-                  Deterministic rules only: free time, the clock the rate con actually uses, the hourly rate, the
-                  cap, receipt requirements, pre-approval, duplicate submissions. No model touches a number.
+                  Free time, the clock the rate con actually uses, the hourly rate, the cap, receipt requirements,
+                  pre-approval, duplicate submissions. Deterministic code, integer cents, no model in the money path.
                 </p>
               </div>
               <div className="step">
                 <div className="num">03</div>
-                <h3>Produce the evidence packet</h3>
+                <h3>The card lands in chat</h3>
                 <p>
-                  Four verdicts per line — approve, short-pay, dispute, hold — each with the clause quoted, the
-                  timestamps cited, the arithmetic shown, and a dispute letter a human sends.
+                  Slack or Teams gets the load, the carrier, the amount at risk and the quoted clause. Approve,
+                  short-pay, dispute or hold — and the lane watch note updates itself.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- findings */}
-        <section className="section" id="findings">
-          <div className="shell">
-            <div className="section-head">
-              <div>
-                <div className="kicker">What the match found</div>
-                <h2>Six different ways an invoice goes wrong.</h2>
-                <p className="section-lede">
-                  Every finding below is a real line item in the sample corpus, computed from the documents. Each
-                  one opens the evidence packet with its citations.
-                </p>
-              </div>
-              <Link href="/audit" className="btn btn-ghost btn-sm">
-                All ten loads →
-              </Link>
-            </div>
-
-            <div className="findings">
-              {findings.slice(0, 6).map(({ audit, line, atRisk }) => (
-                <Link className="finding" href={`/audit/${audit.loadNumber}`} key={`${audit.loadNumber}-${line.lineNo}`}>
-                  <div className="top">
-                    <h4>{findingLabel(line)}</h4>
-                    <span className="amt">{formatUsd(atRisk)}</span>
-                  </div>
-                  <p>{line.reasons[0]}</p>
-                  <div className="ref">
-                    {audit.loadNumber} · {audit.carrierName}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------------- evidence */}
         <section className="section">
           <div className="shell">
             <div className="hero-grid" style={{ alignItems: 'center' }}>
               <div>
-                <div className="kicker">Why this is different</div>
+                <div className="kicker">Why it sticks</div>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(26px,3vw,34px)', lineHeight: 1.15 }}>
-                  A number with no citation is a guess with a font.
+                  After three months, cancelling costs you the memory.
                 </h2>
                 <p className="section-lede" style={{ marginTop: 14 }}>
-                  Anyone can flag a $337.50 detention charge. What ends the argument is naming the clause and the
-                  timestamp: free time began at the later of the appointment and the check-in, the truck left at
-                  11:22, so three and a half billable hours at fifty dollars is $175, and the rate confirmation caps
-                  detention at $150.
+                  Every caught charge, and every charge a person waives, is filed against the carrier, the lane and the
+                  charge type. Not a dashboard you have to remember to open — a record that gets sharper with each
+                  invoice: this carrier billed an unagreed liftgate on this lane before, this dock billed detention
+                  from the appointment instead of the check-in, this shipper&apos;s PODs never carry a release time.
                 </p>
                 <p className="section-lede">
-                  That paragraph is what a carrier pays attention to. It is also what your AP specialist can read
-                  aloud, word for word, and be right.
+                  That history is the annual plan. It is also the reason a spreadsheet cannot replace it: nobody
+                  re-types three months of waivers on the way out.
                 </p>
                 <div className="pill-note" style={{ marginTop: 8 }}>
                   <span>◆</span> Every figure reproducible from three documents
                 </div>
               </div>
 
-              <div className="doc" style={{ background: 'var(--card)', padding: '22px 24px' }}>
-                <div className="kind">Detention · MG-4472 · Blackwater Haulage</div>
-                <div className="math" style={{ marginTop: 10 }}>
-                  <div className="row">
-                    <span>clock start</span>
-                    <span>06:00 (appointment)</span>
-                  </div>
-                  <div className="row">
-                    <span>free time</span>
-                    <span>2 hr → ends 08:00</span>
-                  </div>
-                  <div className="row">
-                    <span>release</span>
-                    <span>11:22</span>
-                  </div>
-                  <div className="row">
-                    <span>billable</span>
-                    <span>3.50 hr (quarter hours, up)</span>
-                  </div>
-                  <div className="row">
-                    <span>× $50.00</span>
-                    <span>$175.00</span>
-                  </div>
-                  <div className="row">
-                    <span>cap $150.00</span>
-                    <span>$150.00</span>
-                  </div>
-                  <div className="row" style={{ borderTop: '1px solid var(--line)', marginTop: 6, paddingTop: 6 }}>
-                    <span>allowed</span>
-                    <span style={{ color: 'var(--risk)', fontWeight: 700 }}>$150.00</span>
-                  </div>
+              <div className="watch-mock">
+                <div className="block-label">Watch notes · Blackwater Haulage</div>
+                <div className="watch-line">
+                  <span>Laredo, TX → Memphis, TN</span>
+                  <span className="mono">detention ×3</span>
                 </div>
-                <div className="cite" style={{ marginTop: 12 }}>
-                  <span className="src">Rate confirmation</span>
-                  &ldquo;Detention: free time begins two (2) hours after the later of the scheduled appointment time
-                  and the driver&apos;s check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per
-                  load.&rdquo;
+                <div className="watch-line">
+                  <span>Laredo, TX → Memphis, TN</span>
+                  <span className="mono">fuel on all-in ×2</span>
                 </div>
-                <div className="cite">
-                  <span className="src">POD</span>
-                  appointment 06:00 · arrival 05:41 · check-in 05:58 · departure 11:22
+                <div className="watch-line">
+                  <span>El Paso, TX → Tulsa, OK</span>
+                  <span className="mono">liftgate ×1</span>
+                </div>
+                <div className="watch-foot">
+                  Last seen 3 Dec 2026 · 6 charges, $1,204.50 at risk · 4 disputed, 2 waived
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- pricing */}
         <section className="section" id="pricing">
           <div className="shell">
             <div className="section-head">
               <div>
-                <div className="kicker">After the audit</div>
-                <h2>What it costs if the audit finds something.</h2>
+                <div className="kicker">Pricing</div>
+                <h2>Priced so one catch pays for the month.</h2>
                 <p className="section-lede">
-                  The audit is free because it is the only honest way to sell this: you should see the recovery
-                  before you see a contract. Every tier below is a gate in front of money leaving the building.
+                  Core is $299 a month. A single unapproved detention charge is usually more than that. Annual is ten
+                  months&apos; price and unlocks the back-audit, the accounting export and the carrier scorecards.
                 </p>
               </div>
+              <Link href="/pricing" className="btn btn-ghost btn-sm">
+                Full pricing →
+              </Link>
             </div>
 
-            <div className="pricing">
-              <div className="tier">
-                <div className="name">Margin leak audit</div>
-                <div className="price">Free</div>
-                <div className="per">10 loads, one time</div>
-                <ul>
-                  <li>Three-way match on ten loads</li>
-                  <li>Evidence packets with citations</li>
-                  <li>Dispute drafts, human-sent</li>
-                  <li>No card, no integration</li>
-                </ul>
-              </div>
-              <div className="tier featured">
-                <div className="name">Core</div>
-                <div className="price">$299</div>
-                <div className="per">per month · up to 500 loads</div>
-                <ul>
-                  <li>Forward invoices to a dedicated inbox</li>
-                  <li>Automatic match on arrival</li>
-                  <li>Approval cards in Slack or Teams</li>
-                  <li>One-click short-pay drafting</li>
-                </ul>
-              </div>
-              <div className="tier">
-                <div className="name">Tier 1</div>
-                <div className="price">$799</div>
-                <div className="per">per month · multi-entity</div>
-                <ul>
-                  <li>QuickBooks, Xero, NetSuite sync</li>
-                  <li>Carrier accessorial scorecards</li>
-                  <li>Lane-level watch notes</li>
-                  <li>Repeat-offender flagging</li>
-                </ul>
-              </div>
-              <div className="tier">
-                <div className="name">Tier 2</div>
-                <div className="price">$1,999</div>
-                <div className="per">per month + recovery share</div>
-                <ul>
-                  <li>Full AP/AR reconciliation desk</li>
-                  <li>Historical 12-month back-audit</li>
-                  <li>White-glove onboarding</li>
-                  <li>Recovery-linked fee, modelled first</li>
-                </ul>
-              </div>
+            <div className="pricing pricing-3">
+              {PLANS.map((plan) => (
+                <div className={`tier${plan.featured ? ' featured' : ''}`} key={plan.id}>
+                  <div className="name">{plan.name}</div>
+                  <div className="price">{dollars(plan.monthlyCents)}</div>
+                  <div className="per">per month · {dollars(plan.annualCents)} a year</div>
+                  <div className="small muted" style={{ marginTop: 10 }}>{plan.scope}</div>
+                  <ul>
+                    {plan.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  <Link href="/pricing" className={plan.featured ? 'btn btn-accent' : 'btn btn-primary'}>
+                    Choose {plan.name}
+                  </Link>
+                </div>
+              ))}
             </div>
-
-            <p className="small muted" style={{ marginTop: 16, maxWidth: '70ch' }}>
-              On recovery-linked pricing: it only makes sense when your customer contracts pass accessorials
-              through. We model it against your actual book before anyone signs, because a fee that scales with
-              disputes can quietly turn into an incentive to pick fights.
-            </p>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- faq */}
         <section className="section" id="faq">
           <div className="shell-narrow">
             <div className="kicker">Questions worth asking</div>
@@ -333,13 +235,30 @@ export default function Home() {
             </h2>
 
             <details className="faq">
-              <summary>Is 19.7% of invoiced freight really leaking?</summary>
+              <summary>Why is there no free audit or trial?</summary>
               <p>
-                No. The sample corpus is deliberately loaded: one clean load, one detention overbill, one
-                unauthorised liftgate, one duplicate submission, one unapproved TMS charge, one fuel surcharge on an
-                all-in rate. It is a test suite, not a survey. Do not scale this percentage to your book. The claim
-                worth making is narrower and stronger: this is what the engine finds when a failure exists, and it
-                finds it every time.
+                Because a free audit is either a sales call with extra steps or a data-collection exercise, and both
+                waste your week. Instead the risk sits with us: pay for the month, and if the first 30 days do not catch
+                three times the fee in unapproved charges, you get the money back. You keep the watch notes either way.
+              </p>
+            </details>
+
+            <details className="faq">
+              <summary>Is an LLM deciding what I owe?</summary>
+              <p>
+                No. A vision model reads scanned invoices and handwritten PODs into typed fields; that is the only
+                place a model touches a document. Every calculation, every rule and every verdict is deterministic
+                TypeScript over integer cents, and the eval harness re-checks ten hand-verified loads before anything
+                ships.
+              </p>
+            </details>
+
+            <details className="faq">
+              <summary>What happens when the documents disagree, or the POD has no release time?</summary>
+              <p>
+                That is the fourth verdict: <strong>hold</strong>. Not disputed, not approved — held pending a
+                specific document, with the request written out. A wrong dispute costs you a carrier relationship; a
+                missed overbill costs a few hundred dollars. The engine is tuned to prefer being slow to being wrong.
               </p>
             </details>
 
@@ -347,78 +266,40 @@ export default function Home() {
               <summary>Does anything get sent to a carrier automatically?</summary>
               <p>
                 No. The app produces a draft and an evidence packet. A person reads it, copies it, and sends it.
-                Auto-disputing is a good way to lose a carrier over a $12 rounding difference, and it puts your
-                relationships on autopilot.
+                Auto-disputing is a good way to lose a carrier over a $12 rounding difference.
               </p>
             </details>
 
             <details className="faq">
-              <summary>Is an LLM deciding what I owe?</summary>
+              <summary>What if Slack or Teams is not where we work?</summary>
               <p>
-                No. There is no model in the money path. The match is a deterministic function of three documents,
-                with integer cents and explicit rules; the eval harness re-checks all ten loads against
-                hand-verified figures. A language model, when we add one, will be confined to reading messy scans
-                into typed fields — never to arithmetic, and never to deciding whether to pay.
-              </p>
-            </details>
-
-            <details className="faq">
-              <summary>What happens when the documents disagree or the POD is incomplete?</summary>
-              <p>
-                That is the fourth verdict: <strong>hold</strong>. Not disputed, not approved — held pending a
-                specific document, with the request written out. A wrong dispute costs you a carrier relationship;
-                a missed overbill costs you a few hundred dollars. The engine is tuned to prefer being slow to
-                being wrong.
-              </p>
-            </details>
-
-            <details className="faq">
-              <summary>What do you do with my documents?</summary>
-              <p>
-                The free audit is designed to run single-tenant and to be deleted on request. Carrier invoices are
-                commercially confidential, and no broker should send them to a free-tier model that reserves
-                training rights. If you want the boring version in writing before you send anything, ask for it and
-                we will send the data policy and a DPA.
+                The cards live in the queue either way. Chat delivery is what makes it stick — approval happens where
+                the person already is — but the queue is a complete surface, and the CSV export on annual feeds the
+                books.
               </p>
             </details>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- close */}
         <section className="section" style={{ borderBottom: 0 }}>
           <div className="shell">
-            <div
-              style={{
-                background: 'var(--navy)',
-                color: '#f4efe4',
-                borderRadius: 5,
-                padding: '44px 40px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                gap: 30,
-                alignItems: 'center',
-                flexWrap: 'wrap',
-              }}
-            >
+            <div className="close-block">
               <div style={{ maxWidth: '52ch' }}>
-                <div className="kicker" style={{ color: '#c8a267' }}>
-                  Start here
-                </div>
+                <div className="kicker" style={{ color: '#c8a267' }}>Start here</div>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: 30, lineHeight: 1.15 }}>
-                  Ten loads. Three documents each. One number you can defend.
+                  One forwarding rule. Cards by tomorrow morning.
                 </h2>
                 <p style={{ color: '#c9c2b4', marginTop: 12, marginBottom: 0, fontSize: 14.5 }}>
-                  Run it on the sample first. If the arithmetic holds up, send your own ten.
+                  {GUARANTEE.body}
                 </p>
               </div>
-              <Link href="/audit" className="btn btn-accent">
-                Open the sample audit →
+              <Link href="/pricing" className="btn btn-accent">
+                Start Core — $299/month →
               </Link>
             </div>
           </div>
         </section>
       </main>
-
       <Footer />
     </>
   );

@@ -3,9 +3,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'MarginGuard — the free 10-load margin leak audit',
+  title: 'MarginGuard — the inbox watcher for carrier invoices',
   description:
-    'Upload ten carrier invoices with their rate confirmations and PODs. Get a line-by-line three-way match: what was contractually valid, what to short-pay, and what to dispute, with the clause and timestamp attached to every dollar.',
+    'One forwarding rule from your billing inbox. Every carrier invoice is matched against its rate confirmation and signed POD, and a Slack or Teams card names the mismatch, the clause and the number — with a dispute draft one click away.',
 };
 
 export const viewport: Viewport = {

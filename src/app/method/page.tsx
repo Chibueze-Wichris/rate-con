@@ -234,8 +234,8 @@ export default function MethodPage() {
             </div>
 
             <div style={{ marginTop: 30 }}>
-              <Link href="/audit" className="btn btn-primary">
-                Open the sample audit →
+              <Link href="/queue" className="btn btn-primary">
+                Open the card queue →
               </Link>
             </div>
           </div>

@@ -1,31 +1,29 @@
-import { cookies } from 'next/headers';
-
-import { auditCorpus, findLoad } from '@/lib/corpus';
+import { getViewer } from '@/lib/auth/guards';
+import { listCards } from '@/lib/cards';
+import { findLoad } from '@/lib/corpus';
 import { draftDispute } from '@/lib/dispute';
 
-export async function GET(request: Request) {
-  const cookieStore = await cookies();
-  if (cookieStore.get('mg_pass')?.value !== '1') {
-    return new Response('Unlock the audit first.', { status: 401 });
-  }
+export async function GET() {
+  const viewer = await getViewer();
+  if (!viewer) return new Response('Sign in to download drafts.', { status: 401 });
+  if (!viewer.access) return new Response('An active subscription is required.', { status: 402 });
 
-  const audits = auditCorpus();
+  const cards = await listCards(viewer.user.id);
   const blocks: string[] = [
-    'MARGINGUARD — SAMPLE AUDIT DISPUTE DRAFTS',
-    'Northbridge Freight Solutions LLC · 10 loads',
-    '',
-    'DRAFTS ONLY. Nothing here has been sent. Review each letter before it leaves your desk.',
+    'MARGINGUARD — DISPUTE DRAFTS',
+    'Drafts only. Nothing here has been sent. Review each letter before it leaves your desk.',
     '='.repeat(78),
     '',
   ];
 
-  for (const audit of audits) {
-    const load = findLoad(audit.loadNumber);
-    if (!load) continue;
-    if (audit.totals.atRiskCents === 0) continue;
-    const draft = draftDispute(audit, { broker: load.rateCon.broker });
+  for (const card of cards) {
+    if (card.atRiskCents === 0) continue;
+    const load = findLoad(card.loadNumber);
+    const draft = draftDispute(card.payload.audit, {
+      broker: load?.rateCon.broker ?? { name: 'Northbridge Freight Solutions LLC', mcNumber: 'MC-118420' },
+    });
     blocks.push(
-      `LOAD ${audit.loadNumber} · ${audit.carrierName} · invoice ${audit.invoiceNumber}`,
+      `LOAD ${card.loadNumber} · ${card.carrier} · invoice ${card.payload.audit.invoiceNumber}`,
       `Subject: ${draft.subject}`,
       '-'.repeat(78),
       draft.body,
