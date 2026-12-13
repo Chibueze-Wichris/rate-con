@@ -5,6 +5,8 @@ brokerage's billing inbox; every carrier invoice is matched three ways against
 its rate confirmation and signed POD; a card lands in Slack or Teams naming the
 mismatch, the clause and the number, with a dispute draft one click away.
 
+**Live:** https://marginguard-ruby.vercel.app
+
 Paid from day one. No free audit, no trial, no simulated delivery.
 
 ## What runs
