@@ -5,6 +5,8 @@ match that audits ten carrier invoices against their rate confirmations and sign
 Proofs of Delivery, then produces an evidence packet and a short-pay dispute letter
 for every line that does not survive the match.
 
+**Live:** https://marginguard-ruby.vercel.app · **Repo branch:** `arena/4f14e48c-rate-con`
+
 **The number matters less than the proof.** Every flagged dollar carries the rate
 confirmation clause that governs it and the POD timestamp that contradicts it. No
 language model touches the arithmetic, the verdict, or the letter.
