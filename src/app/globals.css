@@ -349,3 +349,23 @@ details.faq p { margin: 12px 0 0; font-size: 14px; color: var(--muted); max-widt
   .bar-row { grid-template-columns: 110px 1fr 74px; }
   .kpis { grid-template-columns: 1fr; }
 }
+
+/* ---------------- print (the audit as a PDF) ---------------- */
+
+@media print {
+  .nav, .footer, .gate, .btn, .hero-actions, .draft-head .btn { display: none !important; }
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    font-size: 10.5pt;
+    color: #111;
+  }
+  .section { padding: 14px 0; border-bottom: 1px solid #ddd; }
+  .page-head { padding: 0 0 14px; }
+  .kpi, .doc, .verdict-card, .note-box, .bar-row { break-inside: avoid; }
+  .verdict-card { box-shadow: none; }
+  .draft-body { max-height: none; overflow: visible; font-size: 9.5pt; }
+  a[href]::after { content: ""; }
+  .table { min-width: 0; font-size: 9.5pt; }
+  .table-wrap { overflow: visible; }
+}

@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 
 import { Footer, Nav, StatusChip, VerdictChip } from '@/components/chrome';
 import { DisputeDraft } from '@/components/dispute-draft';
+import { PrintButton } from '@/components/print-button';
 import { auditLoad, CORPUS, findLoad, FREE_PREVIEW_LOADS } from '@/lib/corpus';
 import { draftDispute } from '@/lib/dispute';
 import { formatUsd, ZERO } from '@/lib/money';
@@ -109,6 +110,9 @@ export default async function LoadPage({ params }: { params: Promise<{ loadNumbe
                 <div className="tiny muted">
                   of {formatUsd(audit.totals.invoicedCents)} invoiced · {formatUsd(audit.totals.approvedCents)}{' '}
                   approved
+                </div>
+                <div style={{ marginTop: 10 }}>
+                  <PrintButton label="Save packet as PDF" />
                 </div>
               </div>
             </div>

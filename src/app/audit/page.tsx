@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 
 import { Footer, Nav, VerdictChip } from '@/components/chrome';
+import { PrintButton } from '@/components/print-button';
 import { UnlockGate } from '@/components/unlock-gate';
 import { auditCorpus, FREE_PREVIEW_LOADS } from '@/lib/corpus';
 import { formatUsd } from '@/lib/money';
@@ -126,13 +127,16 @@ export default async function AuditPage() {
                 <div className="kicker">Load by load</div>
                 <h2 style={{ fontSize: 24 }}>Ten invoices, four verdicts</h2>
               </div>
-              {unlocked ? (
-                <a className="btn btn-ghost btn-sm" href="/api/drafts">
-                  Download every draft (.txt)
-                </a>
-              ) : (
-                <span className="pill-note">3 of 10 packets unlocked</span>
-              )}
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                {unlocked ? (
+                  <a className="btn btn-ghost btn-sm" href="/api/drafts">
+                    Download every draft (.txt)
+                  </a>
+                ) : (
+                  <span className="pill-note">3 of 10 packets unlocked</span>
+                )}
+                <PrintButton label="Save this audit as PDF" />
+              </div>
             </div>
 
             <div className="table-wrap">
