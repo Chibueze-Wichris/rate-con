@@ -1,0 +1,20 @@
+{
+  "loadNumber": "MG-4471",
+  "verdict": "clean",
+  "totals": {
+    "invoicedCents": 245000,
+    "approvedCents": 245000,
+    "recoverableCents": 0,
+    "heldCents": 0,
+    "atRiskCents": 0
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 245000
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

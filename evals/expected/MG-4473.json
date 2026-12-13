@@ -1,0 +1,28 @@
+{
+  "loadNumber": "MG-4473",
+  "verdict": "recoverable",
+  "totals": {
+    "invoicedCents": 207500,
+    "approvedCents": 189000,
+    "recoverableCents": 18500,
+    "heldCents": 0,
+    "atRiskCents": 18500
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 189000
+    },
+    {
+      "lineNo": 2,
+      "kind": "liftgate",
+      "status": "dispute",
+      "varianceCents": 18500,
+      "rule": "liftgate-unauthorized",
+      "workings": "Rate confirmation: liftgate NOT authorised, dock-level facility. No authorisation anywhere on the file."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

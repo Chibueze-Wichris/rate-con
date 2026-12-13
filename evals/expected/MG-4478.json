@@ -1,0 +1,29 @@
+{
+  "loadNumber": "MG-4478",
+  "verdict": "recoverable",
+  "totals": {
+    "invoicedCents": 148375,
+    "approvedCents": 126375,
+    "recoverableCents": 22000,
+    "heldCents": 0,
+    "atRiskCents": 22000
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 115000
+    },
+    {
+      "lineNo": 2,
+      "kind": "detention",
+      "status": "shortPay",
+      "allowedCents": 11375,
+      "varianceCents": 22000,
+      "rule": "detention-clock",
+      "workings": "Clock starts 09:07 (later of appt 09:00 and check-in 09:07). Free time ends 11:07. Release 12:40 = 1.55 hr -> 1.75 hr. 1.75 x $65 = $113.75. Invoice billed 4.45 hr from arrival at 08:13 x $75 = $333.75."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

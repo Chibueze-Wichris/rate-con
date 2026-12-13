@@ -1,0 +1,28 @@
+{
+  "loadNumber": "MG-4480",
+  "verdict": "review",
+  "totals": {
+    "invoicedCents": 233000,
+    "approvedCents": 209000,
+    "recoverableCents": 0,
+    "heldCents": 24000,
+    "atRiskCents": 24000
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 209000
+    },
+    {
+      "lineNo": 2,
+      "kind": "detention",
+      "status": "needsEvidence",
+      "heldCents": 24000,
+      "rule": "detention-no-terms",
+      "workings": "The rate confirmation contains no detention terms at all: no free time, no rate, no cap. A human has to decide whether this was agreed elsewhere. Held."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

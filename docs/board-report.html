@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board of Advisers — MarginGuard AI</title>
+<style>
+  :root{
+    --paper:#f6f2ea; --ink:#14110d; --muted:#6b6459; --line:#ded6c7;
+    --card:#fffdf9; --gold:#b8860b; --gold-soft:#e8c26a;
+    --pocock:#1f5fd0; --traversy:#c2410c; --palafox:#0f766e; --tim:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.62;
+    background-image:radial-gradient(circle at 12% -8%, #fff 0%, transparent 45%),radial-gradient(circle at 92% 4%, #efe7d6 0%, transparent 40%);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:64px 24px 96px}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:12px;margin-bottom:22px;
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+  h1{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-weight:600;font-size:clamp(31px,5.2vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px;
+  }
+  .sub{color:var(--muted);font-size:16px;max-width:64ch;margin:0 0 34px}
+  .question{
+    background:#fffdf9;border:1px solid var(--line);border-left:3px solid var(--gold);
+    padding:20px 24px;border-radius:3px;margin:0 0 46px;
+    font-family:"Iowan Old Style",Georgia,serif;font-size:19px;line-height:1.5;
+  }
+  .question span{display:block;font-family:ui-sans-serif,sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:30px 32px 26px;margin:0 0 20px;
+    box-shadow:0 1px 0 rgba(20,17,13,.03), 0 18px 40px -32px rgba(20,17,13,.5);
+  }
+  .head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .mono{
+    width:52px;height:52px;border-radius:50%;flex:0 0 52px;
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;letter-spacing:.02em;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.16);
+  }
+  .who{font-family:"Iowan Old Style",Georgia,serif;font-size:21px;font-weight:600;line-height:1.2}
+  .lens{font-size:12.5px;color:var(--muted);letter-spacing:.03em;margin-top:3px}
+  .card p{margin:0 0 14px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 14px;padding-left:20px}
+  .card li{margin-bottom:8px}
+  .card strong{font-weight:650}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.87em;
+    background:#f1ece1;border:1px solid #e3dbc9;border-radius:3px;padding:1px 5px;
+  }
+  .pull{
+    font-family:"Iowan Old Style",Georgia,serif;font-size:19.5px;line-height:1.45;
+    border-left:2px solid var(--line);padding-left:16px;margin:18px 0;color:#2a2520;
+  }
+  .synth{
+    background:#151310;color:#f2ede3;border-radius:5px;padding:38px 38px 32px;margin-top:44px;
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.7);
+  }
+  .badge{
+    display:inline-block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:#1b1608;background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    padding:6px 13px;border-radius:2px;font-weight:700;margin-bottom:20px;
+  }
+  .synth h2{
+    font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:27px;margin:0 0 22px;letter-spacing:-.01em;
+  }
+  .synth p{margin:0 0 16px;color:#ded7c9}
+  .synth strong{color:#fff}
+  .synth .label{
+    display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-soft);margin-bottom:5px;font-weight:700;
+  }
+  .synth .block{border-top:1px solid #302a22;padding-top:18px;margin-top:18px}
+  .synth .block:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .first-move{
+    background:#201c16;border:1px solid #3a3227;border-radius:4px;padding:18px 20px;margin-top:8px;
+  }
+  .first-move p{margin:0;color:#f2ede3}
+  footer{margin-top:44px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .wrap{max-width:none;padding:0}
+    .card,.synth{break-inside:avoid;box-shadow:none}
+    .synth{background:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media (max-width:560px){ .wrap{padding:40px 18px 64px} .card{padding:24px 20px} .synth{padding:26px 20px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Board of Advisers · Session 01 · MarginGuard AI</div>
+
+  <h1>Should we ship the free 10-load Margin Leak Audit — and what has to be true before we write the code?</h1>
+  <p class="sub">Four advisers, one question: the RateCon-to-Invoice three-way match and detention dispute agent. Each speaks in their own lens. The Chairman closes with a decision.</p>
+
+  <div class="question">
+    <span>The question on the table</span>
+    A freight broker is offered a free audit of 10 historical loads: hand over invoices, RateCons and PODs, get back a PDF of overbillings plus ready-to-send dispute letters. Is that the right wedge, and what must be built — and what must be refused — before it can be shown to a paying AP desk?
+  </div>
+
+  <!-- P O C O C K -->
+  <div class="card">
+    <div class="head">
+      <div class="mono" style="background:var(--pocock)">MP</div>
+      <div>
+        <div class="who">Matt Pocock</div>
+        <div class="lens">Type-safe money &amp; the deterministic core</div>
+      </div>
+    </div>
+
+    <p>The money is the product. So the money cannot be a <code>string</code>, and it cannot be a <code>number</code> that some model produced.</p>
+
+    <p>I'd build exactly one deep module and I'd build it before anything with a pixel in it:</p>
+
+    <p><code>matchLoad(rateCon, invoice, pod): MatchVerdict</code></p>
+
+    <p>One function, three documents in, a verdict out. And the verdict is a discriminated union, not a record full of optional fields:</p>
+
+    <ul>
+      <li><code>{ kind: 'approve' }</code></li>
+      <li><code>{ kind: 'shortPay', allowedCents, invoicedCents, rule }</code></li>
+      <li><code>{ kind: 'dispute', reason, evidence }</code></li>
+      <li><code>{ kind: 'needsEvidence', missing }</code> — not "dispute". Missing evidence is a different state and it deserves its own branch, because the operator's next action is different.</li>
+    </ul>
+
+    <p>Cents as branded integers. Accessorial codes as a string-literal union, never an <code>enum</code>. The rate con's free-time and hourly rate as required fields, so a document without them can't even be constructed — that's the whole point of making illegal states unrepresentable. If someone hands you an invoice for detention on a load with no free-time terms, you don't want a <code>maybe</code>; you want <code>needsEvidence: 'no-detention-terms'</code>.</p>
+
+    <p>Then property-test it. Generate ten thousand rate cons with free time 0–4 hours and arbitrary hourly rates, and assert the invariant that <em>every cent of the invoice is accounted for exactly once</em> across line verdicts. If that invariant fails, your app is going to produce a confidently wrong short-pay in front of a carrier and the carrier will be right.</p>
+
+    <p>Where the LLM goes: at the edge, behind <code>extract(pdf): unknown</code>, and it never touches arithmetic. It emits candidates; a parser either produces a typed document or rejects. The model is a parser with a bad attitude, so I treat its output like I treat any JSON from the network.</p>
+
+    <div class="pull">"12 minutes to 30 seconds" isn't a metric, it's a wish. You can't claim it unless you time both sides on the same load.</div>
+
+    <p>My objection to the plan as written: the rules are described as living in Postgres with pgvector, a queue, and a Gemini call. That's three places for a dollar figure to be wrong and none of them are testable at a seam. Put the rules in one pure function. Test through its interface. Keep the database for documents, not for math.</p>
+  </div>
+
+  <!-- T R A V E R S Y -->
+  <div class="card">
+    <div class="head">
+      <div class="mono" style="background:var(--traversy)">BT</div>
+      <div>
+        <div class="who">Brad Traversy</div>
+        <div class="lens">Ship the thin slice</div>
+      </div>
+    </div>
+
+    <p>Ten to fourteen days for the MVP. You've got a weekend. That's the first thing I'd fix.</p>
+
+    <p>Look at what's on the roadmap: inbox watcher, Slack approval cards, ERP sync, carrier scorecards, a cross-brokerage detention index, pgvector. That's not an MVP, that's a Series A deck. Ship one page and one number.</p>
+
+    <p>Drop three PDFs. Get <strong>"We found $1,294 you shouldn't have paid on 10 loads"</strong>. Click through to a line-by-line table. Download the disputes. That's the product. No auth, no billing, no queue, no vector database, no Slack integration. Nobody has ever churned because your free tool lacked a webhook.</p>
+
+    <p>And the seeded demo? Fine. Ship it. Label it "sample loads" and let people click through the whole thing before they upload anything — that's a better funnel than a dead dropzone, and it means you can launch today instead of when the Gemini key clears.</p>
+
+    <div class="pull">You don't have a data moat. You have a landing page and a hunch.</div>
+
+    <p>The moat language scares me because it's the kind of thing you build <em>after</em> 50 customers, not before 1. Anonymised cross-brokerage carrier integrity index at pre-revenue is a week of schema design for zero users. Skip it.</p>
+
+    <p>What I'd actually do this week: 20 DMs to brokerage ops and AP leads on LinkedIn. "Send me 10 recent invoices and rate cons, I'll tell you what you overpaid, free, and you keep the disputes." If three of them say yes, you have a business and the build is obvious. If zero say yes, the $299 tier doesn't exist no matter how good the UI is.</p>
+
+    <p>One more thing on the stack: pick the boring option. Next.js plus Postgres. If it breaks at 2am, you want to be reading a stack trace, not a prompt.</p>
+  </div>
+
+  <!-- P A L A F O X -->
+  <div class="card">
+    <div class="head">
+      <div class="mono" style="background:var(--palafox)">PP</div>
+      <div>
+        <div class="who">Pablo Palafox</div>
+        <div class="lens">Trust layer &amp; human-in-the-loop</div>
+      </div>
+    </div>
+
+    <p>I like the wedge. I don't like the way you're describing the product.</p>
+
+    <p>You've written "agent". What a broker's AP lead is buying is not an agent, it is <em>a defensible reason to not pay a carrier</em>. Those are different products, and the second one is a document problem, not a chat problem. The output isn't "AI determined $300 is invalid". The output is: rate con page 1, clause 4 — two free hours, $50/hr thereafter, $150 cap; POD timestamp, arrival 09:14, departure 13:52; therefore 2.6 billable hours, $130, not $300. Attach the three documents. <em>That</em> is what makes a carrier drop the charge instead of arguing.</p>
+
+    <p>Which means the confidence problem is the product. In our own work we run a deterministic-probabilistic mix, and we are deliberate about what the model is allowed to see: the agent negotiates, but the maximum rate is handled by an external deterministic algorithm and the model never even sees the number. Do the same. The model extracts fields and drafts prose. It does not compute hours, rates, or variance, and it does not decide whether to send.</p>
+
+    <p>Then: escalate. Anything under a confidence threshold on the extraction, or any charge type you haven't seen before, goes to a human with the packet attached. A quiet wrong answer is worse than a slow right one, because the first one gets sent to a carrier and the second one gets corrected before it leaves the building.</p>
+
+    <div class="pull">Every dollar of margin you touch is somebody's confidential commercial data. Free-tier model terms are a procurement question, not a technical one.</div>
+
+    <p>On intake, be honest about the friction. Brokers will not forward invoices to a stranger's inbox on day one. Start single-tenant, human-in-the-loop, delete-on-request, with a signed DPA and a documented model-data policy — and <em>never</em> put a broker's invoice PDFs through a free model tier that reserves training rights on the data. That one clause will end more deals than your pricing will.</p>
+
+    <p>And pick your market carefully. We sell mostly upmarket, with forward-deployed engineers sitting in the customer's office for weeks. That muscle is expensive and it means the top of the market is served. A five-to-fifty-broker shop has no FDE budget, no audit team, and its reconciliation "system" is a Gmail label and a spreadsheet. That's a real gap and it's where you should stand. Don't try to beat the enterprise vendors; take the accounts they can't afford to onboard.</p>
+
+    <p>The urgency thing I'll leave you with: your only real edge is speed. Do the first ten audits by hand, this week, on real documents, before you write the extraction layer. You'll learn the rules you need to codify and you'll get paid to learn them. Then the tool is a codification of something you already know works, instead of a hypothesis about how freight billing works.</p>
+  </div>
+
+  <!-- T I M -->
+  <div class="card">
+    <div class="head">
+      <div class="mono" style="background:var(--tim)">TT</div>
+      <div>
+        <div class="who">Tech With Tim</div>
+        <div class="lens">Golden set &amp; extraction truth</div>
+      </div>
+    </div>
+
+    <p>Before the UI, before the database, before any agent code: build the truth set.</p>
+
+    <p>Ten loads. For each one, a hand-verified JSON file that says exactly what the correct answer is: the linehaul, each accessorial, the rate con's terms, the POD timestamps, and the correct verdict with a dollar figure you checked yourself with a calculator. That file is your oracle. Everything else is measured against it.</p>
+
+    <p>Why this matters more here than in a normal app: your failure mode is <strong>silent</strong>. If the OCR reads a POD arrival time of 11:05 instead of 13:05, the extraction "succeeds", the arithmetic is perfect, and the app confidently disputes a charge that was actually valid. Deterministic math on garbage input is just garbage with better formatting. So you need per-field extraction confidence, and you need a recall score per field, not one overall "accuracy" number that hides the one field that matters.</p>
+
+    <ul>
+      <li><strong>Score extraction, not vibes.</strong> Of 10 PODs, how many arrival timestamps came out right? If the answer is 7, you have a human-review product, not an autonomous one — and now you know that in an afternoon.</li>
+      <li><strong>Keep the ontology tiny.</strong> Six accessorial codes, not forty. DET, LFT, LMP, TONU, LAY, RES. Every code you add is a rule, a document requirement, and an edge case.</li>
+      <li><strong>Build it as a CLI first.</strong> <code>python audit.py loads/4471</code> prints the report. If it's not correct in a terminal, it won't be correct behind a drag-and-drop box.</li>
+    </ul>
+
+    <div class="pull">A report that shows the math teaches the user. A report that shows only a total asks them to trust you.</div>
+
+    <p>And make the report explain itself. "Detention: invoiced 4.0h, allowed 2.0h free, 2.6 billable at $50, cap $150 → allowed $130, overbilled $170." If the AP specialist can read that sentence to a carrier, you've won. If she has to ask you what the number means, you've built a dashboard instead of a tool.</p>
+
+    <p>Order of work: golden set → CLI → scoring script → one page UI → email capture. If the golden set says extraction is 70% reliable, that's not a reason to stop, it's the reason your product has a review screen — and you only find that out by measuring before you build.</p>
+  </div>
+
+  <!-- S Y N T H E S I S -->
+  <div class="synth">
+    <div class="badge">Chairman's verdict</div>
+    <h2>Build the evidence packet. Not the agent.</h2>
+
+    <div class="block">
+      <span class="label">Where the board agrees</span>
+      <p><strong>The model never does arithmetic.</strong> Pocock, Palafox and Tim arrived at this independently and from three different directions — type safety, enterprise guardrails, extraction scoring. That's the highest-confidence signal in the room. Free-text money is a bug, not a feature.</p>
+      <p><strong>Every dollar must cite a document.</strong> A line item with a number and no rate-con clause and no POD timestamp is a liability that will be forwarded to a carrier and get shredded.</p>
+      <p><strong>Do not build the inbox watcher, billing, Slack cards, ERP sync, or the cross-brokerage index.</strong> Unanimous. They are all features of a business that exists, and this one doesn't yet.</p>
+    </div>
+
+    <div class="block">
+      <span class="label">Where the board clashes</span>
+      <p><strong>Traversy vs. Palafox, on whether to ship to strangers.</strong> Traversy wants a live page this week to test demand; Palafox says a free tool in an unknown vendor's hands converts badly and you should do three audits by hand with design partners instead. Both are right about different risks: Traversy is pricing <em>speed of learning</em>, Palafox is pricing <em>trust</em>, and trust is the scarcer resource when the input is a broker's margin data.</p>
+      <p><strong>Pocock vs. Tim, on what "correct" means first.</strong> Pocock wants the pure engine property-tested before it exists; Tim says the engine is worthless if extraction feeds it bad numbers, so measure extraction first. They're sequencing the same two halves from opposite ends.</p>
+    </div>
+
+    <div class="block">
+      <span class="label">Blind spot</span>
+      <p>All four advisers treat <em>matching</em> as the hard problem. It isn't. The hard problem is <strong>retrieval</strong>: getting the rate con, the invoice and the POD for load #4471 into the same room when they live in three mailboxes, a TMS note, and a carrier portal. That's most of the twelve minutes you're claiming to eliminate, and none of the four spent a word on it. A three-way match with perfect math and no document assembly is a calculator, not a product.</p>
+      <p>The second under-weighted thing: nobody priced the <em>cost of being wrong</em>. A false dispute costs the broker a carrier relationship; a missed overbill costs them $200. The asymmetry means the product should be tuned to prefer "needs evidence" over "dispute", which is a product decision, not a model setting — and it's the reason the fourth verdict state exists.</p>
+    </div>
+
+    <div class="block">
+      <span class="label">The recommendation</span>
+      <p>Build a deep, deterministic, typed match engine behind one shallow interface, seeded with a hand-verifiable ten-load corpus, and surface it as a single page that ends in an evidence packet — per-line citations, the math shown, and a dispute draft a human sends. Pocock's module is the right shape; Tim's golden set is the right test; Palafox's citation requirement is the right bar for "done"; Traversy's one page is the right surface. Overrule Traversy on the "no database" instinct — you need persistence to make the second visit worth anything — and overrule Palafox on "don't ship" by shipping the <em>sample</em> corpus publicly while real uploads go through human review.</p>
+      <p>Refuse, explicitly: no auto-send, no autonomous short-pay, no free-tier model on customer PDFs, no forty accessorial codes, no moat narrative until there are paying customers.</p>
+    </div>
+
+    <div class="block">
+      <span class="label">First move</span>
+      <div class="first-move">
+        <p>Make <strong>one</strong> load produce a dispute letter that names rate con clause 4, the $150 cap, and the POD arrival and departure timestamps — then put that single letter in front of a real AP specialist and ask one question: <em>"Would you send this?"</em> Everything you build is downstream of that answer.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Board of Advisers · MarginGuard AI · Session 01</span>
+    <span>Pocock · Traversy · Palafox · Tim &nbsp;|&nbsp; Chairman: neutral</span>
+  </footer>
+</div>
+</body>
+</html>

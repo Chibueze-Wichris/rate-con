@@ -1,0 +1,22 @@
+{
+  "loadNumber": "MG-4475",
+  "verdict": "recoverable",
+  "totals": {
+    "invoicedCents": 242000,
+    "approvedCents": 0,
+    "recoverableCents": 242000,
+    "heldCents": 0,
+    "atRiskCents": 242000
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "dispute",
+      "varianceCents": 242000,
+      "rule": "duplicate-invoice",
+      "workings": "RH-5592 ($2,420.00, Nov 21) repeats RH-5471 ($2,420.00, Nov 6) for the same load and BOL. RH-5471 is recorded as paid on Nov 13."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

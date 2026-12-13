@@ -1,0 +1,28 @@
+{
+  "loadNumber": "MG-4477",
+  "verdict": "recoverable",
+  "totals": {
+    "invoicedCents": 192000,
+    "approvedCents": 172000,
+    "recoverableCents": 20000,
+    "heldCents": 0,
+    "atRiskCents": 20000
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 172000
+    },
+    {
+      "lineNo": 2,
+      "kind": "tonu",
+      "status": "dispute",
+      "varianceCents": 20000,
+      "rule": "tonu-delivered",
+      "workings": "TONU applies only if the load is cancelled after dispatch. The POD is signed on Nov 13; the load ran."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

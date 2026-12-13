@@ -1,0 +1,28 @@
+{
+  "loadNumber": "MG-4479",
+  "verdict": "recoverable",
+  "totals": {
+    "invoicedCents": 129200,
+    "approvedCents": 98000,
+    "recoverableCents": 31200,
+    "heldCents": 0,
+    "atRiskCents": 31200
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 98000
+    },
+    {
+      "lineNo": 2,
+      "kind": "fuel",
+      "status": "dispute",
+      "varianceCents": 31200,
+      "rule": "fuel-included",
+      "workings": "Rate confirmation is all-in with fuel included. A separate fuel surcharge of $312.00 is not payable."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

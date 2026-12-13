@@ -1,0 +1,28 @@
+{
+  "loadNumber": "MG-4476",
+  "verdict": "review",
+  "totals": {
+    "invoicedCents": 190000,
+    "approvedCents": 167500,
+    "recoverableCents": 0,
+    "heldCents": 22500,
+    "atRiskCents": 22500
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 167500
+    },
+    {
+      "lineNo": 2,
+      "kind": "detention",
+      "status": "needsEvidence",
+      "heldCents": 22500,
+      "rule": "detention-no-evidence",
+      "workings": "POD records arrival 10:14 and check-in 10:20 but no release time. Detention cannot be computed from the file. Held pending a facility time record."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

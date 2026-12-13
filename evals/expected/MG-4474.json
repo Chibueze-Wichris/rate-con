@@ -1,0 +1,28 @@
+{
+  "loadNumber": "MG-4474",
+  "verdict": "review",
+  "totals": {
+    "invoicedCents": 171500,
+    "approvedCents": 154000,
+    "recoverableCents": 0,
+    "heldCents": 17500,
+    "atRiskCents": 17500
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 154000
+    },
+    {
+      "lineNo": 2,
+      "kind": "lumper",
+      "status": "needsEvidence",
+      "heldCents": 17500,
+      "rule": "lumper-no-receipt",
+      "workings": "Lumper is reimbursable up to $150.00 against an itemised receipt. $175.00 invoiced, no receipt attached. Held, not disputed."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}

@@ -1,0 +1,1350 @@
+[
+  {
+    "loadNumber": "MG-4471",
+    "rateCon": {
+      "loadNumber": "MG-4471",
+      "revision": 1,
+      "issuedOn": "2026-09-12",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Cedar Ridge Transport LLC",
+        "mcNumber": "902145",
+        "dotNumber": "2398714",
+        "address": "Cedar Rapids, IA",
+        "contactName": "A. Boyd \u00b7 (319) 555-0177",
+        "email": "ar@cedarridgetransport.com",
+        "phone": "(319) 555-0100"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Halenholm Foods, Dock 4",
+          "city": "Elizabeth",
+          "state": "NJ",
+          "appointment": "2026-09-14T09:00:00",
+          "reference": "PU 55712 / PO 44819"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Raloworth Grocers DC",
+          "city": "Dallas",
+          "state": "TX",
+          "appointment": "2026-09-15T09:00:00",
+          "reference": "APPT DAL-20419"
+        }
+      ],
+      "linehaulCents": 245000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 245000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": 15000,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4471/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "CR-100842",
+      "loadNumber": "MG-4471",
+      "carrierName": "Cedar Ridge Transport LLC",
+      "invoiceDate": "2026-09-21",
+      "remitTo": "Cedar Ridge Transport LLC",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Elizabeth NJ to Dallas TX (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 245000,
+          "amountCents": 245000
+        }
+      ],
+      "totalCents": 245000,
+      "documentPath": "/documents/MG-4471/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4471",
+      "signed": true,
+      "signerName": "L. Mayfield",
+      "deliveredOn": "2026-09-15",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Halenholm Foods",
+          "appointment": "2026-09-14T09:00:00",
+          "arrival": "2026-09-14T08:31:00",
+          "checkIn": "2026-09-14T08:44:00",
+          "departure": "2026-09-14T10:20:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Raloworth Grocers DC",
+          "appointment": "2026-09-15T09:00:00",
+          "arrival": "2026-09-15T08:52:00",
+          "checkIn": "2026-09-15T09:12:00",
+          "departure": "2026-09-15T10:31:00",
+          "signedBy": "L. Mayfield",
+          "signaturePresent": true,
+          "notes": []
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4471/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4472",
+    "rateCon": {
+      "loadNumber": "MG-4472",
+      "revision": 1,
+      "issuedOn": "2026-10-03",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Blackwater Haulage Inc",
+        "mcNumber": "881210",
+        "dotNumber": "3380112",
+        "address": "Shreveport, LA",
+        "contactName": "R. Cormier \u00b7 (318) 555-0155",
+        "email": "billing@blackwaterhaulage.com",
+        "phone": "(318) 555-0111"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Rio Verde Produce Cold Storage",
+          "city": "Laredo",
+          "state": "TX",
+          "appointment": "2026-10-06T14:00:00",
+          "reference": "PU 8841 / PO 55210"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Bluff City Distribution Center",
+          "city": "Memphis",
+          "state": "TN",
+          "appointment": "2026-10-08T06:00:00",
+          "reference": "APPT MEM-77120"
+        }
+      ],
+      "linehaulCents": 318000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 318000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4472/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "BH-20914",
+      "loadNumber": "MG-4472",
+      "carrierName": "Blackwater Haulage Inc",
+      "invoiceDate": "2026-10-14",
+      "remitTo": "Blackwater Haulage Inc",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Laredo TX to Memphis TN (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 318000,
+          "amountCents": 318000
+        },
+        {
+          "lineNo": 2,
+          "kind": "detention",
+          "rawDescription": "Detention \u2014 Bluff City DC",
+          "quantity": 4.5,
+          "unit": "hour",
+          "rateCents": 7500,
+          "amountCents": 33750
+        }
+      ],
+      "totalCents": 351750,
+      "documentPath": "/documents/MG-4472/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4472",
+      "signed": true,
+      "signerName": "J. Ardoin",
+      "deliveredOn": "2026-10-08",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Rio Verde Produce",
+          "appointment": "2026-10-06T14:00:00",
+          "arrival": "2026-10-06T13:38:00",
+          "checkIn": "2026-10-06T13:52:00",
+          "departure": "2026-10-06T16:05:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Bluff City Distribution Center",
+          "appointment": "2026-10-08T06:00:00",
+          "arrival": "2026-10-08T05:41:00",
+          "checkIn": "2026-10-08T05:58:00",
+          "departure": "2026-10-08T11:22:00",
+          "signedBy": "J. Ardoin",
+          "signaturePresent": true,
+          "notes": [
+            "Driver notified broker of delay at 07:41 by email.",
+            "Trailer temperature 33.8\u00b0F at release."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4472/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4473",
+    "rateCon": {
+      "loadNumber": "MG-4473",
+      "revision": 1,
+      "issuedOn": "2026-10-10",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Summit Line Carriers",
+        "mcNumber": "1044771",
+        "dotNumber": "2810330",
+        "address": "Columbus, OH",
+        "contactName": "M. Halloran \u00b7 (614) 555-0190",
+        "email": "invoices@summitlinecarriers.com",
+        "phone": "(614) 555-0122"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Groveport Fulfillment Center",
+          "city": "Columbus",
+          "state": "OH",
+          "appointment": "2026-10-13T08:30:00",
+          "reference": "PU 2210 / PO 90014"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Ridgeline Distribution",
+          "city": "Kansas City",
+          "state": "MO",
+          "appointment": "2026-10-15T10:00:00",
+          "reference": "APPT KC-33810"
+        }
+      ],
+      "linehaulCents": 189000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 189000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4473/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "SC-77420",
+      "loadNumber": "MG-4473",
+      "carrierName": "Summit Line Carriers",
+      "invoiceDate": "2026-10-21",
+      "remitTo": "Summit Line Carriers",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Columbus OH to Kansas City MO (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 189000,
+          "amountCents": 189000
+        },
+        {
+          "lineNo": 2,
+          "kind": "liftgate",
+          "rawDescription": "Liftgate \u2014 delivery",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 18500,
+          "amountCents": 18500
+        }
+      ],
+      "totalCents": 207500,
+      "documentPath": "/documents/MG-4473/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4473",
+      "signed": true,
+      "signerName": "B. Keller",
+      "deliveredOn": "2026-10-15",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Groveport Fulfillment",
+          "appointment": "2026-10-13T08:30:00",
+          "arrival": "2026-10-13T08:12:00",
+          "checkIn": "2026-10-13T08:30:00",
+          "departure": "2026-10-13T10:02:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Ridgeline Distribution",
+          "appointment": "2026-10-15T10:00:00",
+          "arrival": "2026-10-15T09:47:00",
+          "checkIn": "2026-10-15T10:05:00",
+          "departure": "2026-10-15T12:20:00",
+          "signedBy": "B. Keller",
+          "signaturePresent": true,
+          "notes": [
+            "Dock-level delivery, forklift unload.",
+            "No liftgate required."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4473/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4474",
+    "rateCon": {
+      "loadNumber": "MG-4474",
+      "revision": 1,
+      "issuedOn": "2026-10-17",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Delta Point Trucking LLC",
+        "mcNumber": "755903",
+        "dotNumber": "1994118",
+        "address": "Savannah, GA",
+        "contactName": "L. Pruitt \u00b7 (912) 555-0166",
+        "email": "billing@deltapointtrucking.com",
+        "phone": "(912) 555-0133"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Savannah Port Logistics",
+          "city": "Savannah",
+          "state": "GA",
+          "appointment": "2026-10-19T07:00:00",
+          "reference": "PU 9932 / PO 77012"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Carolina Medical Supply DC",
+          "city": "Charlotte",
+          "state": "NC",
+          "appointment": "2026-10-20T13:00:00",
+          "reference": "APPT CLT-55104"
+        }
+      ],
+      "linehaulCents": 154000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 154000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": 15000,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4474/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "DP-33871",
+      "loadNumber": "MG-4474",
+      "carrierName": "Delta Point Trucking LLC",
+      "invoiceDate": "2026-10-27",
+      "remitTo": "Delta Point Trucking LLC",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Savannah GA to Charlotte NC (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 154000,
+          "amountCents": 154000
+        },
+        {
+          "lineNo": 2,
+          "kind": "lumper",
+          "rawDescription": "Lumper \u2014 consignee unload fee paid by driver",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 17500,
+          "amountCents": 17500
+        }
+      ],
+      "totalCents": 171500,
+      "documentPath": "/documents/MG-4474/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4474",
+      "signed": true,
+      "signerName": "R. Aldridge",
+      "deliveredOn": "2026-10-20",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Savannah Port Logistics",
+          "appointment": "2026-10-19T07:00:00",
+          "arrival": "2026-10-19T06:47:00",
+          "checkIn": "2026-10-19T07:02:00",
+          "departure": "2026-10-19T08:40:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Carolina Medical Supply DC",
+          "appointment": "2026-10-20T13:00:00",
+          "arrival": "2026-10-20T12:38:00",
+          "checkIn": "2026-10-20T13:10:00",
+          "departure": "2026-10-20T15:52:00",
+          "signedBy": "R. Aldridge",
+          "signaturePresent": true,
+          "notes": [
+            "Consignee unload crew used; driver paid lumper.",
+            "Receipt retained by driver."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4474/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4475",
+    "rateCon": {
+      "loadNumber": "MG-4475",
+      "revision": 1,
+      "issuedOn": "2026-10-31",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Redhawk Freightways",
+        "mcNumber": "1128904",
+        "dotNumber": "3177450",
+        "address": "Fresno, CA",
+        "contactName": "E. Salas \u00b7 (559) 555-0144",
+        "email": "ar@redhawkfreightways.com",
+        "phone": "(559) 555-0119"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Central Valley Packing Co",
+          "city": "Fresno",
+          "state": "CA",
+          "appointment": "2026-11-03T06:30:00",
+          "reference": "PU 4410 / PO 61008"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Sonora Retail DC",
+          "city": "Phoenix",
+          "state": "AZ",
+          "appointment": "2026-11-05T11:00:00",
+          "reference": "APPT PHX-88120"
+        }
+      ],
+      "linehaulCents": 242000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 242000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4475/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "RH-5592",
+      "loadNumber": "MG-4475",
+      "carrierName": "Redhawk Freightways",
+      "invoiceDate": "2026-11-21",
+      "remitTo": "Redhawk Freightways (factored)",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Fresno CA to Phoenix AZ (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 242000,
+          "amountCents": 242000
+        }
+      ],
+      "totalCents": 242000,
+      "documentPath": "/documents/MG-4475/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4475",
+      "signed": true,
+      "signerName": "V. Chacon",
+      "deliveredOn": "2026-11-05",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Central Valley Packing",
+          "appointment": "2026-11-03T06:30:00",
+          "arrival": "2026-11-03T06:11:00",
+          "checkIn": "2026-11-03T06:30:00",
+          "departure": "2026-11-03T08:05:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Sonora Retail DC",
+          "appointment": "2026-11-05T11:00:00",
+          "arrival": "2026-11-05T10:44:00",
+          "checkIn": "2026-11-05T11:02:00",
+          "departure": "2026-11-05T13:15:00",
+          "signedBy": "V. Chacon",
+          "signaturePresent": true,
+          "notes": []
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4475/proof-of-delivery.pdf"
+    },
+    "priorInvoices": [
+      {
+        "invoiceNumber": "RH-5471",
+        "loadNumber": "MG-4475",
+        "carrierName": "Redhawk Freightways",
+        "invoiceDate": "2026-11-06",
+        "lines": [],
+        "totalCents": 242000,
+        "documentPath": "/documents/MG-4475/prior-invoice.pdf"
+      }
+    ]
+  },
+  {
+    "loadNumber": "MG-4476",
+    "rateCon": {
+      "loadNumber": "MG-4476",
+      "revision": 1,
+      "issuedOn": "2026-11-07",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Pinehurst Carriers Inc",
+        "mcNumber": "967221",
+        "dotNumber": "2605583",
+        "address": "Allentown, PA",
+        "contactName": "K. Dorne \u00b7 (610) 555-0171",
+        "email": "billing@pinehurstcarriers.com",
+        "phone": "(610) 555-0140"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Lehigh Valley Foods",
+          "city": "Allentown",
+          "state": "PA",
+          "appointment": "2026-11-09T09:30:00",
+          "reference": "PU 6612 / PO 33019"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "James River Grocers",
+          "city": "Richmond",
+          "state": "VA",
+          "appointment": "2026-11-10T10:30:00",
+          "reference": "APPT RIC-44081"
+        }
+      ],
+      "linehaulCents": 167500,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 167500,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 6500,
+          "maxChargeCents": 20000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $65.00 per hour, maximum $200.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4476/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "PH-61208",
+      "loadNumber": "MG-4476",
+      "carrierName": "Pinehurst Carriers Inc",
+      "invoiceDate": "2026-11-17",
+      "remitTo": "Pinehurst Carriers Inc",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Allentown PA to Richmond VA (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 167500,
+          "amountCents": 167500
+        },
+        {
+          "lineNo": 2,
+          "kind": "detention",
+          "rawDescription": "Detention \u2014 James River Grocers",
+          "quantity": 3.0,
+          "unit": "hour",
+          "rateCents": 7500,
+          "amountCents": 22500
+        }
+      ],
+      "totalCents": 190000,
+      "documentPath": "/documents/MG-4476/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4476",
+      "signed": true,
+      "signerName": "H. Bissette",
+      "deliveredOn": "2026-11-10",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Lehigh Valley Foods",
+          "appointment": "2026-11-09T09:30:00",
+          "arrival": "2026-11-09T09:14:00",
+          "checkIn": "2026-11-09T09:31:00",
+          "departure": "2026-11-09T11:12:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "James River Grocers",
+          "appointment": "2026-11-10T10:30:00",
+          "arrival": "2026-11-10T10:14:00",
+          "checkIn": "2026-11-10T10:20:00",
+          "departure": null,
+          "signedBy": "H. Bissette",
+          "signaturePresent": true,
+          "notes": [
+            "Receiver signed at 13:40; release time not recorded.",
+            "Driver waited in door 8."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4476/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4477",
+    "rateCon": {
+      "loadNumber": "MG-4477",
+      "revision": 1,
+      "issuedOn": "2026-11-10",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Gulfstream Logistics Co",
+        "mcNumber": "1188003",
+        "dotNumber": "3302419",
+        "address": "Mobile, AL",
+        "contactName": "N. Boudreaux \u00b7 (251) 555-0188",
+        "email": "billing@gulfstreamlogistics.co",
+        "phone": "(251) 555-0157"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Port City Steel Supply",
+          "city": "Mobile",
+          "state": "AL",
+          "appointment": "2026-11-12T08:00:00",
+          "reference": "PU 7710 / PO 22004"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Bayou Chemical Depot",
+          "city": "Baton Rouge",
+          "state": "LA",
+          "appointment": "2026-11-13T15:00:00",
+          "reference": "APPT BTR-99017"
+        }
+      ],
+      "linehaulCents": 172000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 172000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4477/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "GL-90233",
+      "loadNumber": "MG-4477",
+      "carrierName": "Gulfstream Logistics Co",
+      "invoiceDate": "2026-11-19",
+      "remitTo": "Gulfstream Logistics Co",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Mobile AL to Baton Rouge LA (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 172000,
+          "amountCents": 172000
+        },
+        {
+          "lineNo": 2,
+          "kind": "tonu",
+          "rawDescription": "Truck ordered not used \u2014 cancelled after dispatch",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 20000,
+          "amountCents": 20000
+        }
+      ],
+      "totalCents": 192000,
+      "documentPath": "/documents/MG-4477/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4477",
+      "signed": true,
+      "signerName": "T. Rowe",
+      "deliveredOn": "2026-11-13",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Port City Steel Supply",
+          "appointment": "2026-11-12T08:00:00",
+          "arrival": "2026-11-12T07:46:00",
+          "checkIn": "2026-11-12T08:03:00",
+          "departure": "2026-11-12T09:35:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Bayou Chemical Depot",
+          "appointment": "2026-11-13T15:00:00",
+          "arrival": "2026-11-13T14:36:00",
+          "checkIn": "2026-11-13T14:55:00",
+          "departure": "2026-11-13T16:40:00",
+          "signedBy": "T. Rowe",
+          "signaturePresent": true,
+          "notes": [
+            "Steel coils delivered and signed for.",
+            "Tarps removed at delivery."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4477/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4478",
+    "rateCon": {
+      "loadNumber": "MG-4478",
+      "revision": 2,
+      "issuedOn": "2026-11-15",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Ironline Transport",
+        "mcNumber": "883412",
+        "dotNumber": "2245590",
+        "address": "Laredo, TX",
+        "contactName": "G. Villarreal \u00b7 (956) 555-0163",
+        "email": "ar@ironlinetransport.com",
+        "phone": "(956) 555-0128"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Laredo Bonded Warehouse",
+          "city": "Laredo",
+          "state": "TX",
+          "appointment": "2026-11-17T16:00:00",
+          "reference": "PU 3390 / PO 11022"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Alamo Industrial Supply",
+          "city": "San Antonio",
+          "state": "TX",
+          "appointment": "2026-11-18T09:00:00",
+          "reference": "APPT SAT-22015"
+        }
+      ],
+      "linehaulCents": 115000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 115000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 6500,
+          "maxChargeCents": 25000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $65.00 per hour, maximum $250.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4478/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "IT-44109",
+      "loadNumber": "MG-4478",
+      "carrierName": "Ironline Transport",
+      "invoiceDate": "2026-11-24",
+      "remitTo": "Ironline Transport",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Laredo TX to San Antonio TX (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 115000,
+          "amountCents": 115000
+        },
+        {
+          "lineNo": 2,
+          "kind": "detention",
+          "rawDescription": "Detention \u2014 08:13 arrival to 12:40 release",
+          "quantity": 4.45,
+          "unit": "hour",
+          "rateCents": 7500,
+          "amountCents": 33375
+        }
+      ],
+      "totalCents": 148375,
+      "documentPath": "/documents/MG-4478/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4478",
+      "signed": true,
+      "signerName": "E. Campos",
+      "deliveredOn": "2026-11-18",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Laredo Bonded Warehouse",
+          "appointment": "2026-11-17T16:00:00",
+          "arrival": "2026-11-17T15:41:00",
+          "checkIn": "2026-11-17T16:04:00",
+          "departure": "2026-11-17T17:26:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Alamo Industrial Supply",
+          "appointment": "2026-11-18T09:00:00",
+          "arrival": "2026-11-18T08:13:00",
+          "checkIn": "2026-11-18T09:07:00",
+          "departure": "2026-11-18T12:40:00",
+          "signedBy": "E. Campos",
+          "signaturePresent": true,
+          "notes": [
+            "Driver called dispatch at 12:05 about the delay.",
+            "Appointment honoured at 09:00."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4478/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4479",
+    "rateCon": {
+      "loadNumber": "MG-4479",
+      "revision": 1,
+      "issuedOn": "2026-11-18",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Coastal Bend Freight",
+        "mcNumber": "1012288",
+        "dotNumber": "2956711",
+        "address": "Corpus Christi, TX",
+        "contactName": "I. Garza \u00b7 (361) 555-0195",
+        "email": "billing@coastalbendfreight.com",
+        "phone": "(361) 555-0170"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Harbor Metals",
+          "city": "Corpus Christi",
+          "state": "TX",
+          "appointment": "2026-11-20T07:30:00",
+          "reference": "PU 1180 / PO 44601"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Ship Channel Plastics",
+          "city": "Houston",
+          "state": "TX",
+          "appointment": "2026-11-20T16:30:00",
+          "reference": "APPT HOU-70118"
+        }
+      ],
+      "linehaulCents": 98000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 98000,
+      "accessorials": {
+        "detention": {
+          "freeHours": 2,
+          "hourlyRateCents": 5000,
+          "maxChargeCents": 15000,
+          "clock": "laterOfAppointmentAndCheckIn",
+          "noticeRequiredBeforeFreeTimeExpires": true,
+          "requiresFacilitySignature": true,
+          "clauseText": "Detention: free time begins two (2) hours after the later of the scheduled appointment time and the driver's check-in at the facility. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in/out times are required, and the carrier must notify Northbridge before free time expires."
+        },
+        "tonuCents": 20000,
+        "layoverCentsPerDay": 25000,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4479/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "CB-22017",
+      "loadNumber": "MG-4479",
+      "carrierName": "Coastal Bend Freight",
+      "invoiceDate": "2026-11-25",
+      "remitTo": "Coastal Bend Freight",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Corpus Christi TX to Houston TX",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 98000,
+          "amountCents": 98000
+        },
+        {
+          "lineNo": 2,
+          "kind": "fuel",
+          "rawDescription": "Fuel surcharge \u2014 DOE index week 47",
+          "quantity": 188,
+          "unit": "mile",
+          "rateCents": 166,
+          "amountCents": 31200
+        }
+      ],
+      "totalCents": 129200,
+      "documentPath": "/documents/MG-4479/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4479",
+      "signed": true,
+      "signerName": "K. Bui",
+      "deliveredOn": "2026-11-20",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Harbor Metals",
+          "appointment": "2026-11-20T07:30:00",
+          "arrival": "2026-11-20T07:12:00",
+          "checkIn": "2026-11-20T07:30:00",
+          "departure": "2026-11-20T08:55:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Ship Channel Plastics",
+          "appointment": "2026-11-20T16:30:00",
+          "arrival": "2026-11-20T16:12:00",
+          "checkIn": "2026-11-20T16:30:00",
+          "departure": "2026-11-20T18:05:00",
+          "signedBy": "K. Bui",
+          "signaturePresent": true,
+          "notes": [
+            "Pipe offloaded by consignee crane.",
+            "No exceptions noted."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": false,
+      "documentPath": "/documents/MG-4479/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  },
+  {
+    "loadNumber": "MG-4480",
+    "rateCon": {
+      "loadNumber": "MG-4480",
+      "revision": 1,
+      "issuedOn": "2026-11-28",
+      "broker": {
+        "name": "Northbridge Freight Solutions LLC",
+        "mcNumber": "1184402",
+        "dotNumber": "3091884",
+        "address": "4400 Post Oak Pkwy, Suite 1200, Houston, TX 77027",
+        "contactName": "Renata Okafor",
+        "email": "ap@northbridgefreight.com",
+        "phone": "(713) 555-0148"
+      },
+      "carrier": {
+        "name": "Lantern Peak Hauling",
+        "mcNumber": "1099113",
+        "dotNumber": "3120984",
+        "address": "Denver, CO",
+        "contactName": "B. Sorenson \u00b7 (303) 555-0182",
+        "email": "ar@lanternpeakhauling.com",
+        "phone": "(303) 555-0164"
+      },
+      "stops": [
+        {
+          "sequence": 1,
+          "type": "pickup",
+          "facility": "Front Range Beverage",
+          "city": "Denver",
+          "state": "CO",
+          "appointment": "2026-12-01T05:00:00",
+          "reference": "PU 5501 / PO 88210"
+        },
+        {
+          "sequence": 2,
+          "type": "delivery",
+          "facility": "Wasatch Grocery DC",
+          "city": "Salt Lake City",
+          "state": "UT",
+          "appointment": "2026-12-03T07:30:00",
+          "reference": "APPT SLC-31009"
+        }
+      ],
+      "linehaulCents": 209000,
+      "fuelIncluded": true,
+      "fuelCents": null,
+      "totalToCarrierCents": 209000,
+      "accessorials": {
+        "detention": null,
+        "tonuCents": null,
+        "layoverCentsPerDay": null,
+        "lumperCapCents": null,
+        "lumperRequiresReceipt": true,
+        "liftgateAuthorized": false,
+        "extraStopCents": null,
+        "requiresPreApproval": true,
+        "clauseText": "No accessorial charge \u2014 detention, layover, lumper, liftgate, TONU or extra stop \u2014 is payable unless it is stated on this rate confirmation or approved in writing by Northbridge Freight Solutions before the charge is incurred. Detention requires facility in/out times. Lumper fees require an itemised receipt. Any charge not stated here will be deducted from the carrier's invoice."
+      },
+      "paymentTermsDays": 30,
+      "documentPath": "/documents/MG-4480/rate-confirmation.pdf"
+    },
+    "invoice": {
+      "invoiceNumber": "LP-7712",
+      "loadNumber": "MG-4480",
+      "carrierName": "Lantern Peak Hauling",
+      "invoiceDate": "2026-12-07",
+      "remitTo": "Lantern Peak Hauling",
+      "lines": [
+        {
+          "lineNo": 1,
+          "kind": "linehaul",
+          "rawDescription": "Linehaul \u2014 Denver CO to Salt Lake City UT (all-in)",
+          "quantity": 1,
+          "unit": "flat",
+          "rateCents": 209000,
+          "amountCents": 209000
+        },
+        {
+          "lineNo": 2,
+          "kind": "detention",
+          "rawDescription": "Detention \u2014 Wasatch Grocery DC",
+          "quantity": 4.0,
+          "unit": "hour",
+          "rateCents": 6000,
+          "amountCents": 24000
+        }
+      ],
+      "totalCents": 233000,
+      "documentPath": "/documents/MG-4480/carrier-invoice.pdf"
+    },
+    "pod": {
+      "loadNumber": "MG-4480",
+      "signed": true,
+      "signerName": "S. Archuleta",
+      "deliveredOn": "2026-12-03",
+      "stops": [
+        {
+          "type": "pickup",
+          "facility": "Front Range Beverage",
+          "appointment": "2026-12-01T05:00:00",
+          "arrival": "2026-12-01T04:48:00",
+          "checkIn": "2026-12-01T05:02:00",
+          "departure": "2026-12-01T06:50:00",
+          "signedBy": null,
+          "signaturePresent": true,
+          "notes": []
+        },
+        {
+          "type": "delivery",
+          "facility": "Wasatch Grocery DC",
+          "appointment": "2026-12-03T07:30:00",
+          "arrival": "2026-12-03T07:20:00",
+          "checkIn": "2026-12-03T07:33:00",
+          "departure": "2026-12-03T11:34:00",
+          "signedBy": "S. Archuleta",
+          "signaturePresent": true,
+          "notes": [
+            "Facility time sheet signed by receiving lead.",
+            "Trailer temp 37.6\u00b0F at release."
+          ]
+        }
+      ],
+      "lumperReceiptAttached": false,
+      "detentionFormAttached": true,
+      "documentPath": "/documents/MG-4480/proof-of-delivery.pdf"
+    },
+    "priorInvoices": []
+  }
+]

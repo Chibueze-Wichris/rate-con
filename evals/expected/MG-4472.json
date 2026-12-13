@@ -1,0 +1,29 @@
+{
+  "loadNumber": "MG-4472",
+  "verdict": "recoverable",
+  "totals": {
+    "invoicedCents": 351750,
+    "approvedCents": 333000,
+    "recoverableCents": 18750,
+    "heldCents": 0,
+    "atRiskCents": 18750
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "kind": "linehaul",
+      "status": "approve",
+      "allowedCents": 318000
+    },
+    {
+      "lineNo": 2,
+      "kind": "detention",
+      "status": "shortPay",
+      "allowedCents": 15000,
+      "varianceCents": 18750,
+      "rule": "detention-cap",
+      "workings": "Clock start 06:00 (later of appt 06:00 and check-in 05:58). Free time ends 08:00. Release 11:22 = 3.37 hr -> 3.50 hr rounded up. 3.50 x $50 = $175.00, capped at $150.00. Invoice: 4.50 x $75 = $337.50."
+    }
+  ],
+  "_note": "Hand-verified ground truth. Figures are computed from the printed documents, not from the engine."
+}
