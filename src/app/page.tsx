@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Footer, Nav } from '@/components/chrome';
 import { auditCorpus } from '@/lib/corpus';
 import { formatUsd } from '@/lib/money';
-import { atRiskOf, kindLabel, summarise } from '@/lib/summary';
+import { atRiskOf, findingLabel, summarise } from '@/lib/summary';
 
 export default function Home() {
   const audits = auditCorpus();
@@ -87,7 +87,7 @@ export default function Home() {
                   {headline.map(({ audit, line, atRisk }) => (
                     <div className="receipt-row" key={`${audit.loadNumber}-${line.lineNo}`}>
                       <div>
-                        <div style={{ fontWeight: 550 }}>{kindLabel(line.kind)}</div>
+                        <div style={{ fontWeight: 550 }}>{findingLabel(line)}</div>
                         <div className="tiny muted">
                           {audit.loadNumber} · {audit.carrierName}
                         </div>
@@ -171,7 +171,7 @@ export default function Home() {
               {findings.slice(0, 6).map(({ audit, line, atRisk }) => (
                 <Link className="finding" href={`/audit/${audit.loadNumber}`} key={`${audit.loadNumber}-${line.lineNo}`}>
                   <div className="top">
-                    <h4>{kindLabel(line.kind)}</h4>
+                    <h4>{findingLabel(line)}</h4>
                     <span className="amt">{formatUsd(atRisk)}</span>
                   </div>
                   <p>{line.reasons[0]}</p>

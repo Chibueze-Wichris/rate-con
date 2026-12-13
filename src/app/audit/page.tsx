@@ -5,7 +5,7 @@ import { PrintButton } from '@/components/print-button';
 import { UnlockGate } from '@/components/unlock-gate';
 import { auditCorpus, FREE_PREVIEW_LOADS } from '@/lib/corpus';
 import { formatUsd } from '@/lib/money';
-import { atRiskOf, kindLabel, summarise } from '@/lib/summary';
+import { atRiskOf, findingLabel, summarise } from '@/lib/summary';
 
 export const metadata = {
   title: 'Margin leak audit · 10 loads · MarginGuard',
@@ -226,7 +226,7 @@ export default async function AuditPage() {
                           {loadNumber}
                         </td>
                         <td>
-                          <div style={{ fontWeight: 550 }}>{kindLabel(line.kind)}</div>
+                          <div style={{ fontWeight: 550 }}>{findingLabel(line)}</div>
                           <div className="tiny muted">{line.description}</div>
                         </td>
                         <td className="mono" style={{ fontSize: 12 }}>

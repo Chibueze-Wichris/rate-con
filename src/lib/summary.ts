@@ -46,6 +46,38 @@ export function kindLabel(kind: AccessorialKind): string {
   return KIND_LABELS[kind];
 }
 
+/**
+ * The label used in findings lists. "Linehaul" is a poor description of a
+ * duplicate invoice, so the rule wins when it says more than the charge type.
+ */
+export function findingLabel(line: LineVerdict): string {
+  if ('rule' in line) {
+    switch (line.rule) {
+      case 'duplicate-invoice':
+        return 'Duplicate invoice';
+      case 'fuel-included':
+        return 'Fuel on an all-in rate';
+      case 'detention-no-terms':
+        return 'Detention, no terms agreed';
+      case 'detention-no-evidence':
+        return 'Detention, no release time';
+      case 'detention-clock':
+        return 'Detention clock';
+      case 'detention-cap':
+        return 'Detention rate and cap';
+      case 'tonu-delivered':
+        return 'TONU on a delivered load';
+      case 'liftgate-unauthorized':
+        return 'Unauthorised liftgate';
+      case 'lumper-no-receipt':
+        return 'Lumper, no receipt';
+      default:
+        break;
+    }
+  }
+  return KIND_LABELS[line.kind];
+}
+
 export function atRiskOf(line: LineVerdict): Cents {
   if (line.status === 'shortPay' || line.status === 'dispute') return line.varianceCents;
   if (line.status === 'needsEvidence') return line.heldCents;
