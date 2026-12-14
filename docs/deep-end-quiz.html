@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Deep End — 20 written questions on MarginGuard</title>
+<style>
+  :root{
+    --paper:#fbfaf6; --card:#fff; --ink:#16140f; --ink2:#3b372e; --muted:#6f6a5e; --line:#e2ddd2;
+    --accent:#a2500a; --accent-soft:#f6e6d5; --ok:#067647; --ok-soft:#e6f4ec;
+    --risk:#b42318; --risk-soft:#fdecea; --hold:#8a5a00; --hold-soft:#fdf3e0;
+    --serif:ui-serif,Georgia,'Times New Roman',serif; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink2);font:16px/1.62 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+  .shell{max-width:860px;margin:0 auto;padding:0 22px 80px}
+  header.top{padding:32px 0 16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-family:var(--serif);font-size:clamp(26px,4.2vw,38px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:10px 0 8px}
+  .lede{font-size:15.5px;color:var(--muted);max-width:64ch;margin:0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:20px 0}
+  .panel h2{font-family:var(--serif);font-size:19px;color:var(--ink);margin:0 0 10px}
+  .rules{margin:0;padding-left:20px;font-size:14.5px}
+  .rules li{margin:6px 0}
+  .rules b{color:var(--ink)}
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .clock{font-family:var(--mono);font-size:20px;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+  .clock.warn{color:var(--hold)}
+  .clock.danger{color:var(--risk)}
+  .bar{height:6px;background:#eee8dc;border-radius:99px;overflow:hidden;margin:8px 0 18px}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px}
+  .topic{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .q h3{font-family:var(--serif);font-size:19.5px;line-height:1.35;color:var(--ink);margin:8px 0 6px;font-weight:600}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:11px 13px}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  input[type=text]{font-family:var(--mono);font-size:14.5px}
+  .row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+  button.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;padding:9px 16px;cursor:pointer}
+  button.btn.ghost{background:transparent;color:var(--ink)}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  .answer{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .answer .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .model{background:var(--ok-soft);border:1px solid #cfe6da;border-left:3px solid var(--ok);border-radius:4px;padding:13px 15px;font-size:14.5px}
+  .rubric{margin:12px 0 0;padding-left:18px;font-size:14px}
+  .rubric li{margin:5px 0}
+  .self{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .self button{font:inherit;font-size:13.5px;border-radius:4px;padding:8px 13px;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink2)}
+  .self button:hover{border-color:var(--accent)}
+  .self button.chosen{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .auto{margin-top:14px;font-size:14px;padding:10px 13px;border-radius:4px;border:1px solid var(--line)}
+  .auto.good{background:var(--ok-soft);border-left:3px solid var(--ok)}
+  .auto.bad{background:var(--risk-soft);border-left:3px solid var(--risk)}
+  .end h2{font-family:var(--serif);font-size:26px;color:var(--ink);margin:0 0 8px}
+  .grade{font-family:var(--mono);font-size:46px;letter-spacing:-.03em;color:var(--accent);margin:8px 0 2px}
+  .meta{font-size:13px;color:var(--muted);margin:0 0 16px}
+  .band{font-size:15px;color:var(--ink2);margin:0 0 20px;max-width:64ch}
+  .rev{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--risk);border-radius:4px;padding:12px 15px;font-size:14px;margin-bottom:10px}
+  .rev b{display:block;color:var(--ink);margin-bottom:4px}
+  .rev .m{color:var(--ok);margin-top:6px}
+  .hidden{display:none}
+  .fine{font-size:12px;color:var(--muted);margin-top:24px}
+  kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:1px 5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="eyebrow">MarginGuard · written theory, 30 minutes, self-scored against a rubric</div>
+    <h1>The Deep End</h1>
+    <p class="lede">Twenty questions in your own words: twelve explanations, eight fill-in-the-blanks. No options to guess from — if you can write it, you know it.</p>
+  </header>
+
+  <div class="panel" id="intro">
+    <h2>Rules of the exercise</h2>
+    <ul class="rules">
+      <li><b>30 minutes, total.</b> About 90 seconds a question. The clock starts when you press begin and does not pause.</li>
+      <li><b>Write first, reveal second.</b> Type your answer, then open the model answer. Reading the answer first turns this into a reading test.</li>
+      <li><b>You are the judge, and you have a rubric.</b> That is deliberate: the same discipline this app applies to its own AI features — a written rubric, scored honestly. Three bullets hit = 2 points, two = 1, one or none = 0.</li>
+      <li><b>Blanks are graded by script</b> — exact-ish match, no partial credit, because a cent off is off.</li>
+      <li><b>40 points total.</b> You will see every miss with the model answer at the end.</li>
+    </ul>
+    <div class="row"><button class="btn" id="begin">Begin — start the clock <span aria-hidden="true">→</span></button></div>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="hud">
+      <span id="counter">Question 1 of 20</span>
+      <span id="points">0 / 40</span>
+      <span class="clock" id="clock">30:00</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="q" id="qcard">
+      <div class="topic" id="topic"></div>
+      <h3 id="question"></h3>
+      <p class="hint" id="hint"></p>
+      <div id="inputWrap"></div>
+      <div class="row">
+        <button class="btn ghost" id="skip" type="button">Skip</button>
+        <button class="btn" id="reveal" type="button">Reveal the answer</button>
+      </div>
+      <div class="answer hidden" id="answer"></div>
+      <div class="row hidden" id="nextRow">
+        <button class="btn" id="next" type="button">Next question <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <p class="fine">Keys: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> reveals the answer · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> self-score · <kbd>Enter</kbd> next.</p>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="panel end">
+      <h2>Result</h2>
+      <div class="grade" id="grade">0 / 40</div>
+      <p class="meta" id="timing"></p>
+      <p class="band" id="band"></p>
+      <div id="review"></div>
+      <div class="row"><button class="btn ghost" id="again" type="button">Run it again</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BANK = [
+    {
+      type: "blank",
+      topic: "The answer key",
+      q: "The end-to-end eval checks ten hand-verified loads. It agrees on ___ of 18 invoice lines.",
+      hint: "One number, as written in the eval output.",
+      accept: ["18/18", "18", "eighteen", "18 of 18"],
+      display: "18/18",
+      note: "Ten loads, eighteen lines, exact to the cent. That is what 'objective, per-example ground truth' means in practice."
+    },
+    {
+      type: "explain",
+      topic: "Where a model may not work",
+      q: "Explain why no language model is allowed to decide whether a $337.50 detention charge is payable.",
+      hint: "Two clauses: what a model is good for, and what repeatability buys you.",
+      model: "A model is a reader and a writer, not a judge. Reading a handwritten POD into typed fields can be checked against the paper afterwards; deciding a payable amount cannot be checked by eye at scale, because the whole point is that the answer is defensible months later when the carrier asks why it was short-paid. So the payable amount is a deterministic function of three documents over integer cents: same inputs, same answer, every time, re-runnable in front of an auditor or a lawyer. The model's output is an input to that function — never the function itself.",
+      rubric: [
+        "Says a model is acceptable for reading/drafting because its output is checkable, but not for judgement.",
+        "Names determinism and repeatability as the reason (same documents → same cents, defensible later).",
+        "Locates the model upstream (extraction, drafting) and the rules at the decision."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "Money",
+      q: "Money is stored as integer ___, never as floating-point dollars.",
+      hint: "One word.",
+      accept: ["cents", "cent"],
+      display: "cents",
+      note: "Integer cents with a branded type means a raw number cannot wander into the money path, and 0.1 + 0.2 can never become the reason a total fails to reconcile."
+    },
+    {
+      type: "explain",
+      topic: "Human disagreement as data",
+      q: "The card recommends 'dispute'. Your AP lead picks 'waived' and pays it. What do you do with that disagreement, and what does it teach you?",
+      hint: "Think about where it ends up and what it is evidence of.",
+      model: "Keep it. That disagreement is free, real ground truth, collected without hiring anyone: the engine read the rate con one way, a person who knows the carrier read it another. Log it as an eval case, look at which line and which clause caused the split, and decide whether the engine was wrong (a reader or rule bug) or the paperwork is genuinely ambiguous (then the honest verdict was 'hold', not 'dispute'). Both outcomes improve the product; a closed card improves nothing.",
+      rubric: [
+        "Keeps the case and treats it as ground truth rather than deleting it.",
+        "Diagnoses between engine error and genuine ambiguity.",
+        "Says the outcome feeds the eval set / watch notes, not just the one invoice."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "The four verdicts",
+      q: "Approved is payable. Short-pay is partly payable. Held needs evidence. The verdict that means nothing is payable as billed is ___.",
+      hint: "One word.",
+      accept: ["dispute", "disputed"],
+      display: "dispute",
+      note: "Approve, short-pay, dispute, hold. Hold exists because a wrong dispute costs more than a slow one."
+    },
+    {
+      type: "explain",
+      topic: "Regression vs average",
+      q: "A prompt raises extraction from 17/20 to 19/20, but one previously clean load now produces a dispute card. Explain what an average hides here and what you do about it.",
+      hint: "Name the thing that pays for the gain.",
+      model: "The average counts points; the product counts accusations. Going from 17 to 19 is two points gained, but the clean load going bad means the app will now tell a broker to fight a carrier over a charge that was fine — a relationship cost that dwarfs a small accuracy gain. So the score you act on is per load, with an explicit regression list, and any load that used to pass and now fails is a blocker by name, not a number to be averaged away.",
+      rubric: [
+        "Says an average hides which load broke and by how much.",
+        "Names the real cost: a wrong dispute/accusation, not a lost point.",
+        "Prescribes per-load pass/fail plus a regression list as the gate."
+      ]
+    },
+    {
+      type: "explain",
+      topic: "Overfitting the answer key",
+      q: "You keep tweaking the prompt until all ten sample loads are perfect. Name the failure mode, the cheap fix, and how you would spot the problem.",
+      hint: "What looks like mastery but is really memorising?",
+      model: "That is overfitting: the prompt has learned these ten documents rather than the job of reading a freight document. The fix is cheap — hold back a few loads (or a few fields) that you never tune against, and check them occasionally. The tell is a widening gap: perfect on the tuned loads, mediocre on the held-out ones, which is exactly what a real customer's eleventh invoice looks like. Turning the score up on the training set after that point is measuring memory, not skill.",
+      rubric: [
+        "Names overfitting / memorising the test set.",
+        "Prescribes a held-out set you never tune on.",
+        "Names the signal: tuned score high, held-back score lower — the gap is the diagnosis."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "Identity",
+      q: "A rate error is one wrong number. A wrong load number is worse, because the load number is the ___ that joins the rate con, the invoice and the POD.",
+      hint: "One word.",
+      accept: ["key", "join key", "primary key", "link"],
+      display: "key",
+      note: "This is why the load number has a 100% target and the money fields do not."
+    },
+    {
+      type: "explain",
+      topic: "Precision and recall",
+      q: "AP says the queue is mostly noise. Name the two metrics in plain words, say which one MarginGuard tunes for, and explain the cost of tuning it the other way.",
+      hint: "Use the words 'caught' and 'wrongly flagged'.",
+      model: "Recall is how much of the real overbilling you catch; precision is how much of what you flag is actually wrong. MarginGuard tunes for precision, because a false accusation costs a carrier relationship and a queue that is mostly right is a queue AP keeps using. Tuning for recall instead catches a few more dollars but buries them in bad flags, so people stop reading the cards — and the real charge gets missed anyway, which is the worst of both worlds.",
+      rubric: [
+        "Defines both correctly in plain language.",
+        "Says the product tunes for precision and why.",
+        "Explains the downstream cost of low precision: people stop trusting the queue."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "The rules being modelled",
+      q: "US freight dispute timing comes from 49 U.S.C. §___, and billing-practice timing from 49 CFR Part ___.",
+      hint: "Two numbers, in order, separated by a comma.",
+      accept: ["13710,378", "13710, 378", "13710 378", "§13710, 378", "13710,part 378"],
+      display: "13710, 378",
+      note: "A dispute filed outside the statutory window is a gift to the carrier, so the clock is part of the evidence packet, not small print."
+    },
+    {
+      type: "explain",
+      topic: "Component evaluation",
+      q: "The engine already scores 10/10 loads end to end. Explain why the PDF reader still needs its own eval, and what it specifically prevents.",
+      hint: "Think about what a tolerant rule can do with a wrong input.",
+      model: "An end-to-end pass can be won by a bad reader if the rules happen to absorb the error — for example the reader returns the cap in dollars, the rule caps the charge at a number small enough that the verdict comes out the same by luck. Then the chain looks perfect while one component is broken, and the first real invoice with different numbers fails in production. Scoring the reader alone against hand-typed fields isolates the failing step and stops the rules silently covering for it.",
+      rubric: [
+        "Says end-to-end success can mask a broken component (compensation or luck).",
+        "Names attribution: which step actually failed.",
+        "Ties it to the first real invoice failing, i.e. the test set's blind spot."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "Model boundary",
+      q: "In this app the model ___ the documents and ___ the letter, but never does the arithmetic.",
+      hint: "Two verbs, in order, separated by a comma.",
+      accept: ["reads,writes", "reads, drafts", "reads,drafts", "extracts,drafts", "reads, writes", "reads, drafts"],
+      display: "reads, drafts",
+      note: "Read and draft are checkable against the paper. Arithmetic is not checkable by eye at scale."
+    },
+    {
+      type: "explain",
+      topic: "Objective vs subjective",
+      q: "Define 'objective with per-example ground truth' and give one field in this product that has it and one that cannot.",
+      hint: "One field has a right answer printed on the page; one does not.",
+      model: "Objective with per-example ground truth means every example has a known correct output, so a script can compare and score without opinion: the detention cap on MG-4472 is $150.00 or it is not, and the check-in time is 05:58 or it is not. The dispute letter has no single right answer — two letters can both be correct and read very differently — so it needs a rubric and a judge instead. Mixing the two up is how teams end up 'testing' tone with string equality.",
+      rubric: [
+        "Defines ground truth as a known correct answer per example, checked by code.",
+        "Gives an objective example (cap, cents, timestamp, load number).",
+        "Gives a subjective counter-example (letter tone/wording) and says it needs a rubric."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "The compounding part",
+      q: "Every caught charge and every human waiver is filed against carrier × lane × ___, which is what makes the watch notes compound.",
+      hint: "The third dimension besides carrier and lane.",
+      accept: ["charge", "charge type", "charge kind", "kind", "charge-type"],
+      display: "charge type",
+      note: "Same lane, same carrier, same charge — that triple is the unit of institutional memory, and it is why cancelling costs the customer something a spreadsheet cannot rebuild."
+    },
+    {
+      type: "explain",
+      topic: "Determinism as a control",
+      q: "Why does a deterministic money engine make your AI experiments interpretable, and what would be true if the rules were also non-deterministic?",
+      hint: "Use the phrase 'control variable'.",
+      model: "With the rules frozen, any change in the final verdict must have come from the part I deliberately changed — the reader or the letter writer. The deterministic engine is the control variable. If the rules were non-deterministic too, two runs of the same code could disagree, so a score going up or down would have two possible explanations and the experiment would tell me nothing. It also means a regression is unambiguous: same rules, worse result, so the change I just made is guilty.",
+      rubric: [
+        "Uses the idea of a control variable / one thing changing at a time.",
+        "Says nondeterministic rules would make a score change unattributable.",
+        "Mentions reproducibility across runs or months."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "Pricing",
+      q: "Annual is priced at ___ months of the monthly fee.",
+      hint: "A number.",
+      accept: ["10", "ten"],
+      display: "10",
+      note: "$299 monthly, $2,990 annual — ten months' price, with the back-audit, the CSV export and the scorecards on annual only."
+    },
+    {
+      type: "explain",
+      topic: "The gate",
+      q: "You have one afternoon and no API keys. Explain what you build first and why that beats wiring the pipeline.",
+      hint: "What can you test without any key at all?",
+      model: "I build the extraction answer key and the field scorer, because both need zero keys: the documents are already in the repo and the expected values already exist. That gives me a measurable baseline the moment Gemini is switched on — I know what 19/21 money fields looks like before I have anything to compare it to. Wiring Resend and Gemini first gives me a demo whose quality I cannot describe, so the first real invoice becomes the only test, and it is a test I cannot repeat.",
+      rubric: [
+        "Chooses the key/scorer (or another objective harness) and says keys are not needed for it.",
+        "Explains the baseline: measurement exists before the feature.",
+        "Contrasts with a demo whose quality is unmeasurable / a one-shot production test."
+      ]
+    },
+    {
+      type: "blank",
+      topic: "The guarantee",
+      q: "The 30-day guarantee refunds the month unless the first 30 days catch ___ times the monthly fee in unapproved charges.",
+      hint: "A number.",
+      accept: ["3", "three", "3x"],
+      display: "3",
+      note: "Three times $299 is $897. A guarantee is only credible if the threshold is a number you can compute from the cards you already produced."
+    },
+    {
+      type: "explain",
+      topic: "Logs and traces",
+      q: "Name two things a useful run log line must contain, and write the kind of line that contains none of them.",
+      hint: "Think about what you need three weeks later.",
+      model: "It needs the variable I changed and the measurement after it — model name, prompt version, page order, score, and what differed from the last run, plus the date. The worthless line is 'felt much better today, letters look sharper': no model, no prompt version, no score, no variable, so it can never be compared with anything and it cannot be reproduced. A score without context is a rumour.",
+      rubric: [
+        "Names at least two concrete fields (model, prompt version, page order, score, date, change).",
+        "Writes or describes a line with no measurement context.",
+        "Explains why: reproducibility / comparability three weeks later."
+      ]
+    },
+    {
+      type: "explain",
+      topic: "Human in the loop",
+      q: "Why does the app never send a dispute to a carrier automatically — and what does that restraint give you for free?",
+      hint: "Two answers: one about relationships, one about data.",
+      model: "Two reasons. Relationships: auto-disputing turns a $12 disagreement into a lost carrier, and the person who owns that relationship should own the send. Data: every human decision — approve, short-pay, dispute, hold, waive — is a labelled example produced for free. When the engine says dispute and the person says waive, that mismatch is the most valuable record in the system, because it is a real case where the code and the judgement disagreed. Nothing is sent, and the restraint quietly builds the eval set.",
+      rubric: [
+        "Gives the relationship/accountability reason for not auto-sending.",
+        "Names the human decision as a free label / ground truth.",
+        "Mentions disagreement between engine and human as the highest-value signal."
+      ]
+    }
+  ];
+
+  var DURATION = 30 * 60;
+  var state = { i: 0, points: 0, answers: [], started: 0, finished: false, remaining: DURATION };
+
+  function el(id) { return document.getElementById(id); }
+  var counter = el("counter"), pointsEl = el("points"), clockEl = el("clock"), bar = el("bar");
+  var topicEl = el("topic"), qEl = el("question"), hintEl = el("hint"), inputWrap = el("inputWrap");
+  var revealBtn = el("reveal"), skipBtn = el("skip"), answerEl = el("answer"), nextBtn = el("next"), nextRow = el("nextRow");
+
+  el("begin").addEventListener("click", function () {
+    el("intro").classList.add("hidden");
+    el("quiz").classList.remove("hidden");
+    state.started = Date.now();
+    tick();
+    render();
+  });
+
+  var timer = setInterval(function () {
+    if (!state.started || state.finished) return;
+    state.remaining = DURATION - Math.floor((Date.now() - state.started) / 1000);
+    if (state.remaining <= 0) { state.remaining = 0; tick(); return finish(); }
+    tick();
+  }, 250);
+
+  function tick() {
+    var r = Math.max(0, state.remaining);
+    var m = Math.floor(r / 60), s = r % 60;
+    clockEl.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    clockEl.className = "clock" + (r <= 300 ? " danger" : r <= 600 ? " warn" : "");
+  }
+
+  function render() {
+    var item = BANK[state.i];
+    counter.textContent = "Question " + (state.i + 1) + " of " + BANK.length;
+    pointsEl.textContent = state.points + " / " + (BANK.length * 2);
+    bar.style.width = (state.i / BANK.length) * 100 + "%";
+    topicEl.textContent = item.topic;
+    qEl.textContent = item.q;
+    hintEl.textContent = item.hint;
+    answerEl.className = "answer hidden";
+    answerEl.innerHTML = "";
+    nextRow.className = "row hidden";
+    revealBtn.disabled = false;
+    revealBtn.classList.remove("hidden");
+    skipBtn.classList.remove("hidden");
+
+    inputWrap.innerHTML = "";
+    var input;
+    if (item.type === "blank") {
+      input = document.createElement("input");
+      input.type = "text";
+      input.id = "typed";
+      input.placeholder = "Your answer…";
+      input.autocomplete = "off";
+    } else {
+      input = document.createElement("textarea");
+      input.id = "typed";
+      input.placeholder = "In your own words…";
+    }
+    inputWrap.appendChild(input);
+    input.focus();
+  }
+
+  function normalise(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[§.!?'"’]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  revealBtn.addEventListener("click", function () {
+    var item = BANK[state.i];
+    var input = el("typed");
+    var typed = input ? input.value : "";
+    revealBtn.disabled = true;
+    revealBtn.classList.add("hidden");
+    skipBtn.classList.add("hidden");
+    answerEl.className = "answer";
+    nextRow.className = "row";
+
+    if (item.type === "blank") {
+      var got = item.accept.some(function (option) { return normalise(option) === normalise(typed); });
+      var score = got ? 2 : 0;
+      record(score, typed);
+      answerEl.innerHTML =
+        '<div class="lbl">The answer</div><div class="model"><b style="font-family:var(--mono)">' + item.display + "</b></div>" +
+        '<div class="auto ' + (got ? "good" : "bad") + '">' +
+          (typed.trim() === "" ? "You left it blank." : got ? "Correct — script agreed, 2 points." : "Script says no. You wrote: “" + escapeHtml(typed) + "”.") +
+        "</div>" +
+        '<ul class="rubric"><li>' + item.note + "</li></ul>" +
+        (got ? "" : '<div class="self"><button type="button" id="override">I was right — give me 2 points</button></div>');
+      var override = el("override");
+      if (override) {
+        override.addEventListener("click", function () {
+          var last = state.answers[state.answers.length - 1];
+          state.points += 2;
+          last.score = 2;
+          pointsEl.textContent = state.points + " / " + (BANK.length * 2);
+          override.parentNode.innerHTML = '<span class="small" style="font-size:13px;color:var(--ok)">Accepted manually.</span>';
+        });
+      }
+      nextBtn.focus();
+      return;
+    }
+
+    answerEl.innerHTML =
+      '<div class="lbl">A model answer</div><div class="model">' + item.model + "</div>" +
+      '<div class="lbl" style="margin-top:14px">Score yourself against these</div>' +
+      '<ul class="rubric">' + item.rubric.map(function (line) { return "<li>" + line + "</li>"; }).join("") + "</ul>" +
+      '<div class="self">' +
+        '<button type="button" data-score="2">All three → 2</button>' +
+        '<button type="button" data-score="1">Two → 1</button>' +
+        '<button type="button" data-score="0">One or none → 0</button>' +
+      "</div>" +
+      '<p class="fine" style="margin-top:10px">Your answer was kept in the review: “' + escapeHtml(typed.slice(0, 300)) + (typed.length > 300 ? "…" : "") + "”</p>";
+
+    var buttons = answerEl.querySelectorAll(".self button");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (other) { other.classList.remove("chosen"); });
+        button.classList.add("chosen");
+        record(parseInt(button.dataset.score, 10), typed);
+        nextBtn.focus();
+      });
+    });
+    nextBtn.focus();
+  });
+
+  function record(score, typed) {
+    if (state.answers[state.i]) {
+      state.points -= state.answers[state.i].score;
+    }
+    state.answers[state.i] = { score: score, typed: typed };
+    state.points += score;
+    pointsEl.textContent = state.points + " / " + (BANK.length * 2);
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  skipBtn.addEventListener("click", function () {
+    state.answers[state.i] = { score: 0, typed: "" };
+    state.i += 1;
+    if (state.i >= BANK.length) return finish();
+    render();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (!state.answers[state.i]) return;
+    state.i += 1;
+    if (state.i >= BANK.length) return finish();
+    render();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (!state.started || state.finished) return;
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      if (!revealBtn.disabled) revealBtn.click();
+      return;
+    }
+    if (event.key === "Enter" && !event.shiftKey && answerEl.className === "answer") {
+      event.preventDefault();
+      nextBtn.click();
+      return;
+    }
+    if (["1", "2", "3"].indexOf(event.key) !== -1 && answerEl.className === "answer") {
+      var pick = { "1": "2", "2": "1", "3": "0" }[event.key];
+      var button = answerEl.querySelector('.self button[data-score="' + pick + '"]');
+      if (button) button.click();
+    }
+  });
+
+  function finish() {
+    if (state.finished) return;
+    state.finished = true;
+    clearInterval(timer);
+    var used = Math.min(DURATION, Math.floor((Date.now() - state.started) / 1000));
+    var total = BANK.length * 2;
+
+    el("quiz").classList.add("hidden");
+    el("done").classList.remove("hidden");
+    el("grade").textContent = state.points + " / " + total;
+    el("timing").textContent =
+      "Time used: " + Math.floor(used / 60) + "m " + (used % 60) + "s of 30 minutes · " +
+      state.answers.filter(function (a) { return a && a.score > 0; }).length + " of " + BANK.length + " scored above zero";
+
+    var band;
+    if (state.points >= 34) band = "You could run this eval yourself. Next: type the extraction key for three loads by hand and score one run.";
+    else if (state.points >= 26) band = "Strong. The gaps are details — go back to the questions you scored 1 on and find the missing rubric line.";
+    else if (state.points >= 16) band = "Solid floor. Reread the eight-step loop; most misses will be about measuring one thing at a time.";
+    else band = "Start at the top: build one answer key by hand, then do this again. The second run will feel completely different.";
+    el("band").textContent = band;
+
+    var review = el("review");
+    review.innerHTML = "";
+    BANK.forEach(function (item, index) {
+      var answer = state.answers[index];
+      var score = answer ? answer.score : 0;
+      if (score === 2) return;
+      var div = document.createElement("div");
+      div.className = "rev";
+      div.innerHTML =
+        "<b>Q" + (index + 1) + " · " + item.topic + " — " + score + "/2</b>" +
+        "<div>" + item.q + "</div>" +
+        (item.type === "blank"
+          ? '<div class="m">Answer: ' + item.display + " — " + item.note + "</div>"
+          : '<div class="m">Model answer: ' + item.model + "</div>");
+      review.appendChild(div);
+    });
+    if (!review.children.length) {
+      review.innerHTML = '<div class="rev" style="border-left-color:var(--ok)"><b>Nothing missed.</b>Forty out of forty, inside the clock.</div>';
+    }
+  }
+
+  el("again").addEventListener("click", function () {
+    state = { i: 0, points: 0, answers: [], started: Date.now(), finished: false, remaining: DURATION };
+    el("done").classList.add("hidden");
+    el("quiz").classList.remove("hidden");
+    tick();
+    render();
+  });
+})();
+</script>
+</body>
+</html>
