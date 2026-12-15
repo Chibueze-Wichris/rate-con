@@ -272,4 +272,197 @@
 
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // Lightweight projected 3D scene: a single route corridor, document planes, and depth markers.
+  // Scroll moves the camera through the world; it remains behind the content and never captures input.
+  var depthCanvas = document.getElementById('depthCanvas');
+  var depthContext = depthCanvas && depthCanvas.getContext ? depthCanvas.getContext('2d', { alpha: true }) : null;
+  if (depthCanvas && depthContext) {
+    var depthWidth = 0;
+    var depthHeight = 0;
+    var depthRatio = 1;
+    var depthProgress = 0;
+    var depthNeedsDraw = true;
+    var depthLastFrame = 0;
+    var depthRaf = 0;
+    var depthTime = 0;
+    var depthReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var depthPanels = [];
+    for (var panelIndex = 0; panelIndex < 12; panelIndex += 1) {
+      depthPanels.push({
+        x: Math.sin(panelIndex * 1.72) * 285,
+        y: -2850 + panelIndex * 520,
+        z: 620 + (panelIndex % 4) * 310,
+        yaw: Math.sin(panelIndex * 2.3) * 0.25,
+        pitch: Math.cos(panelIndex * 1.4) * 0.07,
+        width: 170 + (panelIndex % 3) * 18,
+        height: 100 + (panelIndex % 2) * 18,
+        variant: panelIndex % 3
+      });
+    }
+    var depthParticles = [];
+    for (var particleIndex = 0; particleIndex < 88; particleIndex += 1) {
+      depthParticles.push({
+        x: (Math.random() - 0.5) * 1120,
+        y: (Math.random() - 0.5) * 6100,
+        z: 420 + Math.random() * 2050,
+        phase: Math.random() * Math.PI * 2,
+        size: 0.6 + Math.random() * 1.5
+      });
+    }
+    function resizeDepthCanvas() {
+      depthRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      depthWidth = window.innerWidth;
+      depthHeight = window.innerHeight;
+      depthCanvas.width = Math.max(1, Math.round(depthWidth * depthRatio));
+      depthCanvas.height = Math.max(1, Math.round(depthHeight * depthRatio));
+      depthContext.setTransform(depthRatio, 0, 0, depthRatio, 0, 0);
+      depthNeedsDraw = true;
+      if (depthReduced) drawDepthScene(performance.now());
+    }
+    function updateDepthProgress() {
+      var root = document.documentElement;
+      var scrollRange = root.scrollHeight - root.clientHeight;
+      depthProgress = scrollRange > 0 ? Math.min(1, Math.max(0, root.scrollTop / scrollRange)) : 0;
+      depthNeedsDraw = true;
+    }
+    function projectDepthPoint(point, time) {
+      var cameraY = -1600 + depthProgress * 3200;
+      var cameraZ = 0;
+      var rotation = depthProgress * 0.3 + (depthReduced ? 0 : Math.sin(time * 0.00018) * 0.035);
+      var dx = point.x;
+      var dy = point.y - cameraY;
+      var dz = point.z - cameraZ;
+      var cosine = Math.cos(rotation);
+      var sine = Math.sin(rotation);
+      var rotatedX = dx * cosine - dz * sine;
+      var rotatedZ = dx * sine + dz * cosine;
+      if (rotatedZ < 130) return null;
+      var focal = Math.max(depthHeight * 0.94, 420);
+      var scale = focal / rotatedZ;
+      return { x: depthWidth * 0.5 + rotatedX * scale, y: depthHeight * 0.5 + dy * scale, scale: scale, z: rotatedZ };
+    }
+    function drawDepthLine(points, color, width, time) {
+      depthContext.beginPath();
+      var started = false;
+      points.forEach(function (point) {
+        var projected = projectDepthPoint(point, time);
+        if (!projected || projected.x < -140 || projected.x > depthWidth + 140 || projected.y < -140 || projected.y > depthHeight + 140) {
+          started = false;
+          return;
+        }
+        if (!started) { depthContext.moveTo(projected.x, projected.y); started = true; }
+        else depthContext.lineTo(projected.x, projected.y);
+      });
+      depthContext.strokeStyle = color;
+      depthContext.lineWidth = width;
+      depthContext.stroke();
+    }
+    function drawDepthPanel(panel, time) {
+      var floatY = depthReduced ? 0 : Math.sin(time * 0.00065 + panel.variant) * 9;
+      function corner(localX, localY) {
+        return projectDepthPoint({
+          x: panel.x + localX * Math.cos(panel.yaw),
+          y: panel.y + localY + floatY,
+          z: panel.z + localX * Math.sin(panel.yaw) + localY * Math.sin(panel.pitch)
+        }, time);
+      }
+      var halfW = panel.width / 2;
+      var halfH = panel.height / 2;
+      var corners = [corner(-halfW, -halfH), corner(halfW, -halfH), corner(halfW, halfH), corner(-halfW, halfH)];
+      if (corners.some(function (cornerPoint) { return !cornerPoint; })) return;
+      if (corners.every(function (point) { return point.x < -250 || point.x > depthWidth + 250 || point.y < -250 || point.y > depthHeight + 250; })) return;
+      var averageScale = corners.reduce(function (sum, point) { return sum + point.scale; }, 0) / corners.length;
+      var alpha = Math.max(0.12, Math.min(0.62, averageScale * 0.72));
+      depthContext.beginPath();
+      depthContext.moveTo(corners[0].x, corners[0].y);
+      for (var i = 1; i < corners.length; i += 1) depthContext.lineTo(corners[i].x, corners[i].y);
+      depthContext.closePath();
+      depthContext.fillStyle = 'rgba(47,74,58,' + (0.025 + alpha * 0.055) + ')';
+      depthContext.fill();
+      depthContext.strokeStyle = 'rgba(199,255,77,' + (0.12 + alpha * 0.3) + ')';
+      depthContext.lineWidth = Math.max(0.65, averageScale * 1.2);
+      depthContext.stroke();
+
+      function drawLocalBar(x1, y1, x2, y2, opacity, thickness) {
+        var a = corner(x1, y1);
+        var b = corner(x2, y2);
+        if (!a || !b) return;
+        depthContext.beginPath();
+        depthContext.moveTo(a.x, a.y);
+        depthContext.lineTo(b.x, b.y);
+        depthContext.strokeStyle = 'rgba(199,255,77,' + opacity + ')';
+        depthContext.lineWidth = Math.max(thickness, averageScale * thickness * 2);
+        depthContext.stroke();
+      }
+      drawLocalBar(-halfW * 0.72, -halfH * 0.55, halfW * 0.08, -halfH * 0.55, 0.62, 1.1);
+      drawLocalBar(-halfW * 0.72, -halfH * 0.25, halfW * 0.65, -halfH * 0.25, 0.28, 0.8);
+      drawLocalBar(-halfW * 0.72, 0, halfW * 0.35, 0, 0.22, 0.8);
+      drawLocalBar(-halfW * 0.72, halfH * 0.35, halfW * 0.52, halfH * 0.35, 0.34, 0.9);
+      var marker = corner(halfW * 0.68, -halfH * 0.53);
+      if (marker) {
+        depthContext.beginPath();
+        depthContext.arc(marker.x, marker.y, Math.max(1.4, averageScale * 3), 0, Math.PI * 2);
+        depthContext.fillStyle = 'rgba(199,255,77,.9)';
+        depthContext.fill();
+      }
+    }
+    function drawDepthScene(time) {
+      if (!depthContext || !depthWidth || !depthHeight) return;
+      depthTime = time;
+      depthContext.clearRect(0, 0, depthWidth, depthHeight);
+      var corridor = [];
+      var leftRail = [];
+      var rightRail = [];
+      for (var step = 0; step <= 76; step += 1) {
+        var routeY = -3300 + step * 86;
+        var sway = Math.sin(routeY * 0.00135 + (depthReduced ? 0 : time * 0.00018)) * 195;
+        var routeZ = 1020 + Math.cos(routeY * 0.0011) * 175;
+        corridor.push({ x: sway, y: routeY, z: routeZ });
+        leftRail.push({ x: sway - 24, y: routeY, z: routeZ + 10 });
+        rightRail.push({ x: sway + 24, y: routeY, z: routeZ - 10 });
+      }
+      drawDepthLine(corridor, 'rgba(199,255,77,.2)', 1.05, time);
+      drawDepthLine(leftRail, 'rgba(199,255,77,.28)', 0.7, time);
+      drawDepthLine(rightRail, 'rgba(47,74,58,.32)', 0.8, time);
+
+      // Thin orbital rings appear at different depths, so the route feels like a continuous world.
+      for (var ringIndex = 0; ringIndex < 9; ringIndex += 1) {
+        var ringY = -2400 + ringIndex * 600;
+        var ringPoints = [];
+        for (var angleIndex = 0; angleIndex <= 40; angleIndex += 1) {
+          var angle = (angleIndex / 40) * Math.PI * 2;
+          ringPoints.push({ x: Math.cos(angle) * (330 + ringIndex * 8), y: ringY + Math.sin(angle) * 55, z: 880 + Math.sin(angle) * 180 + ringIndex * 40 });
+        }
+        drawDepthLine(ringPoints, ringIndex % 2 ? 'rgba(199,255,77,.12)' : 'rgba(47,74,58,.17)', 0.75, time);
+      }
+
+      depthPanels.slice().sort(function (a, b) { return b.z - a.z; }).forEach(function (panel) { drawDepthPanel(panel, time); });
+      depthParticles.forEach(function (particle) {
+        var drift = depthReduced ? 0 : Math.sin(time * 0.0005 + particle.phase) * 14;
+        var projected = projectDepthPoint({ x: particle.x + drift, y: particle.y + drift * 1.5, z: particle.z }, time);
+        if (!projected || projected.x < 0 || projected.x > depthWidth || projected.y < 0 || projected.y > depthHeight) return;
+        var radius = Math.max(0.55, Math.min(2.3, projected.scale * particle.size * 2.2));
+        depthContext.beginPath();
+        depthContext.arc(projected.x, projected.y, radius, 0, Math.PI * 2);
+        depthContext.fillStyle = particle.phase > 3 ? 'rgba(199,255,77,.48)' : 'rgba(47,74,58,.32)';
+        depthContext.fill();
+      });
+    }
+    function depthLoop(time) {
+      if (!document.hidden && (depthNeedsDraw || (!depthReduced && time - depthLastFrame > 32))) {
+        drawDepthScene(time);
+        depthLastFrame = time;
+        depthNeedsDraw = false;
+      }
+      depthRaf = window.requestAnimationFrame(depthLoop);
+    }
+    window.addEventListener('resize', resizeDepthCanvas, { passive: true });
+    window.addEventListener('scroll', updateDepthProgress, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) depthNeedsDraw = true; });
+    resizeDepthCanvas();
+    updateDepthProgress();
+    if (!depthReduced) depthRaf = window.requestAnimationFrame(depthLoop);
+    else drawDepthScene(performance.now());
+  }
 })();

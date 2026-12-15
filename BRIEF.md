@@ -10,8 +10,8 @@
 - Retain Kiyon cream / soil / forest foundations; electric lime is the signature accent.
 - Space Grotesk, Manrope, DM Mono.
 - Founder photo supplied by the user: `assets/chibueze-kingsley.jpg`.
-- Custom logistics workflow graphic; scroll-responsive ambient backgrounds across every section; sticky top navigation with reading progress and active section.
-- Motion respects `prefers-reduced-motion`.
+- Custom logistics workflow graphic; fixed projected 3D route/document field moves through depth as the visitor scrolls behind translucent section panels; ambient fields shift across every section.
+- Sticky top navigation with reading progress and active section. Motion respects `prefers-reduced-motion`.
 - Voice blends plainspoken authority with technical precision.
 
 ## Journey and content
