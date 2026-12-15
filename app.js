@@ -203,13 +203,29 @@
   function customizeKitForm(form) {
     if (watchedKitForms.has(form)) return;
     watchedKitForms.add(form);
-    var emailInput = form.querySelector('input[name="email_address"], input[type="email"], input[type="text"]');
+    var emailInput = form.querySelector('input[name="email_address"], input[type="email"]');
+    var fields = form.querySelector('.formkit-fields');
     if (emailInput) {
       emailInput.type = 'email';
       emailInput.placeholder = 'Work email';
       emailInput.setAttribute('aria-label', 'Work email');
       emailInput.setAttribute('autocomplete', 'email');
       emailInput.required = true;
+    }
+    if (fields && emailInput && !form.querySelector('input[name="fields[first_name]"]')) {
+      var nameField = document.createElement('div');
+      nameField.className = 'formkit-field';
+      var nameInput = document.createElement('input');
+      nameInput.className = 'formkit-input';
+      nameInput.type = 'text';
+      nameInput.name = 'fields[first_name]';
+      nameInput.placeholder = 'Your name';
+      nameInput.setAttribute('aria-label', 'Your name');
+      nameInput.setAttribute('autocomplete', 'name');
+      nameInput.required = true;
+      nameField.appendChild(nameInput);
+      var emailField = emailInput.closest('.formkit-field');
+      fields.insertBefore(nameField, emailField || emailInput);
     }
     var heading = form.querySelector('.formkit-header h2');
     if (heading) heading.textContent = 'Get the free AI readiness scorecard';

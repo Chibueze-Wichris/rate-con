@@ -27,7 +27,7 @@ Offer → proof → process → founder → contact.
 
 ## Kit signup and contact
 
-- Inline form uses the supplied Kit JS embed (`data-uid="16051170d4"`; associated form ID `8840528`). Kit submits inline; successful response triggers an “Email received” popup.
+- Inline form uses the supplied Kit JS embed (`data-uid="16051170d4"`; associated form ID `8840528`) and collects required first name plus email. Kit submits inline; successful response triggers an “Email received” popup.
 - User reports handling the no-confirmation setting in Kit.
 - Contact address: `chibueze.onyekpere@gmail.com`.
 

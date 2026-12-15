@@ -23,7 +23,7 @@ The founder section uses the supplied portrait at `assets/chibueze-kingsley.jpg`
 
 ## Kit signup
 
-The inline scorecard form uses the supplied Kit JavaScript embed (UID `16051170d4`, form ID `8840528`). Kit handles the submission inline; after a successful response the site opens an **Email received** popup without navigating away. The user has handled Kit's confirmation settings.
+The inline scorecard form uses the supplied Kit JavaScript embed (UID `16051170d4`, form ID `8840528`). The site adds a required first-name field (`fields[first_name]`) alongside the required work email to Kit's inline form; after a successful response it opens an **Email received** popup without navigating away. The user has handled Kit's confirmation settings.
 
 Contact links use `chibueze.onyekpere@gmail.com`.
 
