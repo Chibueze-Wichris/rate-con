@@ -1,39 +1,37 @@
-# Kiyon Solutions — single-page scroll site (frontend only)
+# Chibueze Kingsley — Kiyon Solutions
 
-On-brand scroll landing page for **Kiyon Solutions** (Chibueze Kingsley), built with the **scroll-craft** skill files (SKILL.md + hero-depth + uniqueness + taste + worlds + devices + feel + approved-collection) and **Kiyon_Brand_Guideline_v2.md**.
+Single-page frontend landing page for Kiyon Solutions, redesigned from the printed-chapters concept into an experimental, founder-led logistics AI site.
 
-**Grammar:** Printed chapters — the page reads like a printed feature. Folio in the margin (chapter number + title updating), hard cuts between grounds, media in its own column with captions, colophon close. No full-bleed scrub hero, no pinned crossfade, no magnetic CTA.
+**Visual direction:** high-contrast fieldnotes; Kiyon’s cream / soil / forest identity with an electric lime accent; Space Grotesk, Manrope, and DM Mono; no founder portrait. The hero uses a custom workflow map and the three operational hand-offs become the scroll-led visual story.
 
-**Journey (proof-first):** Title page → Chapter 01 Build Log / GitHub portfolio → Chapter 02 The Three Leaks → Chapter 03 Method → Chapter 04 AI Audit Leak Playbook → Colophon (Book a call).
+**Journey:** Offer → open GitHub build log → dispatch / maintenance / billing workflows → measurement method → free AI readiness scorecard → contact.
 
-**Brand:** Cream #F6EFE4 / Soil #2B2118 / Terracotta #A24726 / Forest #2F4A3A / Ochre #C48A2C · Fraunces + Inter · Warm & grounded calm authority.
+**Scope:** Static HTML/CSS/JS only; no app backend. Portfolio cards fetch all public repositories from `Chibueze-Wichris` and fall back to a cached list of four known repos. No other portfolio project repository was changed.
 
-## Run it (frontend only, no backend)
+## Run locally
 
 ```bash
 python3 -m http.server 8000 --bind 0.0.0.0
 # open http://localhost:8000
 ```
 
-Files: `index.html` (single page), `style.css`, `app.js`, `assets/*.jpg` (generated logistics environments), `BRIEF.md` (interview brief + feeling curve + peak).
+## GitHub portfolio
 
-## GitHub portfolio (live + fallback)
+`app.js` requests `https://api.github.com/users/Chibueze-Wichris/repos?per_page=100&sort=updated`. It renders each public repository returned by the API; if GitHub is unavailable, four known repositories render with working links. Update `GITHUB_USER` and the fallback list in `app.js` only if the account changes.
 
-Chapter 01 fetches `https://api.github.com/users/Chibueze-Wichris/repos` live. If offline/rate-limited, it renders the cached 4 repos (rate-con, Venora, FreightAudit, Contract-Soup) with working links. To change the user, edit `GITHUB_USER` in `app.js`.
+## ConvertKit setup required
 
-## ConvertKit — AI Audit Leak Playbook (setup required)
+The inline signup and once-per-session email popup are wired to ConvertKit, but remain in demo mode until the real form ID is configured.
 
-The popup + inline form are wired for ConvertKit but ship in **demo mode** until you paste your form ID:
+1. Create or select a ConvertKit form for the **AI readiness scorecard**.
+2. Copy its form ID.
+3. Replace `YOUR_CONVERTKIT_FORM_ID` in `app.js`.
+4. Confirm the form delivers the scorecard and the consent language matches the desired newsletter settings.
 
-1. In ConvertKit: **Forms → Create form** (name it “AI Audit Leak Playbook”), set the sequence to send the Playbook PDF within 24h.
-2. Copy the numeric form ID from the form URL (`.../forms/{FORM_ID}/...`).
-3. In `app.js`, replace `YOUR_CONVERTKIT_FORM_ID` with that ID.
-4. Popup behaviour (already built): fires once per session after **25s OR 50% scroll OR exit-intent**, dismissible (×, backdrop, Esc), respects reduced-motion, and never re-shows after a successful submit.
+The popup can appear after 32 seconds, at 55% scroll, or on exit intent; it can be dismissed with the close button, backdrop, or Escape. A successful signup suppresses another popup for the session. The form explicitly says the email has not been sent while the ID is still a placeholder.
 
-Until the ID is pasted, forms show a demo message and the popup still demonstrates the UX. The mailto fallback (`hello@kiyonsolutions.com`) works either way.
+## Hosting
 
-## Verify
+Production URL: **https://chibueze-kingsley.vercel.app**
 
-- Desktop + 375px mobile + `prefers-reduced-motion` (static composition, no parallax).
-- Folio updates per chapter; reveals fire once; counts reach 11 / 3 / 6; GitHub fallback renders offline; popup fires once and respects dismiss.
-- Contrast: soil/cream ~13.8:1, forest/cream ~8.5:1, terracotta/cream ~5.3:1 (AA). Ochre is decoration only on cream.
+The site is a frontend-only Vercel deployment. Email capture requires the ConvertKit form ID described above.
