@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Field Manual: freight and AI, from the ground up</title>
+<style>
+  :root{
+    --paper:#0f1917; --surface:#15211d; --raised:#1b2925; --line:#2b3a34;
+    --ink:#eee7d6; --ink2:#bdb5a1; --muted:#8d8877;
+    --accent:#d9a13a; --accent-ink:#1a1408; --accent-soft:#3a2e14;
+    --good:#86c2a0; --good-soft:#152a21; --bad:#dd8362; --bad-soft:#2a1a16;
+    --doc:#efe9db; --doc-ink:#20211d; --doc-line:#c9c2b0;
+    --r:3px;
+    --display:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --text:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --data:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink2);
+    font:17px/1.68 var(--text); letter-spacing:.005em;
+    padding-bottom:80px;
+  }
+  ::selection{background:var(--accent); color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:40;background:rgba(15,25,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:820px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .bar-mark{font-family:var(--display);font-size:15px;color:var(--ink);letter-spacing:.01em;margin-right:auto}
+  .stat{display:flex;align-items:baseline;gap:5px;font-family:var(--data);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+  .stat b{font-size:14px;color:var(--ink);font-weight:600}
+  .stat .up{color:var(--accent)}
+  .xpbar{height:3px;background:var(--line);position:relative;overflow:hidden}
+  .xpbar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s var(--ease)}
+
+  main{max-width:820px;margin:0 auto;padding:0 20px}
+  .screen{padding:38px 0 20px}
+  h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:600;letter-spacing:-.015em;text-wrap:balance;margin:0}
+  h1{font-size:clamp(34px,7vw,54px);line-height:1.03}
+  h2{font-size:clamp(24px,4.4vw,32px);line-height:1.12}
+  h3{font-size:21px;line-height:1.25}
+  p{margin:0 0 15px;max-width:64ch;text-wrap:pretty}
+  .kicker{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px}
+  .lede{font-size:18px;color:var(--ink2)}
+  b,strong{color:var(--ink);font-weight:600}
+  em{font-style:italic;color:var(--ink2)}
+  .mono{font-family:var(--data);font-variant-numeric:tabular-nums;font-size:.94em}
+  a{color:var(--accent)}
+
+  /* buttons */
+  .btn{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
+    border-radius:var(--r);padding:11px 20px;cursor:pointer;transition:transform .12s var(--ease),background .12s var(--ease);min-height:44px}
+  .btn:hover{background:#e6b355}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .btn.sm{padding:7px 13px;font-size:13.5px;min-height:38px}
+  .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+
+  /* cover */
+  .cover-rule{height:1px;background:var(--line);margin:26px 0}
+  .cover-meta{display:flex;gap:30px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:22px 0 0}
+  .cover-meta div b{display:block;font-family:var(--display);font-size:19px;color:var(--ink);font-weight:600}
+
+  /* tracks + ledger */
+  .track{margin:0 0 34px}
+  .track-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:9px}
+  .track-head span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .track-head h2{font-size:24px}
+  .ledger{list-style:none;margin:0;padding:0}
+  .mrow{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;
+    width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+    padding:14px 2px;cursor:pointer;color:inherit;font:inherit;transition:background .12s var(--ease)}
+  .mrow:hover:not(:disabled){background:var(--surface)}
+  .mrow:disabled{opacity:.42;cursor:not-allowed}
+  .glyph{font-family:var(--data);font-size:13px;color:var(--muted);text-align:center}
+  .mrow.done .glyph{color:var(--good)}
+  .mrow.now .glyph{color:var(--accent)}
+  .mrow-t{display:block;font-family:var(--display);font-size:17.5px;color:var(--ink);line-height:1.2}
+  .mrow-d{display:block;font-size:13px;color:var(--muted);margin-top:2px;max-width:52ch}
+  .tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 9px;white-space:nowrap}
+  .tag.pass{color:var(--good);border-color:#2f4a3d}
+  .tag.now{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+
+  /* seals */
+  .seals{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .seal{font-size:11.5px;letter-spacing:.05em;padding:5px 11px;border:1px dashed var(--line);border-radius:99px;color:var(--muted)}
+  .seal.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+  /* lesson */
+  .lnav{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:13px;color:var(--muted)}
+  .lnav .back{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:6px 0}
+  .lnav .back:hover{color:var(--accent)}
+  .dots{display:flex;gap:5px;margin-left:auto}
+  .dots i{width:7px;height:7px;border-radius:99px;background:var(--line)}
+  .dots i.r{background:var(--good)} .dots i.w{background:var(--bad)} .dots i.n{background:var(--accent)}
+  .teach h3{margin:26px 0 8px}
+  .teach h3:first-child{margin-top:0}
+  .teach p{font-size:17px}
+  .say{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:20px 0;color:var(--ink);font-family:var(--display);font-size:18px;line-height:1.5;max-width:60ch}
+  .why{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:20px 0;font-size:14.5px;color:var(--muted);max-width:64ch}
+  .why b{color:var(--accent)}
+
+  /* paper documents */
+  .doc{background:var(--doc);color:var(--doc-ink);border-radius:var(--r);padding:16px 18px;margin:22px 0;
+    font-family:var(--data);font-size:12.5px;line-height:1.62;box-shadow:0 12px 26px -14px #000;overflow-x:auto}
+  .doc-h{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--doc-line);padding-bottom:8px;margin-bottom:10px;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#5c5a4c}
+  .doc-t{font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--doc-ink);font-weight:700}
+  .doc table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .doc td,.doc th{padding:4px 8px 4px 0;text-align:left;vertical-align:top}
+  .doc th{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#5c5a4c;font-weight:600;border-bottom:1px solid var(--doc-line)}
+  .doc .r{text-align:right;padding-right:0}
+  .doc .tot{border-top:1px solid var(--doc-line);font-weight:700}
+  .doc .small{font-size:11px;color:#585648;line-height:1.55}
+  .doc .hl{background:#f5e2b8;padding:0 3px}
+  .doc-cap{font-size:11.5px;color:var(--muted);margin:-14px 0 22px;letter-spacing:.04em}
+
+  /* checks */
+  .gate{margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
+  .gate-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+  .qc{font-family:var(--data);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .q{font-family:var(--display);font-size:20px;line-height:1.32;color:var(--ink);margin:0 0 16px;max-width:58ch;text-wrap:pretty}
+  .choices{display:flex;flex-direction:column;gap:8px;margin:0 0 4px}
+  .choice{overflow-wrap:anywhere;display:flex;gap:11px;align-items:flex-start;text-align:left;font:inherit;font-size:15.5px;line-height:1.5;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink2);padding:12px 14px;cursor:pointer;
+    transition:border-color .12s var(--ease),background .12s var(--ease);min-height:44px}
+  .choice:hover:not(:disabled){border-color:#3c5348;background:var(--raised)}
+  .choice .ltr{font-family:var(--data);font-size:12px;color:var(--muted);padding-top:3px;letter-spacing:.04em}
+  .choice.right{border-color:var(--good);background:var(--good-soft)}
+  .choice.right .ltr{color:var(--good)}
+  .choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .choice.wrong .ltr{color:var(--bad)}
+  .choice.dim{opacity:.5}
+  .choice:disabled{cursor:default}
+
+  .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .numrow .pre{font-family:var(--data);font-size:22px;color:var(--muted)}
+  input.inp{font-family:var(--data);font-size:22px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+    border-radius:var(--r);padding:8px 12px;width:180px;font-variant-numeric:tabular-nums}
+  input.inp:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  input.inp.right{border-color:var(--good)} input.inp.wrong{border-color:var(--bad)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{max-width:100%;text-align:left;overflow-wrap:anywhere;font:inherit;font-size:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);border-radius:99px;
+    padding:8px 14px;cursor:pointer;min-height:40px;transition:border-color .12s var(--ease)}
+  .chip:hover:not(:disabled){border-color:var(--accent)}
+  .chip:disabled{opacity:.35;cursor:default}
+  .slotrow{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;border:1px dashed var(--line);border-radius:var(--r);padding:8px;margin-bottom:12px;align-items:center}
+  .slot{font-family:var(--data);font-size:13px;background:var(--raised);border:1px solid var(--line);border-radius:2px;padding:5px 10px}
+  .slot.miss{border-color:var(--bad);color:var(--bad)}
+  .slot.hit{border-color:var(--good);color:var(--good)}
+
+  .fb{margin-top:16px;border-radius:var(--r);padding:14px 16px;font-size:15px;line-height:1.6;border:1px solid var(--line);background:var(--surface)}
+  .fb.good{border-color:#2f4a3d;background:var(--good-soft)}
+  .fb.bad{border-color:#4a2f26;background:var(--bad-soft)}
+  .fb .head{font-family:var(--data);font-size:11px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:7px}
+  .fb.good .head{color:var(--good)} .fb.bad .head{color:var(--bad)}
+  .fb p{margin:0 0 9px;font-size:15px} .fb p:last-child{margin-bottom:0}
+  .fb .ref{font-size:13px;color:var(--muted);margin-top:8px}
+  .gate-end{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .scoreline{font-family:var(--data);font-size:14px;color:var(--ink);margin-bottom:8px}
+
+  /* report */
+  .rrow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .rrow b{font-weight:600}
+  .rrow .v{font-family:var(--data);font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .miss{border-left:2px solid var(--bad);padding-left:14px;margin:18px 0;font-size:14.5px}
+  .miss b{display:block;color:var(--ink);margin-bottom:3px}
+  .miss .a{color:var(--good);margin-top:6px}
+
+  /* toast */
+  #toast{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+  .tst{background:var(--accent);color:var(--accent-ink);font-family:var(--data);font-size:13px;font-weight:700;
+    padding:8px 14px;border-radius:99px;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  .tst.show{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  }
+  @media (max-width:620px){
+    body{font-size:16.5px}
+    .screen{padding:26px 0 14px}
+    .bar-in{padding:8px 14px;gap:10px}
+    .stat{font-size:11px} .stat b{font-size:13px}
+    .doc{font-size:11.5px;padding:13px 12px}
+    .q{font-size:18.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="bar-mark">The Field Manual</div>
+    <div class="stat"><span>rank</span><b id="s-rank">Trainee</b></div>
+    <div class="stat"><span class="up">xp</span><b id="s-xp">0</b></div>
+    <div class="stat"><span>streak</span><b id="s-streak">0</b></div>
+    <div class="stat"><span id="s-clock">0:00</span></div>
+  </div>
+  <div class="xpbar"><i id="xpfill"></i></div>
+</div>
+
+<main id="app">
+  <section class="screen" id="s-cover">
+    <div class="kicker">Northbridge Freight · new hire packet</div>
+    <h1>Two things<br />decide every<br />freight bill.</h1>
+    <p class="lede" style="margin-top:22px">The paper, and the machine that reads it. Learn both from zero, in plain words, and you will be able to look at any invoice and say what is owed, why, and how you know.</p>
+    <div class="row-actions">
+      <button class="btn" id="startBtn">Start the shift</button>
+      <button class="btn ghost" id="resumeBtn" hidden>Continue</button>
+    </div>
+    <div class="cover-rule"></div>
+    <p style="font-size:15px;color:var(--muted)">Sixteen short lessons in two tracks, then one real invoice you have to settle yourself. Wrong answers cost nothing and get re-asked. A seal is a thing you proved, not a thing you clicked.</p>
+    <div class="cover-meta">
+      <div><b>2</b>tracks, paper and machine</div>
+      <div><b>54</b>checks with instant feedback</div>
+      <div><b>1</b>invoice at the end</div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-map" hidden>
+    <div class="kicker">Your desk</div>
+    <h2 id="mapTitle">Pick up the next lesson</h2>
+    <p id="mapSub" style="color:var(--muted);font-size:15px">Finish a lesson to open the next one. Each one takes about four minutes.</p>
+    <div class="seals" id="seals"></div>
+    <div id="tracks" style="margin-top:30px"></div>
+    <div class="row-actions">
+      <button class="btn ghost" id="reviewBtn">Review tray <span id="reviewCount" class="mono"></span></button>
+      <button class="btn ghost" id="reportBtn">Shift report</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-lesson" hidden>
+    <div class="lnav">
+      <button class="back" id="backBtn">← Desk</button>
+      <span id="lTrack"></span>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="kicker" id="lKicker"></div>
+    <h2 id="lTitle" style="margin-bottom:20px"></h2>
+    <div class="teach" id="teach"></div>
+    <div class="gate" id="gate"></div>
+  </section>
+
+  <section class="screen" id="s-report" hidden>
+    <div class="kicker">Shift report</div>
+    <h2>What you proved</h2>
+    <div id="reportBody" style="margin-top:26px"></div>
+    <div class="row-actions">
+      <button class="btn ghost" id="reportBack">Back to the desk</button>
+      <button class="btn ghost" id="resetBtn">Erase progress</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" aria-hidden="true"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+"use strict";
+/* ---------------------------------------------------------------
+   The course. Plain words, real numbers, one idea per lesson.
+   Answer key values come from the app's own hand-checked load MG-4472.
+   --------------------------------------------------------------- */
+
+var COURSE = [
+{
+  id:'a1', track:'paper', title:'Four strangers and a truck',
+  sub:'Who is in the room, and who ends up holding the money',
+  kicker:'Track A · the paper',
+  teach:[
+    {h:'A load is a promise', p:'Someone has forty thousand pounds of paper in Ohio that must be in Utah by Friday. That someone does not own a truck.'},
+    {p:'A <b>broker</b> finds a truck. The broker knows who has freight and who has wheels, and gets paid for knowing. Your company, Northbridge, is the broker.'},
+    {p:'The <b>carrier</b> owns the truck. The <b>driver</b> does the work. The <b>receiver</b> signs for the boxes at the other end. The <b>shipper</b> is the one whose paper is on the truck.'},
+    {say:'Four people, one load, and every one of them is watching the money.'},
+    {h:'Nobody trusts anybody, so paper travels instead', p:'The truck rolls west. The paper rolls the other way: a promise before the trip, a record during it, and a proof at the end.'},
+    {p:'Money only moves when the paper agrees with itself. Your whole job is checking that agreement, one line at a time.'},
+    {why:'<b>Why this matters:</b> every charge you will ever question is a disagreement between two pieces of paper. No paper, no argument.'}
+  ],
+  checks:[
+    {t:'pick', q:'The load is delivered and the carrier wants to be paid. Who pays the carrier?',
+     options:['The shipper, in cash, at the dock','The broker, after billing the shipper','The receiver, when it signs','Nobody until the driver invoices the shipper'],
+     ok:1, why:'The broker sits in the middle. It bills the shipper, pays the carrier, and keeps the difference. That is why the broker owns the rules on the rate con.'},
+    {t:'pick', q:'A carrier calls and says the receiver was rude and slow, so the carrier wants extra money. What decides whether that money is owed?',
+     options:['How rude the receiver was','What the rate con allowed before the truck moved','What the driver says happened','What the receiver signed'],
+     ok:1, why:'Feelings do not price loads. The contract does, and the contract was signed before the truck moved.'},
+    {t:'pick', q:'Which sentence is the engine of this whole business?',
+     options:['The truck must arrive on time','Money follows proof, and proof is written at the end of the trip','Carriers always overbill','Brokers always short-pay'],
+     ok:1, why:'The proof is written last and the money moves last. That gap is where every dispute lives.'}
+  ]
+},
+{
+  id:'a2', track:'paper', title:'Three pieces of paper',
+  sub:'The promise, the trip, and the proof',
+  kicker:'Track A · the paper',
+  teach:[
+    {h:'The rate confirmation is the promise', p:'The <b>rate con</b> says who is hauling what, from where to where, on which days, for how much, and which extra charges are allowed. It is signed before the truck moves. It is the contract and the rulebook in one page.'},
+    {h:'The BOL is the trip', p:'The <b>bill of lading</b> says what actually got loaded: how many pallets, how much it weighed, and whether anything was damaged. The driver and the dock both sign it.'},
+    {h:'The POD is the proof', p:'The <b>proof of delivery</b> says when the truck arrived, when it checked in, when it left, and who signed. For a waiting charge, the POD is the only evidence that exists.'},
+    {say:'A charge is never just wrong. It is wrong compared to one specific line on one specific rate con.'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">Rate confirmation · MG-4472</span><span>rev 1 · 03 Oct 2026</span></div><div class="small">Laredo TX to Memphis TN · Blackwater Haulage · $3,180.00 all in, fuel included · payment 30 days</div><div class="small" style="margin-top:8px"><b>Detention:</b> free time begins two hours after the <span class="hl">later of the scheduled appointment and the driver\'s check-in</span>. Thereafter <span class="hl">$50.00 per hour, maximum $150.00 per load</span>. Facility in and out times are required.</div><div class="small" style="margin-top:8px"><b>Everything else:</b> no accessorial is payable unless it is stated on this page or approved in writing before the charge is incurred. Lumper fees need an itemised receipt. Liftgate is <span class="hl">not</span> authorised.</div></div>'},
+    {why:'<b>Why this matters:</b> you cannot judge a charge without all three documents. The rate con gives you the rule, the POD gives you the facts, the invoice gives you the claim, and you are the only one holding all of them.'}
+  ],
+  checks:[
+    {t:'pick', q:'You need the highest possible detention charge on a load. Which document tells you?',
+     options:['The POD','The invoice','The rate con','The bill of lading'], ok:2,
+     why:'The cap lives in the rate con. The POD can only tell you how long the truck sat. It cannot tell you what the sitting is worth.'},
+    {t:'pick', q:'The POD shows the truck arrived at 05:41 and checked in at 05:58. Which document says which time starts the clock?',
+     options:['The POD, because it has the times','The rate con, because it sets the rule','The invoice, because the carrier chose','The bill of lading'], ok:1,
+     why:'Facts come from the POD. Rules come from the rate con. Never let one do the other\'s job.'},
+    {t:'fix', q:'One line on this invoice does not belong on this load. Tap it.',
+     lines:['Invoice BH-20914 · load MG-4472 · 14 Oct 2026','Linehaul, Laredo TX to Memphis TN, all in','$3,180.00','Fuel surcharge, 18 percent of linehaul','$572.40'],
+     bad:3, why:'The rate con says the $3,180.00 is all in and fuel is included. Billing fuel again is not an extra charge, it is the same money asked for twice.'}
+  ]
+},
+{
+  id:'a3', track:'paper', title:'The invoice is a claim',
+  sub:'Not a fact, not a bill you owe, but an opinion',
+  kicker:'Track A · the paper',
+  teach:[
+    {p:'An <b>invoice</b> is the carrier\'s opinion of what it should be paid. It has a <b>linehaul</b> (the drive) and then lines for everything else.'},
+    {p:'Each line can be wrong in only three ways: it is not allowed, it is allowed but the amount is wrong, or it is allowed and right.'},
+    {say:'You never argue with a total. You argue with one line at a time, and you say which rule it breaks.'},
+    {h:'Why the exact cents matter', p:'When you withhold money, the carrier will call. If you said "about a hundred and fifty" you have no position. If you said "$150.00 because the cap on page one is $150.00" the conversation is over in one sentence.'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">Invoice BH-20914</span><span>load MG-4472</span></div><table><tr><th>line</th><th>description</th><th class="r">amount</th></tr><tr><td>1</td><td>Linehaul, Laredo TX to Memphis TN (all in)</td><td class="r">3,180.00</td></tr><tr><td>2</td><td>Detention, Bluff City DC, 4.5 h at $75.00</td><td class="r">337.50</td></tr><tr class="tot"><td></td><td class="r">invoice total</td><td class="r">3,517.50</td></tr></table></div>'},
+    {why:'<b>Why this matters:</b> a denied line with no rule attached gets paid in the end, because the carrier will outlast you on the phone. A denied line with the rule attached gets paid nothing.'}
+  ],
+  checks:[
+    {t:'num', q:'What does this invoice add up to, in dollars?', pre:'$', answer:3517.5, ph:'0.00',
+     why:'$3,180.00 plus $337.50 is $3,517.50. Reading a total that the carrier printed is not the same as checking it.'},
+    {t:'pick', q:'The rate con allows detention up to $150.00. The carrier bills $337.50. How much money is actually in dispute?',
+     options:['$337.50','$187.50','$150.00','Nothing, the cap only applies if you ask'], ok:1,
+     why:'What was billed minus what the paper allows: $337.50 less $150.00 is $187.50. That single number is the whole letter.'},
+    {t:'pick', q:'You deny a line. What is the strongest thing to write next to it?',
+     options:['Denied','Not on rate con','Withheld $187.50. Rate con page 1 caps detention at $150.00 per load; POD shows 3 h 22 m','Please call us to discuss'], ok:2,
+     why:'The rule, the cents, and the evidence. A denial without those three is a mood, and moods get paid.'}
+  ]
+},
+{
+  id:'a4', track:'paper', title:'Charges that are not the drive',
+  sub:'Accessorials, and the four parts every one of them needs',
+  kicker:'Track A · the paper',
+  teach:[
+    {p:'An <b>accessorial</b> is a charge for something other than driving. They all sound reasonable on the phone, which is why each one needs a rule.'},
+    {h:'The usual six', p:'<b>Detention</b> is waiting. <b>TONU</b> (truck ordered, not used) is when the truck is taken off the market and the load cancels. <b>Layover</b> is the truck sitting overnight. <b>Lumper</b> is paying for unloading labor. <b>Liftgate</b> is a special door on the back. <b>Extra stop</b> is a second address.'},
+    {h:'Every charge has four parts', p:'A trigger (what happened), a rate (how much per hour or per stop), a cap (the most it can ever be), and a condition (pre-approval, a receipt, a signature).'},
+    {say:'The drive is priced once. Everything else is priced by whoever feels wronged that day.'},
+    {why:'<b>Why this matters:</b> a missing condition is not a small detail. It is the difference between a charge you must pay and a charge you can refuse, and finding it is most of the job.'}
+  ],
+  checks:[
+    {t:'pick', q:'The truck arrives, the load is not ready, and the driver waits six hours. What is that called?',
+     options:['Detention','TONU','Layover','Lumper'], ok:0,
+     why:'Waiting is detention. TONU is a cancelled load, layover is overnight, lumper is unloading labor.'},
+    {t:'pick', q:'A truck is dispatched, drives two hours, and the shipper cancels before anything is loaded. What is that called?',
+     options:['Detention','TONU','Layover','Extra stop'], ok:1,
+     why:'TONU pays for the truck being taken off the market. It is not a waiting charge, because the truck never waited.'},
+    {t:'pick', q:'The rate con allows a lumper fee but requires an itemised receipt. The invoice bills $180.00 with no receipt attached. What is the verdict?',
+     options:['Approve it, receipts can come later','Hold it until the paper arrives','Dispute it permanently','Short-pay half out of politeness'], ok:1,
+     why:'Hold is not weakness. The charge may be perfectly real; you simply cannot settle it without the paper, so you pause instead of guessing.'}
+  ]
+},
+{
+  id:'a5', track:'paper', title:'The clock inside the clock',
+  sub:'Detention, worked through with real times',
+  kicker:'Track A · the paper',
+  teach:[
+    {p:'<b>Free time</b> is how long the truck may sit before the meter starts. Two hours is normal. After that the carrier charges per hour, usually with a <b>cap</b> so nobody waits forever.'},
+    {p:'The hard part is never the rate. It is the start time. Look at the rule: free time begins two hours after the <b>later of</b> the appointment and the driver\'s check-in.'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">POD · delivery stop</span><span>Bluff City DC, Memphis</span></div><table><tr><td>scheduled appointment</td><td class="r">06:00</td></tr><tr><td>truck arrived at gate</td><td class="r">05:41</td></tr><tr><td>driver checked in</td><td class="r">05:58</td></tr><tr><td>driver released</td><td class="r">11:22</td></tr><tr><td>signed by</td><td class="r">J. Ardoin</td></tr></table><div class="small" style="margin-top:8px">Rate con: $50.00 per hour after two free hours, maximum $150.00 per load.</div></div>'},
+    {h:'Do the arithmetic slowly', p:'Clock starts at the later of 06:00 and 05:58, so it starts at <b>06:00</b>. Two free hours run to <b>08:00</b>. From 08:00 to 11:22 is <b>3 hours 22 minutes</b>, which is 3.37 hours. At $50.00 that is $168.33, but the cap is $150.00, so the answer is <b>$150.00</b>.'},
+    {p:'Now read the carrier\'s line: 4.5 hours at $75.00, which is $337.50. That is three separate errors stacked in one line. Wrong hours, wrong rate, and the cap ignored.'},
+    {say:'This is the most common overbill in freight, it is pure subtraction, and it is the reason no guessing machine should ever touch the cents.'},
+    {why:'<b>Why this matters:</b> when you can do this arithmetic by hand you can also check the machine that does it for you. Without that, all you can do is trust it.'}
+  ],
+  checks:[
+    {t:'pick', q:'Which time starts the detention clock?',
+     options:['05:41, when the truck reached the gate','05:58, when the driver checked in','06:00, the scheduled appointment','08:00, when free time ends'], ok:2,
+     why:'Later of appointment (06:00) and check-in (05:58) is 06:00. Arriving early does not start a clock the facility never agreed to start.'},
+    {t:'num', q:'How many dollars of detention are payable on this load?', pre:'$', answer:150, ph:'0.00',
+     why:'3 h 22 m at $50.00 is $168.33, and the cap holds it at $150.00. The cap is not a discount you negotiate. It is the number.'},
+    {t:'pick', q:'The carrier says it rounded 3 h 22 m up to 4.5 h. Is that allowed here?',
+     options:['Yes, rounding is normal practice','Only if the rate con says so','Yes, if the total stays under five hours','No, hours are always exact to the minute'], ok:1,
+     why:'Rounding is a contract term, not a habit. And here it does not even matter: the cap ends the argument before the hours do.'}
+  ]
+},
+{
+  id:'a6', track:'paper', title:'Why money has a deadline',
+  sub:'The clock that loses cases by itself',
+  kicker:'Track A · the paper',
+  teach:[
+    {p:'Freight money has a shelf life. The federal rulebook sets clocks for handling a claim, and a longer outer limit before anyone can go to court. 49 U.S.C. § 13710 covers how carrier claims are handled. 49 CFR Part 378 covers overcharge and duplicate-payment claims.'},
+    {p:'On top of the law, each rate con sets payment terms, usually 30 days. Practical dispute windows are often shorter than people assume.'},
+    {say:'Being right is not enough. Being right on time is the whole trick.'},
+    {p:'A card that shows a mismatch but not the days left is a card that will cost someone money by being read on the wrong Tuesday.'},
+    {why:'<b>Why this matters:</b> a dispute filed outside the window is worth nothing even when it is completely correct. The clock is evidence, not a reminder. (Check the current text of the rule before you rely on a specific number of days.)'}
+  ],
+  checks:[
+    {t:'pick', q:'You find a $187.50 overbill on day 41 of a 30 day dispute window. What is true?',
+     options:['Still fine, money is money','The claim is late, and the carrier can refuse to answer it','You can move it to the next load','The clock restarts whenever you notice'], ok:1,
+     why:'Late is late. This is why the deadline belongs on the card next to the dollars, not in a policy document nobody opens.'},
+    {t:'pick', q:'What must a mismatch card show so nobody loses money by accident?',
+     options:['The load number','The days left before the claim window closes','The carrier MC number','The driver name'], ok:1,
+     why:'Every other item on that list helps you look something up. The deadline tells you what to do today.'},
+    {t:'pick', q:'Why does the app treat the clock as evidence rather than as a reminder?',
+     options:['Reminders are annoying','Because a correct dispute filed late is worth nothing, so the date is part of the argument','Because carriers like dates','Because the law requires a calendar'], ok:1,
+     why:'The date is not admin. It is the thing that decides whether the rest of the packet is allowed to matter.'}
+  ]
+},
+{
+  id:'a7', track:'paper', title:'Four answers, one line at a time',
+  sub:'Approve, short-pay, dispute, hold',
+  kicker:'Track A · the paper',
+  teach:[
+    {p:'You do not approve or deny an invoice. You decide each line, because one load can contain four different situations.'},
+    {p:'<b>Approve</b>: allowed and correct. <b>Short-pay</b>: part is allowed, so you pay that part and contest the rest. <b>Dispute</b>: nothing on this line is owed. <b>Hold</b>: the paper cannot settle it yet.'},
+    {say:'A wrong dispute costs more than a slow one. That single sentence is why hold exists.'},
+    {p:'Short-pay keeps the truck moving. You pay the linehaul, withhold the $187.50, and the fight is isolated to one line with one number attached.'},
+    {why:'<b>Why this matters:</b> a card that only offers yes or no forces people to guess, and guessing is how a defensible position becomes an indefensible one.'}
+  ],
+  checks:[
+    {t:'pick', q:'The POD has no departure time, and detention is billed. What is the verdict?',
+     options:['Approve it','Short-pay it','Dispute it','Hold it'], ok:3,
+     why:'Without the departure time you cannot compute the hours, so you cannot say what is owed. Hold until the paper arrives.'},
+    {t:'pick', q:'Linehaul matches the rate con exactly, and there are no other lines. What is the verdict?',
+     options:['Approve','Short-pay','Dispute','Hold'], ok:0,
+     why:'Every check passes. Approving fast is a feature: money that should move, moves.'},
+    {t:'pick', q:'Why short-pay instead of disputing the whole invoice?',
+     options:['It looks more professional','You pay what is agreed and isolate the fight to one line, so the carrier keeps hauling','It hides the problem','It avoids the clock'], ok:1,
+     why:'A carrier whose linehaul is paid on time will still take your next load. A carrier whose whole invoice was frozen will not.'}
+  ]
+},
+{
+  id:'a8', track:'paper', title:'The fingerprints of a bad bill',
+  sub:'Five shapes, one of which a human will never catch',
+  kicker:'Track A · the paper',
+  teach:[
+    {p:'Bad charges are not creative. They come in five shapes, and once you can name the shape you can spot it in three seconds.'},
+    {h:'One: the duplicate', p:'The same load billed twice, or the same accessorial billed twice. Sometimes a resubmitted invoice with a new number.'},
+    {h:'Two: the padding', p:'Hours longer than the POD supports, a rate higher than the rate con, or a cap that was quietly ignored.'},
+    {h:'Three: the unapproved', p:'A liftgate nobody asked for, a layover nobody agreed to, an extra stop that was already in the route.'},
+    {h:'Four: the wrong load', p:'Charges attached to the wrong load number, which is why a wrong load number is worse than a wrong amount. The number is the key that joins the three documents.'},
+    {h:'Five: small and often', p:'Twelve dollars, three hundred times. No human catches this. Only something that remembers every past invoice does.'},
+    {say:'One big wrong number gets caught by a person. Three hundred small wrong numbers only get caught by a machine that remembers.'},
+    {why:'<b>Why this matters:</b> this list is exactly what becomes a watch note: carrier, lane, charge type, and what they tried last time.'}
+  ],
+  checks:[
+    {t:'pick', q:'One load number, two invoice numbers, both billing the linehaul. What shape is that?',
+     options:['The duplicate','The padding','The unapproved','Small and often'], ok:0,
+     why:'Same work, two claims. The second one is not an invoice, it is a second attempt at the same money.'},
+    {t:'pick', q:'Which one will a person almost certainly miss?',
+     options:['A $1,900 overbill on a single load','A $12 charge repeated across 300 loads','A wrong load number on a big invoice','A duplicate invoice'], ok:1,
+     why:'Big numbers attract attention. Tiny numbers spread across hundreds of loads need memory, and memory is the thing people do not have and software does.'},
+    {t:'fix', q:'Tap the line that is padded or unapproved.',
+     lines:['Linehaul per rate con','$3,180.00','Detention, 3 h 22 m at $50.00, capped','$150.00','Layover, 1 day','$250.00'],
+     bad:4, why:'Nothing on the rate con authorises a layover for this load. The number is not the problem; the missing approval is.'}
+  ]
+}
+,
+{
+  id:'b1', track:'ai', title:'A guesser that read everything',
+  sub:'What a language model actually does all day',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'A <b>language model</b> does one thing, over and over: it looks at the text so far and guesses what should come next. Then it adds that guess and guesses again.'},
+    {p:'It does this so well because it read an enormous amount of writing. It is like autocomplete on your phone, grown up until it can read a messy delivery note and write a polite letter.'},
+    {say:'It is the best-read intern in the world, and it has never once stood on a dock.'},
+    {h:'Three things it does not have', p:'It has no calculator, so ask it to add and it will produce digits that look like a sum. It has no memory of your last invoice unless you paste it in. And it has no way to feel unsure, so it will answer confidently whether it knows or not.'},
+    {why:'<b>Why this matters:</b> once you see the machine as a guesser, you stop asking it to do the two things guessing cannot do: exact counting, and remembering.'}
+  ],
+  checks:[
+    {t:'pick', q:'A model is asked 4,812 plus 9,377. It answers 14,189. What happened?',
+     options:['It calculated and made a typing slip','It produced the digits that look most likely, not a sum','It reused an old answer','It refused to answer'], ok:1,
+     why:'There is no adding machine inside. The right digits are the most likely-looking digits, and often they are wrong in a way that looks completely normal.'},
+    {t:'pick', q:'Which job genuinely fits a language model?',
+     options:['Adding detention hours','Turning a smudged handwritten check-in time into 05:58','Deciding whether a charge is payable','Remembering last month\'s invoices'], ok:1,
+     why:'Reading messy marks into a clean field is pattern recognition, and this is what the machine is extraordinary at.'},
+    {t:'pick', q:'Why is a confident wrong answer more dangerous than an obvious failure?',
+     options:['It looks right, so nobody checks it','It costs more money','It runs more slowly','It breaks the app'], ok:0,
+     why:'A crash tells you to fix something. A wrong number in the right format sits in the letter and gets sent.'}
+  ]
+},
+{
+  id:'b2', track:'ai', title:'It reads handwriting. It cannot count.',
+  sub:'The single most important split in the whole product',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'Reading is turning marks into meaning. A signature, a smudge, 05:58 written in biro at an angle. Models are astonishing at this, and they get better every year.'},
+    {p:'Counting is exact arithmetic. Models are unreliable at this, and their failures come back dressed as successes: the right format, the wrong number.'},
+    {say:'Let the model read. Let the code count. Never the other way round.'},
+    {p:'So the model turns the scanned POD into typed fields: checked in at 05:58, released at 11:22, signed by J. Ardoin. Then ordinary code does the subtraction and applies the cap, and it gets $150.00 every single time.'},
+    {why:'<b>Why this matters:</b> this split is the whole architecture. Every bug you will ever chase here comes from a place where the two got crossed.'}
+  ],
+  checks:[
+    {t:'pick', q:'In this app, which part does the model do?',
+     options:['Decide what is payable','Turn the scanned POD into typed times and names','Add up the invoice','Set the dispute deadline'], ok:1,
+     why:'Reading. That is the one job where a guesser beats a rulebook, because there is no rulebook for a smudge.'},
+    {t:'pick', q:'The model returns the detention cap as 15000, and the field is defined as cents. What should the code do?',
+     options:['Treat it as $150.00, because the field is cents','Put it straight into the letter','Ask the model again until it looks friendlier','Multiply by 100 to be safe'], ok:0,
+     why:'Typed fields exist so that 15000 in a cents field has exactly one meaning. Multiplying by 100 is how a $15,000 detention quietly appears in a letter.'},
+    {t:'pick', q:'The model returns the string "$1,500" for a cents field. Why does the code reject it instead of cleaning it up?',
+     options:['Cleaning strings is slow','A silent cleanup hides a reader error you can never score or fix','The model prefers symbols','Rounding is forbidden'], ok:1,
+     why:'If the code quietly fixes every messy value, your eval scores 100 percent and your invoices are still wrong. Reject loudly, flag the page, re-read it.'}
+  ]
+},
+{
+  id:'b3', track:'ai', title:'One document at a time',
+  sub:'Why the model gets foggy on long files',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'A model does not read a file the way you do. It reads a <b>window</b> of text, and that window fills up. Long documents get cut off, and the middle of a long window is where attention goes fuzzy.'},
+    {p:'So the safest design is boring: one document per call, a fixed list of fields for that document, and typed output. The rate con returns rules. The POD returns times. The invoice returns lines.'},
+    {say:'Ask for fields, not for a paragraph. A paragraph cannot be scored.'},
+    {p:'Typed fields also tell you <i>where</i> something came from. When the number on the card is wrong, you can say which document lied, which page, and which field.'},
+    {why:'<b>Why this matters:</b> an extraction eval needs a list of fields with known answers. A summary gives you nothing to compare, so nothing to improve.'}
+  ],
+  checks:[
+    {t:'pick', q:'What is the best way to ask for the POD times?',
+     options:['Summarise this POD','Return checkIn, departure and signedBy as typed fields','Tell me about the delay','Read all three documents and decide what is owed'], ok:1,
+     why:'Named fields with known types can be compared to an answer key. "Tell me about the delay" produces prose, and prose cannot be scored to the minute.'},
+    {t:'pick', q:'Why send the rate con and the POD in separate calls?',
+     options:['It is faster','A long window blurs and truncates, and you lose track of which document a value came from','It is cheaper','Models can only read one file ever'], ok:1,
+     why:'Three documents in one window is three chances to grab a time from the wrong page and never notice.'},
+    {t:'pick', q:'A field comes back empty. What is the right response?',
+     options:['Fill it with a sensible guess','Mark it missing and re-read that page on its own','Drop the whole load','Ask the model to try harder'], ok:1,
+     why:'Missing is recoverable. A plausible wrong value is not, because nothing downstream can tell that it was invented.'}
+  ]
+},
+{
+  id:'b4', track:'ai', title:'A machine that answers the same way twice',
+  sub:'Determinism, and why money needs it',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'<b>Deterministic</b> means same input, same output, every time. Ordinary code is deterministic. A language model is mostly deterministic, not reliably so.'},
+    {p:'That is fine for reading a POD, because a person checks the field against the paper. It is not fine for money, because nobody re-adds every line, and because months later you may have to defend the number to a carrier or an auditor.'},
+    {say:'You are not defending an answer. You are defending the fact that it would come out the same today.'},
+    {p:'It also makes experiments readable. If the rules never move, any change in the final verdict must have come from the one thing you deliberately changed, which is the control variable you learned about in any science class.'},
+    {why:'<b>Why this matters:</b> determinism is not elegance. It is the property that makes a number you computed in October still usable in March.'}
+  ],
+  checks:[
+    {t:'pick', q:'Why must the money engine be deterministic?',
+     options:['It runs faster','You may have to defend the same number months later and show it still computes the same','Models are expensive','It looks professional'], ok:1,
+     why:'A number you cannot reproduce is an opinion with a dollar sign on it.'},
+    {t:'pick', q:'Same documents, run twice, two different detention totals. What does that tell you?',
+     options:['The carrier changed the invoice','The part doing the arithmetic was guessing','The clock moved','Normal variance, ignore it'], ok:1,
+     why:'Two answers from one input means the decision was not computed. Somewhere a model got hold of the cents.'},
+    {t:'pick', q:'What is the correct order of operations?',
+     options:['Model decides, code reads','Model reads, code decides','Code reads, model decides','Both decide and average their answers'], ok:1,
+     why:'Read, then decide. Averaging two answers is how you get a number that no document supports.'}
+  ]
+},
+{
+  id:'b5', track:'ai', title:'How do you know it works?',
+  sub:'A demo is not a measurement',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'A <b>demo</b> shows that something worked once, on a load you chose, while you were watching. An <b>eval</b> shows how often it works and exactly where it fails.'},
+    {p:'You build one by hand. Take ten loads you already know the answers to, type the correct values from the paper into an <b>answer key</b>, then let the scorer compare the machine output to the key, field by field, to the exact cent.'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">Extraction scorecard · load MG-4472</span><span>run 14</span></div><table><tr><th>field group</th><th class="r">right</th><th class="r">of</th></tr><tr><td>load number</td><td class="r">1</td><td class="r">1</td></tr><tr><td>money fields</td><td class="r">19</td><td class="r">21</td></tr><tr><td>timestamps to the minute</td><td class="r">8</td><td class="r">8</td></tr><tr><td>booleans</td><td class="r">6</td><td class="r">6</td></tr><tr><td>clause checks</td><td class="r">2</td><td class="r">3</td></tr></table><div class="small" style="margin-top:8px">Missed: detention cap read as 1,500.00 · fuel treated as billable when the rate con says included.</div></div>'},
+    {say:'A demo proves it worked once. An eval proves how often, and names what failed.'},
+    {why:'<b>Why this matters:</b> this is the difference between "seems good" and "19 of 21 money fields, 10 of 10 load numbers". Only one of those sentences can be acted on.'}
+  ],
+  checks:[
+    {t:'num', q:'One load has 21 money fields. The scorer finds 2 wrong. How many are right?', pre:'', answer:19, ph:'0',
+     why:'19 of 21. Reporting it that way tells you how many chances are left. Reporting 90 percent tells you nothing you can fix.'},
+    {t:'pick', q:'The scorer reports 82 percent overall. Why is that not enough?',
+     options:['It is too low to ship','It does not say which load or which field failed, so nobody knows what to fix','Percentages are always misleading','It should be 100'], ok:1,
+     why:'A single average is a verdict with the evidence removed. You need the miss list: which load, which field, what was there instead.'},
+    {t:'pick', q:'Why must the answer key be typed by a person from the paper, and never copied from the app?',
+     options:['It is faster to type','A key taken from the thing being tested makes the test score itself correct by definition','People enjoy typing','Models cannot read PDFs'], ok:1,
+     why:'The key is the ground. If the machine writes the key, you are measuring agreement with yourself, which is always perfect and always worthless.'}
+  ]
+},
+{
+  id:'b6', track:'ai', title:'Crying wolf and missing money',
+  sub:'Two ways to be wrong, and which one kills the product',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'Every flag you raise is a claim that something is wrong. There are two ways to get that claim wrong.'},
+    {p:'<b>Precision</b> asks: of everything I flagged, how much was really wrong? <b>Recall</b> asks: of everything really wrong, how much did I catch?'},
+    {p:'Flag everything and recall is perfect while precision is terrible. Flag nothing and precision is perfect while recall is zero. There is always a trade, and you have to choose which mistake you can live with.'},
+    {say:'Products die of noise, not of misses.'},
+    {p:'A missed forty dollars is a forty dollar miss. A false accusation is a phone call, a damaged carrier relationship, and an accounts payable clerk who stops opening the cards. The second one is how the tool stops being used.'},
+    {why:'<b>Why this matters:</b> tune precision first. A queue that is usually right gets read every morning, and a queue that gets read is allowed to miss once in a while.'}
+  ],
+  checks:[
+    {t:'pick', q:'You flag 10 charges. 6 of them were genuinely wrong. What is that a measure of?',
+     options:['Recall','Precision, 6 out of 10','Speed','Nothing useful'], ok:1,
+     why:'Precision looks at the flags you raised. Recall would need to know how many wrong charges existed in total, including the ones you never saw.'},
+    {t:'pick', q:'Where is the real cost of a false flag?',
+     options:['The refund','A broker fights a carrier over a charge that was fine, and the relationship takes the hit','The app crashes','The letter is too long'], ok:1,
+     why:'Money can be repaid. A carrier that remembers being accused over nothing is a capacity problem next quarter.'},
+    {t:'pick', q:'The queue fills with charges that turn out fine. What happens next?',
+     options:['AP stops opening the cards, and the real charge gets missed as well','Nothing changes','Precision rises on its own','Recall rises on its own'], ok:0,
+     why:'Attention is the scarce resource. Noise spends it, and once it is spent the good flags are invisible too.'}
+  ]
+},
+{
+  id:'b7', track:'ai', title:'A person decides, and that is the data',
+  sub:'Why nothing is sent without a human',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'The app never sends a dispute to a carrier. It builds the card, drafts the letter, and stops. A person reads it and presses send.'},
+    {p:'There are two reasons. The first is accountability: whoever owns the carrier relationship should own the accusation. The second is quieter and more valuable.'},
+    {say:'Every human decision is a labelled example you did not have to pay anyone to write.'},
+    {p:'Approve, short-pay, dispute, hold, waive. Each press records what a person who knows the carrier decided, next to what the machine recommended. When they disagree, you have found the most valuable row in the database: a real case where the rules and the judgement parted ways.'},
+    {why:'<b>Why this matters:</b> this is how the product improves without hiring labelers, and it is why the human in the loop is not a limitation you tolerate. It is the engine of the flywheel.'}
+  ],
+  checks:[
+    {t:'pick', q:'The engine says dispute. The clerk pays the charge. What is that event?',
+     options:['A mistake to be overridden','A free labelled example of a real disagreement','A bug','Noise to discard'], ok:1,
+     why:'It is a case where two informed readers disagreed. Nothing you can buy gives you that, and every one of them makes the next version better.'},
+    {t:'pick', q:'Why not send the dispute automatically and save the click?',
+     options:['It is slower','The person who owns the carrier relationship should own the accusation','Email is unreliable','Models cannot write letters'], ok:1,
+     why:'The click is the accountability. Removing it makes the product faster and makes the broker responsible for words it never read.'},
+    {t:'pick', q:'Which record teaches the system the most?',
+     options:['Engine says pay, human pays','Engine says dispute, human waives it','Engine says hold, human holds','Engine says nothing, human does nothing'], ok:1,
+     why:'Agreement confirms what you already believe. Disagreement tells you where your model of the world is wrong.'}
+  ]
+},
+{
+  id:'b8', track:'ai', title:'Studying the answer key',
+  sub:'Overfitting, held-back loads, and the eleventh invoice',
+  kicker:'Track B · the machine',
+  teach:[
+    {p:'If you tune the prompt until all ten practice loads are perfect, you have not taught it to read freight documents. You have taught it these ten freight documents.'},
+    {p:'That is called <b>overfitting</b>. The score goes up and the skill does not, and the two feel identical right up until a real invoice arrives.'},
+    {say:'The eleventh invoice is the real exam, and it was written by someone who has never seen your prompt.'},
+    {p:'The cheap fix is to hold back a few loads and never tune on them. Check them rarely. If the tuned score is 100 and the held-back score is 60, the gap is the diagnosis, and the honest number is 60.'},
+    {why:'<b>Why this matters:</b> every point you win on the practice set after that point is memory, not skill, and memory does not transfer to a customer.'}
+  ],
+  checks:[
+    {t:'pick', q:'Perfect on ten tuned loads, 60 percent on ten loads you never touched. What is the diagnosis?',
+     options:['Overfitting','A good result','A broken answer key','The model is too small'], ok:0,
+     why:'Skill transfers. Memory does not. The 60 is what a customer would experience, and the 100 is what a demo would.'},
+    {t:'pick', q:'What is the cheapest fix?',
+     options:['Buy a bigger model','Hold back loads you never tune on, and report them separately','Tune harder on the ten','Add more instructions to the prompt'], ok:1,
+     why:'You cannot detect memorising with the set you are memorising. The fix costs nothing and it has to be decided before you tune.'},
+    {t:'pick', q:'Why does the run log record the model, the prompt version and the page order?',
+     options:['For tidiness','So a score change can be attributed to one change instead of several at once','Because carriers ask','To make the file longer'], ok:1,
+     why:'If three things changed and the score moved, you have learned nothing and you cannot reproduce the win.'}
+  ]
+},
+{
+  id:'z1', track:'match', title:'The Match',
+  sub:'One invoice. Four decisions. Settle it yourself.',
+  kicker:'Final exercise · load MG-4472',
+  teach:[
+    {p:'Blackwater Haulage hauled one load for Northbridge and sent invoice BH-20914 for $3,517.50. This is the whole packet. Nothing else exists.'},
+    {p:'Read all three documents before you answer anything. The numbers in these questions are the real numbers from the app\'s own hand-checked load.'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">Rate confirmation · MG-4472</span><span>rev 1</span></div><div class="small">Laredo TX to Memphis TN · <b>$3,180.00 all in, fuel included</b> · payment 30 days</div><div class="small" style="margin-top:7px"><b>Detention:</b> free time begins two hours after the later of the scheduled appointment and the driver\'s check-in. Thereafter $50.00 per hour, maximum $150.00 per load. Facility in and out times required.</div><div class="small" style="margin-top:7px"><b>Everything else:</b> no accessorial is payable unless stated here or approved in writing before it is incurred. Lumper needs an itemised receipt. Liftgate not authorised.</div></div>'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">Invoice BH-20914</span><span>load MG-4472 · 14 Oct 2026</span></div><table><tr><th>line</th><th>description</th><th class="r">amount</th></tr><tr><td>1</td><td>Linehaul, Laredo TX to Memphis TN (all in)</td><td class="r">3,180.00</td></tr><tr><td>2</td><td>Detention, Bluff City DC, 4.5 h at $75.00</td><td class="r">337.50</td></tr><tr class="tot"><td></td><td class="r">total</td><td class="r">3,517.50</td></tr></table></div>'},
+    {doc:'<div class="doc"><div class="doc-h"><span class="doc-t">POD</span><span>delivery stop</span></div><table><tr><td>scheduled appointment</td><td class="r">06:00</td></tr><tr><td>truck arrived</td><td class="r">05:41</td></tr><tr><td>checked in</td><td class="r">05:58</td></tr><tr><td>released</td><td class="r">11:22</td></tr><tr><td>signed</td><td class="r">J. Ardoin</td></tr></table><div class="small" style="margin-top:7px">Facility in and out times are stamped on the sheet.</div></div>'},
+    {say:'Do the arithmetic on paper first. Then answer. The card is not going to do it for you.'}
+  ],
+  checks:[
+    {t:'pick', q:'Which time does the detention clock start from?',
+     options:['05:41, gate arrival','05:58, check-in','06:00, the scheduled appointment','11:22, release'], ok:2,
+     why:'Later of appointment and check-in is 06:00. Arriving early is not the facility\'s problem and not the carrier\'s billable time.'},
+    {t:'num', q:'How many chargeable hours does the POD support? Round to one decimal.', pre:'', answer:3.4, tol:0.06, ph:'0.0',
+     why:'From 08:00 to 11:22 is 3 h 22 m, which is 3.37 hours, so 3.4 to one decimal. The carrier claimed 4.5.'},
+    {t:'num', q:'What is the correct detention amount before the cap is applied? Round to the cent.', pre:'$', answer:168.33, tol:0.02, ph:'0.00',
+     why:'3.3667 hours at $50.00 is $168.33. This is the number the carrier should have billed, before the cap.'},
+    {t:'num', q:'What detention is actually payable after the rate con is fully applied?', pre:'$', answer:150, ph:'0.00',
+     why:'$168.33 is above the $150.00 cap, so $150.00 is payable. The cap is the last word, not a suggestion.'},
+    {t:'num', q:'How much money do you withhold on line 2?', pre:'$', answer:187.5, ph:'0.00',
+     why:'$337.50 billed less $150.00 payable is $187.50. That number, plus the cap clause, is the entire dispute.'},
+    {t:'pick', q:'What do you do with the invoice?',
+     options:['Approve it, the load did happen','Short-pay line 2 at $150.00, approve line 1, and state the cap clause in writing','Dispute the whole invoice','Hold everything until the carrier calls'], ok:1,
+     why:'The linehaul is correct and should be paid on time. One line is over, and one line with one number is a fight you can actually win.'}
+  ]
+}
+];
+
+/* ---------------------------------------------------------------
+   Game state
+   --------------------------------------------------------------- */
+var KEY = 'mg.fieldmanual.v1';
+var RANKS = [[0,'Trainee'],[100,'Runner'],[250,'Auditor'],[450,'Dispatcher'],[650,'Closer'],[800,'Ledger Keeper']];
+var TRACKS = {
+  paper:{label:'Track A · the paper', title:'Track A. The paper',
+    blurb:'Who is in the room, what the three documents do, and how a freight bill is actually settled.'},
+  ai:{label:'Track B · the machine', title:'Track B. The machine',
+    blurb:'What a model is doing, where it must stop, and how you find out whether any of it works.'},
+  match:{label:'The settlement', title:'Settle one yourself',
+    blurb:'One real invoice, three documents, six questions. No hints.'}
+};
+
+var state = load();
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && s.v === 1) return s; }
+  }catch(e){}
+  return {v:1, xp:0, streak:0, best:0, started:0, done:{}, results:{}, seen:{}, misses:{}, seals:[], moneyRight:0};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function rankFor(xp){ var r = RANKS[0]; for(var i=0;i<RANKS.length;i++){ if(xp >= RANKS[i][0]) r = RANKS[i]; } return r; }
+function nextRank(xp){ for(var i=0;i<RANKS.length;i++){ if(xp < RANKS[i][0]) return RANKS[i]; } return null; }
+
+function el(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt != null) n.textContent = txt; return n; }
+function $(id){ return document.getElementById(id); }
+function announce(msg){ var l = $('live'); if(l) l.textContent = msg; }
+
+function toast(msg){
+  var t = el('div','tst',msg);
+  $('toast').appendChild(t);
+  setTimeout(function(){ t.classList.add('show'); }, 16);
+  setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 260); }, 1500);
+}
+
+function addXp(n, why){
+  if(!n) return;
+  state.xp += n; save(); syncBar();
+  toast('+' + n + ' xp' + (why ? ' · ' + why : ''));
+}
+
+function syncBar(){
+  var r = rankFor(state.xp), n = nextRank(state.xp);
+  $('s-rank').textContent = r[1];
+  $('s-xp').textContent = state.xp;
+  $('s-streak').textContent = state.streak;
+  var pct = 100;
+  if(n){ pct = Math.max(2, Math.min(100, ((state.xp - r[0]) / (n[0] - r[0])) * 100)); }
+  $('xpfill').style.width = pct.toFixed(1) + '%';
+}
+
+var clockTimer = setInterval(function(){
+  if(!state.started) return;
+  var s = Math.floor((Date.now() - state.started)/1000);
+  var m = Math.floor(s/60);
+  $('s-clock').textContent = m + ':' + ('0' + (s%60)).slice(-2) + ' on shift';
+}, 1000);
+
+/* ---------------------------------------------------------------
+   Seals
+   --------------------------------------------------------------- */
+var SEALS = [
+  {id:'paper', name:'First Paper', test:function(){ return !!state.done.a2; }},
+  {id:'clock', name:'Clock Watcher', test:function(){ return scoreOf('a5') === 3; }},
+  {id:'cents', name:'Exact Cents', test:function(){ return state.moneyRight >= 4; }},
+  {id:'reader', name:'The Reader', test:function(){ return !!state.done.b3; }},
+  {id:'judge', name:'Honest Judge', test:function(){ return !!state.done.b6; }},
+  {id:'clean', name:'Clean Sheet', test:function(){ return state.best >= 8; }},
+  {id:'desk', name:'Full Desk', test:function(){ return COURSE.filter(function(l){return l.track!=='match';}).every(function(l){ return !!state.done[l.id]; }); }},
+  {id:'match', name:'The Match', test:function(){ return scoreOf('z1') >= 5; }}
+];
+function scoreOf(id){
+  var d = state.done[id];
+  if(!d) return -1;
+  return d.score;
+}
+function checkSeals(){
+  SEALS.forEach(function(s){
+    if(state.seals.indexOf(s.id) === -1 && s.test()){
+      state.seals.push(s.id); save();
+      toast('seal earned · ' + s.name);
+    }
+  });
+}
+
+/* ---------------------------------------------------------------
+   Screens
+   --------------------------------------------------------------- */
+function show(id){
+  ['s-cover','s-map','s-lesson','s-report'].forEach(function(s){
+    $(s).hidden = (s !== id);
+  });
+  $('bar').hidden = (id === 's-cover');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+$('startBtn').addEventListener('click', function(){
+  if(!state.started){ state.started = Date.now(); save(); }
+  show('s-map'); renderMap();
+});
+$('resumeBtn').addEventListener('click', function(){ show('s-map'); renderMap(); });
+$('backBtn').addEventListener('click', function(){ show('s-map'); renderMap(); });
+$('reportBtn').addEventListener('click', function(){ renderReport(); show('s-report'); });
+$('reportBack').addEventListener('click', function(){ show('s-map'); renderMap(); });
+$('resetBtn').addEventListener('click', function(){
+  if(confirm('Erase all progress, seals and the shift clock?')){
+    localStorage.removeItem(KEY);
+    state = load(); syncBar(); renderMap(); show('s-map');
+  }
+});
+$('reviewBtn').addEventListener('click', startReview);
+
+/* ---------------------------------------------------------------
+   Map
+   --------------------------------------------------------------- */
+function unlocked(l){
+  if(l.track === 'match'){
+    return COURSE.filter(function(x){ return x.track !== 'match'; }).every(function(x){ return !!state.done[x.id]; });
+  }
+  var same = COURSE.filter(function(x){ return x.track === l.track; });
+  var i = same.indexOf(l);
+  return i === 0 || !!state.done[same[i-1].id];
+}
+
+function renderMap(){
+  syncBar();
+  var host = $('tracks'); host.innerHTML = '';
+  var doneCount = Object.keys(state.done).length;
+  $('mapTitle').textContent = doneCount ? (doneCount + ' of ' + COURSE.length + ' settled') : 'Pick up the first lesson';
+  $('mapSub').textContent = doneCount
+    ? 'A wrong answer costs nothing and goes to the review tray, where it comes back until it sticks.'
+    : 'Both tracks are open. Start with either one; they meet at the invoice.';
+
+  ['paper','ai','match'].forEach(function(k){
+    var items = COURSE.filter(function(l){ return l.track === k; });
+    if(!items.length) return;
+    var sec = el('section','track');
+    var head = el('div','track-head');
+    var sp = el('span', null, TRACKS[k].label); head.appendChild(sp);
+    var h = el('h2', null, TRACKS[k].title); head.appendChild(h);
+    sec.appendChild(head);
+    var bl = el('p', null, TRACKS[k].blurb);
+    bl.style.cssText = 'font-size:14px;color:var(--muted);margin:0 0 10px;max-width:62ch';
+    sec.appendChild(bl);
+
+    var ul = el('ul','ledger');
+    items.forEach(function(l){
+      var open = unlocked(l), done = !!state.done[l.id];
+      var b = el('button','mrow' + (done ? ' done' : (open ? ' now' : '')));
+      b.disabled = !open;
+      var g = el('span','glyph', done ? '✓' : (open ? '▸' : '·'));
+      var mid = el('span');
+      mid.appendChild(el('span','mrow-t', l.title));
+      mid.appendChild(el('span','mrow-d', l.sub));
+      var tag = el('span','tag' + (done ? ' pass' : (open ? ' now' : '')), done ? (state.done[l.id].score + '/' + state.done[l.id].total) : (open ? 'next' : 'locked'));
+      b.appendChild(g); b.appendChild(mid); b.appendChild(tag);
+      b.addEventListener('click', function(){ openLesson(l); });
+      ul.appendChild(b);
+    });
+    sec.appendChild(ul);
+    host.appendChild(sec);
+  });
+
+  var strip = $('seals'); strip.innerHTML = '';
+  SEALS.forEach(function(s){
+    var on = state.seals.indexOf(s.id) !== -1;
+    strip.appendChild(el('span','seal' + (on ? ' on' : ''), (on ? '◆ ' : '◇ ') + s.name));
+  });
+
+  var misses = Object.keys(state.misses).length;
+  $('reviewCount').textContent = misses ? '· ' + misses : '';
+  $('reviewBtn').disabled = !misses;
+
+  var resume = $('resumeBtn');
+  resume.hidden = !state.started;
+  $('startBtn').textContent = state.started ? 'Back to the desk' : 'Start the shift';
+}
+
+/* ---------------------------------------------------------------
+   Lesson
+   --------------------------------------------------------------- */
+var current = null;      // lesson
+var queue = [];          // check indexes for this run
+var pos = 0;
+var runRight = 0;
+var isReview = false;
+
+function renderTeach(l){
+  $('lTrack').textContent = TRACKS[l.track].label;
+  $('lKicker').textContent = l.kicker;
+  $('lTitle').textContent = l.title;
+  var host = $('teach'); host.innerHTML = '';
+  l.teach.forEach(function(b){
+    if(b.h){ host.appendChild(el('h3', null, b.h)); }
+    if(b.p){ var p = el('p'); p.innerHTML = b.p; host.appendChild(p); }
+    if(b.say){ var s = el('div','say'); s.innerHTML = b.say; host.appendChild(s); }
+    if(b.doc){ var d = el('div'); d.innerHTML = b.doc; host.appendChild(d.firstChild); var cap = el('div','doc-cap','the paper, as it arrives'); host.appendChild(cap); }
+    if(b.why){ var w = el('div','why'); w.innerHTML = b.why; host.appendChild(w); }
+  });
+}
+
+function openLesson(l){
+  current = l; isReview = false;
+  queue = l.checks.map(function(_, i){ return i; });
+  pos = 0; runRight = 0;
+  renderTeach(l);
+  var gate = $('gate'); gate.innerHTML = '';
+  var head = el('div','gate-head');
+  head.appendChild(el('div','kicker','The check'));
+  head.appendChild(el('div','qc', l.checks.length + ' questions · instant feedback'));
+  gate.appendChild(head);
+  var p = el('p', null, l.track === 'match'
+    ? 'Work the arithmetic out before you answer. Nothing here is timed.'
+    : 'Reading is not the same as knowing. Answer from memory, then read the reason.');
+  p.style.color = 'var(--muted)'; p.style.fontSize = '15px';
+  gate.appendChild(p);
+  var acts = el('div','row-actions');
+  var b = el('button','btn', l.checks.length ? 'Take the check' : 'Done');
+  b.addEventListener('click', function(){ gate.innerHTML = ''; pos = 0; renderCheck(); });
+  acts.appendChild(b);
+  gate.appendChild(acts);
+  dots(l, -1);
+  show('s-lesson');
+}
+
+function dots(l, active){
+  var host = $('dots'); host.innerHTML = '';
+  l.checks.forEach(function(_, i){
+    var d = el('i');
+    var r = state.results[l.id] && state.results[l.id][i];
+    if(r === 1) d.className = 'r'; else if(r === 0) d.className = 'w'; else if(i === active) d.className = 'n';
+    host.appendChild(d);
+  });
+}
+
+function renderCheck(){
+  var l = current, idx = queue[pos], chk = l.checks[idx];
+  dots(l, idx);
+  var gate = $('gate'); gate.innerHTML = '';
+
+  var head = el('div','gate-head');
+  head.appendChild(el('div','kicker', isReview ? 'Review tray' : TRACKS[l.track].label));
+  head.appendChild(el('div','qc','question ' + (pos+1) + ' of ' + queue.length));
+  gate.appendChild(head);
+
+  var q = el('p','q', chk.q); gate.appendChild(q);
+
+  var body = el('div'); gate.appendChild(body);
+  var fb = el('div'); fb.style.marginTop = '16px'; gate.appendChild(fb);
+
+  function done(right){
+    // record
+    if(!isReview){
+      state.results[l.id] = state.results[l.id] || {};
+      var first = !(idx in state.results[l.id]);
+      if(first) state.results[l.id][idx] = right ? 1 : 0;
+      var seen = state.seen[l.id] = state.seen[l.id] || {};
+      var everSeen = seen[idx] || 0;
+      if(!everSeen){ addXp(right ? 10 : 2, right ? 'correct' : 'logged'); }
+      else if(right && state.results[l.id][idx] === 0){ addXp(4, 'fixed'); }
+      seen[idx] = everSeen + 1;
+      if(right){
+        state.streak += 1;
+        if(state.streak > state.best) state.best = state.streak;
+        if(chk.t === 'num') state.moneyRight += 1;
+        if(first) runRight += 1;
+      } else {
+        state.streak = 0;
+        state.misses[l.id + ':' + idx] = {lesson:l.id, idx:idx};
+      }
+      save(); syncBar();
+    } else {
+      if(right){ addXp(6, 'tray cleared'); delete state.misses[l.id + ':' + idx]; state.streak += 1; if(state.streak > state.best) state.best = state.streak; }
+      else { state.streak = 0; }
+      save(); syncBar();
+    }
+
+    var box = el('div','fb ' + (right ? 'good' : 'bad'));
+    box.appendChild(el('div','head', right ? 'right · ' + (chk.t === 'pick' || chk.t === 'fix' ? 'and here is why' : 'exact') : 'not it · here is the reasoning'));
+    var w = el('p'); w.innerHTML = chk.why; box.appendChild(w);
+    fb.innerHTML = ''; fb.appendChild(box);
+    announce(right ? 'Correct. ' + chk.why.replace(/<[^>]+>/g,'') : 'Incorrect. ' + chk.why.replace(/<[^>]+>/g,''));
+
+    var acts = el('div','row-actions');
+    var nb = el('button','btn', pos + 1 < queue.length ? 'Next question' : 'See how you did');
+    nb.addEventListener('click', function(){ pos += 1; if(pos < queue.length) renderCheck(); else finishRun(); });
+    acts.appendChild(nb);
+    fb.appendChild(acts);
+    nb.focus();
+    checkSeals();
+  }
+
+  if(chk.t === 'pick'){
+    var wrap = el('div','choices');
+    chk.options.forEach(function(text, i){
+      var b = el('button','choice');
+      b.type = 'button';
+      b.appendChild(el('span','ltr', 'ABCD'[i]));
+      var sp = el('span'); sp.textContent = text; b.appendChild(sp);
+      b.addEventListener('click', function(){
+        if(body.dataset.locked) return;
+        body.dataset.locked = '1';
+        Array.prototype.forEach.call(wrap.children, function(c, ci){
+          c.disabled = true;
+          if(ci === chk.ok) c.classList.add('right');
+          else if(ci === i) c.classList.add('wrong');
+          else c.classList.add('dim');
+        });
+        done(i === chk.ok);
+      });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    body.appendChild(el('p','doc-cap','keys 1 to 4 work here')).style.margin = '4px 0 0';
+  }
+
+  if(chk.t === 'fix'){
+    var rows = el('div','choices');
+    chk.lines.forEach(function(text, i){
+      var b = el('button','choice');
+      b.type = 'button';
+      b.appendChild(el('span','ltr', String(i+1)));
+      var sp = el('span'); sp.className = 'mono'; sp.textContent = text; b.appendChild(sp);
+      b.addEventListener('click', function(){
+        if(body.dataset.locked) return;
+        body.dataset.locked = '1';
+        Array.prototype.forEach.call(rows.children, function(c, ci){
+          c.disabled = true;
+          if(ci === chk.bad) c.classList.add('right');
+          else if(ci === i) c.classList.add('wrong');
+          else c.classList.add('dim');
+        });
+        done(i === chk.bad);
+      });
+      rows.appendChild(b);
+    });
+    body.appendChild(rows);
+  }
+
+  if(chk.t === 'num'){
+    var row = el('div','numrow');
+    if(chk.pre) row.appendChild(el('span','pre', chk.pre));
+    var inp = document.createElement('input');
+    inp.className = 'inp'; inp.type = 'text'; inp.inputMode = 'decimal';
+    inp.placeholder = chk.ph || ''; inp.setAttribute('aria-label','Your answer');
+    row.appendChild(inp);
+    var sub = el('button','btn','Check');
+    row.appendChild(sub);
+    var pull = function(){
+      var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g,''));
+      return v;
+    };
+    var submit = function(){
+      if(body.dataset.locked) return;
+      var v = pull();
+      if(isNaN(v)){ inp.focus(); toast('type a number'); return; }
+      body.dataset.locked = '1';
+      inp.disabled = true; sub.disabled = true;
+      var tol = chk.tol != null ? chk.tol : 0.005;
+      var right = Math.abs(v - chk.answer) <= tol;
+      inp.classList.add(right ? 'right' : 'wrong');
+      if(!right){
+        var show = el('div','numrow'); show.style.marginTop = '10px';
+        show.appendChild(el('span','pre', 'the answer is ' + (chk.pre || '') + (chk.answer % 1 === 0 ? String(chk.answer) : chk.answer.toFixed(2))));
+        body.appendChild(show);
+      }
+      done(right);
+    };
+    sub.addEventListener('click', submit);
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
+    body.appendChild(row);
+    setTimeout(function(){ inp.focus(); }, 30);
+  }
+
+  if(chk.t === 'order'){
+    var order = [];
+    var slots = el('div','slotrow');
+    var chips = el('div','chips');
+    var render = function(){
+      slots.innerHTML = '';
+      if(!order.length) slots.appendChild(el('span','qc','click the steps in order'));
+      order.forEach(function(v, i){ slots.appendChild(el('span','slot', (i+1) + '. ' + chk.items[v])); });
+      Array.prototype.forEach.call(chips.children, function(c, i){
+        c.disabled = body.dataset.locked ? true : order.indexOf(i) !== -1;
+      });
+      checkBtn.disabled = order.length !== chk.items.length;
+    };
+    chk.items.forEach(function(text, i){
+      var c = el('button','chip', text); c.type = 'button';
+      c.addEventListener('click', function(){ order.push(i); render(); });
+      chips.appendChild(c);
+    });
+    var checkBtn = el('button','btn','Check order');
+    checkBtn.addEventListener('click', function(){
+      if(body.dataset.locked) return;
+      body.dataset.locked = '1';
+      checkBtn.disabled = true;
+      var right = order.every(function(v, i){ return v === i; });
+      Array.prototype.forEach.call(chips.children, function(c){ c.disabled = true; });
+      done(right);
+    });
+    body.appendChild(slots); body.appendChild(chips); body.appendChild(checkBtn);
+    render();
+  }
+
+  if(chk.t === 'blank'){
+    var r2 = el('div','numrow');
+    var i2 = document.createElement('input');
+    i2.className = 'inp'; i2.type = 'text'; i2.style.width = '260px'; i2.placeholder = chk.ph || 'one word';
+    r2.appendChild(i2);
+    var s2 = el('button','btn','Check'); r2.appendChild(s2);
+    var go2 = function(){
+      if(body.dataset.locked) return;
+      body.dataset.locked = '1'; i2.disabled = true; s2.disabled = true;
+      var v = String(i2.value).toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+      var right = chk.accept.some(function(a){ return a.toLowerCase().trim() === v; });
+      i2.classList.add(right ? 'right' : 'wrong');
+      done(right);
+    };
+    s2.addEventListener('click', go2);
+    i2.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); go2(); } });
+    body.appendChild(r2);
+  }
+}
+
+function finishRun(){
+  var l = current;
+  var total = l.checks.length;
+  var score = 0;
+  var res = state.results[l.id] || {};
+  for(var i=0;i<total;i++){ if(res[i] === 1) score += 1; }
+
+  if(isReview){ show('s-map'); renderMap(); return; }
+
+  var prev = state.done[l.id];
+  var bestScore = prev ? Math.max(prev.score, score) : score;
+  state.done[l.id] = {score:bestScore, total:total, at:Date.now()};
+  save();
+  if(!prev){
+    addXp(15, 'lesson settled');
+    if(l.track === 'match' && score >= total - 1) addXp(40, 'invoice settled');
+  } else if(score > prev.score){
+    addXp(8, 'better than last time');
+  }
+  checkSeals(); syncBar();
+
+  var gate = $('gate'); gate.innerHTML = '';
+  var head = el('div','gate-head');
+  head.appendChild(el('div','kicker','Result'));
+  head.appendChild(el('div','qc', score + ' of ' + total + ' first try'));
+  gate.appendChild(head);
+
+  var msg, tone;
+  if(score === total){ msg = 'Clean sheet. You did not need a second look at any of it.'; tone = 'good'; }
+  else if(score >= Math.ceil(total * 0.67)){ msg = 'That will hold. The one you missed is in the review tray and will come back.'; tone = 'good'; }
+  else { msg = 'Not yet. Reread the lesson above, then run the check again. Nothing is lost, and the misses are already queued.'; tone = 'bad'; }
+  var box = el('div','fb ' + tone);
+  box.appendChild(el('div','head', tone === 'good' ? 'settled' : 'another pass'));
+  box.appendChild(el('p', null, msg));
+  gate.appendChild(box);
+
+  var acts = el('div','row-actions');
+  var again = el('button','btn ghost','Run the check again');
+  again.addEventListener('click', function(){
+    state.results[l.id] = {}; save();
+    openLesson(l);
+  });
+  var back = el('button','btn','Back to the desk');
+  back.addEventListener('click', function(){ show('s-map'); renderMap(); });
+  acts.appendChild(back); acts.appendChild(again);
+  gate.appendChild(acts);
+  back.focus();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------------------------------------------------------
+   Review tray
+   --------------------------------------------------------------- */
+function startReview(){
+  var keys = Object.keys(state.misses);
+  if(!keys.length) return;
+  isReview = true;
+  var first = state.misses[keys[0]];
+  var lesson = COURSE.filter(function(l){ return l.id === first.lesson; })[0];
+  current = lesson;
+  queue = keys.filter(function(k){ return state.misses[k].lesson === lesson.id; })
+              .map(function(k){ return state.misses[k].idx; })
+              .filter(function(v, i, a){ return a.indexOf(v) === i; });
+  pos = 0;
+  renderTeach(lesson);
+  var gate = $('gate'); gate.innerHTML = '';
+  var head = el('div','gate-head');
+  head.appendChild(el('div','kicker','Review tray'));
+  head.appendChild(el('div','qc', queue.length + ' to clear'));
+  gate.appendChild(head);
+  var p = el('p', null, 'These are the questions you got wrong. Clearing one is worth 6 xp. Clearing all of them is the point.');
+  p.style.color = 'var(--muted)';
+  gate.appendChild(p);
+  var acts = el('div','row-actions');
+  var b = el('button','btn','Start');
+  b.addEventListener('click', function(){ gate.innerHTML = ''; pos = 0; renderCheck(); });
+  acts.appendChild(b); gate.appendChild(acts);
+  show('s-lesson');
+}
+
+/* keyboard */
+document.addEventListener('keydown', function(e){
+  var pickOpen = document.querySelector('.choices');
+  if(pickOpen && !document.querySelector('.fb') && /^[1-4]$/.test(e.key)){
+    var b = pickOpen.children[parseInt(e.key,10) - 1];
+    if(b && !b.disabled){ e.preventDefault(); b.click(); }
+  }
+});
+
+/* ---------------------------------------------------------------
+   Report
+   --------------------------------------------------------------- */
+function renderReport(){
+  var body = $('reportBody'); body.innerHTML = '';
+  var doneIds = Object.keys(state.done);
+  var papers = COURSE.filter(function(l){ return l.track === 'paper'; });
+  var machines = COURSE.filter(function(l){ return l.track === 'ai'; });
+
+  var attempted = 0, right = 0;
+  COURSE.forEach(function(l){
+    var r = state.results[l.id] || {};
+    Object.keys(r).forEach(function(k){ attempted += 1; if(r[k] === 1) right += 1; });
+  });
+  var acc = attempted ? Math.round((right / attempted) * 100) : 0;
+  var mins = state.started ? Math.round((Date.now() - state.started) / 60000) : 0;
+
+  function row(label, value){
+    var r = el('div','rrow');
+    var l = el('span'); l.innerHTML = label; r.appendChild(l);
+    var v = el('span','v', value); r.appendChild(v);
+    body.appendChild(r);
+  }
+  row('Rank', rankFor(state.xp)[1]);
+  row('Experience', state.xp + ' xp');
+  row('Lessons settled', doneIds.length + ' of ' + COURSE.length);
+  row('Paper track', papers.filter(function(l){ return state.done[l.id]; }).length + ' of ' + papers.length);
+  row('Machine track', machines.filter(function(l){ return state.done[l.id]; }).length + ' of ' + machines.length);
+  row('First-try accuracy', attempted ? acc + '% (' + right + ' of ' + attempted + ')' : 'no checks yet');
+  row('Best streak', state.best);
+  row('In the tray', Object.keys(state.misses).length + ' unsettled');
+  row('Time on shift', mins + ' min');
+
+  var seals = state.seals.length;
+  row('Seals', seals + ' of ' + SEALS.length);
+
+  var missKeys = Object.keys(state.misses);
+  if(missKeys.length){
+    var h = el('h3', null, 'Still to settle'); h.style.margin = '30px 0 6px'; body.appendChild(h);
+    missKeys.slice(0, 8).forEach(function(k){
+      var m = state.misses[k];
+      var lesson = COURSE.filter(function(l){ return l.id === m.lesson; })[0];
+      if(!lesson) return;
+      var chk = lesson.checks[m.idx];
+      if(!chk) return;
+      var d = el('div','miss');
+      var b = el('b', null, lesson.title); d.appendChild(b);
+      var q = el('div', null, chk.q); d.appendChild(q);
+      var a = el('div','a'); a.innerHTML = chk.why; d.appendChild(a);
+      body.appendChild(d);
+    });
+  }
+
+  var tail = el('p', null, acc >= 80
+    ? 'The next thing worth doing is the extraction answer key: ten loads, every money field typed from the paper. You already know why it comes first.'
+    : 'Go back to the tray before anything else. Retrieval is the thing that makes it stick, and rereading feels like learning without being learning.');
+  tail.style.cssText = 'margin-top:30px;color:var(--muted)';
+  body.appendChild(tail);
+}
+
+/* boot */
+(function boot(){
+  syncBar();
+  if(state.started){ $('resumeBtn').hidden = false; $('startBtn').textContent = 'Back to your desk'; }
+  if(state.started && Object.keys(state.done).length){ show('s-map'); renderMap(); }
+})();
+</script>
+</body>
+</html>
