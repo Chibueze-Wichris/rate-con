@@ -10,7 +10,7 @@
 - Retain Kiyon cream / soil / forest foundations; electric lime is the signature accent.
 - Space Grotesk, Manrope, DM Mono.
 - Founder photo supplied by the user: `assets/chibueze-kingsley.jpg`.
-- Opening hero features a draggable, playable 3D-style target-state demo: a single load moves through dispatch, maintenance, and billing; the compact demo remains docked at the viewport edge throughout the rest of the page. It is subdued, on-brand, and respects reduced-motion preferences.
+- Custom logistics workflow graphic; fixed projected 3D route/document field moves through depth as the visitor scrolls behind translucent section panels; ambient fields shift across every section.
 - Sticky top navigation with reading progress and active section. Motion respects `prefers-reduced-motion`.
 - Voice blends plainspoken authority with technical precision.
 

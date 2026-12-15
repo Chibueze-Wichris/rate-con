@@ -14,6 +14,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="depthCanvas" class="depth-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Chibueze Kingsley, home"><span class="brand__glyph" aria-hidden="true">K<span>.</span></span><span class="brand__name">KIYON<span> / </span>CHIBUEZE KINGSLEY</span></a>
     <nav class="topnav" aria-label="Main navigation">
@@ -41,32 +42,22 @@
           <div class="hero__actions"><a class="button button--lime" href="#scorecard">Get the free AI readiness scorecard <span aria-hidden="true">↗</span></a><a class="text-link" href="#work">See what I’m building <span aria-hidden="true">↓</span></a></div>
           <p class="hero__footnote"><span class="mono-tag">01 / 03</span> PROCESS FIRST. NUMBERS WITH THEIR MATH.</p>
         </div>
-        <div class="hero-art-slot" id="workflowDemoSlot">
-        <section class="hero-art" id="workflowDemo" aria-label="Interactive 3D logistics workflow demonstration">
-          <div class="hero-art__header"><span class="mono-tag">TARGET STATE / LIVE DEMO</span><span class="live-label"><i></i> HAND-OFF IN MOTION</span></div>
-          <div class="demo-scene" id="demoScene" tabindex="0" aria-label="Interactive target state: one logistics load moves through dispatch, maintenance, and billing without re-keying. Drag or use arrow keys to explore.">
-            <div class="demo-scene__grid" aria-hidden="true"></div>
-            <div class="demo-scene__glow" aria-hidden="true"></div>
-            <svg class="demo-route" viewBox="0 0 660 300" aria-hidden="true" preserveAspectRatio="none">
-              <path class="demo-route__shadow" d="M102 186 C165 186 180 113 250 113 S315 206 374 206 S452 154 558 154"/>
-              <path class="demo-route__track" d="M102 186 C165 186 180 113 250 113 S315 206 374 206 S452 154 558 154"/>
-              <path class="demo-route__signal" d="M102 186 C165 186 180 113 250 113 S315 206 374 206 S452 154 558 154"/>
-              <g class="demo-courier" id="demoCourier"><circle class="demo-courier__halo" r="19"/><circle class="demo-courier__body" r="9"/><path class="demo-courier__arrow" d="M-3 -4 L5 0 L-3 4Z"/></g>
-              <circle class="demo-route__node" cx="102" cy="186" r="5"/><circle class="demo-route__node" cx="330" cy="161" r="5"/><circle class="demo-route__node" cx="558" cy="154" r="5"/>
+        <div class="hero-art" aria-label="Illustrated logistics workflow connecting dispatch, maintenance and billing">
+          <div class="hero-art__header"><span class="mono-tag">FIELDNOTE_001</span><span class="live-label"><i></i> WORKFLOW VIEW</span></div>
+          <div class="workflow" id="heroWorkflow">
+            <svg class="workflow__wires" viewBox="0 0 600 430" role="img" aria-labelledby="flow-title flow-desc" preserveAspectRatio="none">
+              <title id="flow-title">Three connected logistics workflows</title><desc id="flow-desc">A load record travels through dispatch, maintenance status, and billing reconciliation. Data hand-offs connect the teams.</desc>
+              <path class="wire wire--base" d="M116 106 C240 106 218 213 302 213 S372 106 484 106 M116 106 C240 106 220 320 302 320 S371 213 484 213 M116 320 C238 320 222 213 302 213 S378 320 484 320"/>
+              <path class="wire wire--active" d="M116 106 C240 106 218 213 302 213 S372 106 484 106 M116 106 C240 106 220 320 302 320 S371 213 484 213 M116 320 C238 320 222 213 302 213 S378 320 484 320"/>
+              <circle class="wire-pulse" r="6"><animateMotion dur="7s" repeatCount="indefinite" path="M116 106 C240 106 218 213 302 213 S372 106 484 106 M116 106 C240 106 220 320 302 320 S371 213 484 213 M116 320 C238 320 222 213 302 213 S378 320 484 320"/></circle>
             </svg>
-            <div class="demo-cards" aria-hidden="true">
-              <article class="demo-card demo-card--dispatch" data-demo-stop="0"><span class="demo-card__top"><b>01</b><i>↗</i></span><span class="demo-card__label">DISPATCH</span><strong>Load assigned</strong><span class="demo-card__status"><i></i> READY</span></article>
-              <article class="demo-card demo-card--maintenance" data-demo-stop="1"><span class="demo-card__top"><b>02</b><i>⌁</i></span><span class="demo-card__label">MAINTENANCE</span><strong>Asset checked</strong><span class="demo-card__status"><i></i> CLEAR</span></article>
-              <article class="demo-card demo-card--billing" data-demo-stop="2"><span class="demo-card__top"><b>03</b><i>≋</i></span><span class="demo-card__label">BILLING</span><strong>Rate matched</strong><span class="demo-card__status"><i></i> RECONCILED</span></article>
-            </div>
-            <div class="demo-parcel" aria-hidden="true"><span>LOAD<br>001</span><i></i></div>
-            <span class="demo-scene__caption">ONE RECORD <b>→</b> EVERY HAND-OFF</span>
+            <div class="flow-node flow-node--dispatch"><span class="flow-node__index">01</span><span class="flow-node__symbol">↗</span><span class="flow-node__name">Dispatch</span><small>Load assigned</small></div>
+            <div class="flow-node flow-node--maint"><span class="flow-node__index">02</span><span class="flow-node__symbol">⌁</span><span class="flow-node__name">Maintenance</span><small>Asset status</small></div>
+            <div class="flow-node flow-node--billing"><span class="flow-node__index">03</span><span class="flow-node__symbol">≋</span><span class="flow-node__name">Billing</span><small>Rate matched</small></div>
+            <div class="flow-core"><span class="flow-core__ring"></span><span class="flow-core__spark">✳</span><span>ONE<br>LOAD</span></div>
+            <span class="wire-label wire-label--a">rate con → load</span><span class="wire-label wire-label--b">asset status</span><span class="wire-label wire-label--c">POD → invoice</span>
           </div>
-          <div class="hero-art__footer demo-controls">
-            <div class="demo-outcome"><span class="demo-outcome__title">ONE LOAD. NO RE-KEYS.</span><span class="demo-outcome__sub">Captured once. Shared everywhere.</span></div>
-            <div class="demo-control-group"><button class="demo-control demo-play" id="demoPlay" type="button" aria-label="Pause workflow animation" aria-pressed="true"><span class="demo-play__icon" aria-hidden="true">Ⅱ</span><span class="demo-play__label">Pause</span></button><button class="demo-control demo-replay" id="demoReplay" type="button" aria-label="Replay workflow animation">↺ <span>Replay</span></button></div>
-          </div>
-        </section>
+          <div class="hero-art__footer"><span>HAND-OFFS, MADE VISIBLE.</span><span class="mono-tag">LIVE SYSTEM MAP <b>↗</b></span></div>
         </div>
       </div>
       <div class="hero__ticker" aria-hidden="true"><div class="ticker-track"><span>DISPATCH</span><i>✳</i><span>MAINTENANCE</span><i>✳</i><span>BILLING</span><i>✳</i><span>DISPATCH</span><i>✳</i><span>MAINTENANCE</span><i>✳</i><span>BILLING</span><i>✳</i></div></div>

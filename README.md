@@ -1,6 +1,6 @@
 # Chibueze Kingsley — Kiyon Solutions
 
-Single-page frontend landing page for Kiyon Solutions. The experimental founder-led design uses Kiyon’s cream / soil / forest foundations with electric lime, a custom logistics workflow graphic, and a draggable, playable 3D-style logistics workflow scene that starts in the hero and docks visibly at the edge while visitors explore the rest of the page.
+Single-page frontend landing page for Kiyon Solutions. The experimental founder-led design uses Kiyon’s cream / soil / forest foundations with electric lime, a custom logistics workflow graphic, and a projected 3D route-and-document field that moves with scroll behind translucent section panels.
 
 **Journey:** Offer → all public GitHub projects → operational workflows → method → founder story → free AI readiness scorecard → contact.
 
