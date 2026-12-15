@@ -42,6 +42,50 @@
     leakCards.forEach(function (card) { leakObserver.observe(card); });
   }
 
+  // The page behaves like a sequence of app screens: a persistent progress line, active nav state,
+  // and ambient section fields that shift with scroll position.
+  var ambientSections = Array.prototype.slice.call(document.querySelectorAll('.ambient-section'));
+  var progressFill = document.getElementById('progressFill');
+  var scrollFrame = false;
+  function updateScrollScene() {
+    scrollFrame = false;
+    var doc = document.documentElement;
+    var range = doc.scrollHeight - doc.clientHeight;
+    if (progressFill) progressFill.style.transform = 'scaleX(' + (range > 0 ? Math.min(1, Math.max(0, doc.scrollTop / range)) : 0) + ')';
+    if (prefersReducedMotion) return;
+    var viewport = window.innerHeight || 800;
+    ambientSections.forEach(function (section) {
+      var rect = section.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > viewport) return;
+      var progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport + rect.height)));
+      section.style.setProperty('--ambient-shift', ((progress - 0.5) * 34).toFixed(1) + '%');
+    });
+  }
+  function requestScrollScene() {
+    if (scrollFrame) return;
+    scrollFrame = true;
+    window.requestAnimationFrame(updateScrollScene);
+  }
+  window.addEventListener('scroll', requestScrollScene, { passive: true });
+  window.addEventListener('resize', requestScrollScene);
+  requestScrollScene();
+  if ('IntersectionObserver' in window && ambientSections.length) {
+    var screenObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        ambientSections.forEach(function (section) { section.classList.toggle('screen-active', section === entry.target); });
+        var currentId = entry.target.id;
+        document.querySelectorAll('.topnav a[href^="#"]').forEach(function (link) {
+          var active = currentId && link.getAttribute('href') === '#' + currentId;
+          link.classList.toggle('is-active', Boolean(active));
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { threshold: 0.01, rootMargin: '-42% 0px -48% 0px' });
+    ambientSections.forEach(function (section) { screenObserver.observe(section); });
+  }
+
   // Render every public repository from the user's GitHub account; cache a short list for API failures.
   var projectBoard = document.getElementById('ghRail');
   var githubStatus = document.getElementById('ghStatus');
@@ -177,12 +221,6 @@
     var formObserver = new MutationObserver(function () {
       var success = form.querySelector('.formkit-alert-success, [data-element="success"]');
       if (success && success.textContent.trim()) {
-        var sourceMessage = success.textContent.trim();
-        var popupMessage = document.getElementById('successMessage');
-        // If Kit still requests a confirmation email, do not imply the address is fully subscribed.
-        if (popupMessage && /confirm your subscription|confirm your email/i.test(sourceMessage)) {
-          popupMessage.textContent = 'Your email was received. Kit’s current form settings still require an email confirmation; that setting must be turned off in Kit to finish signup without a confirmation email.';
-        }
         openSuccessPopup();
       }
     });

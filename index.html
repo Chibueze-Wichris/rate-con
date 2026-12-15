@@ -19,17 +19,19 @@
     <nav class="topnav" aria-label="Main navigation">
       <a href="#work">Work <span>01</span></a>
       <a href="#systems">Systems <span>02</span></a>
-      <a href="#scorecard">Free scorecard <span>03</span></a>
+      <a href="#founder">Founder <span>03</span></a>
+      <a href="#scorecard">Free scorecard <span>04</span></a>
     </nav>
     <a class="topbar__cta" href="mailto:chibueze.onyekpere@gmail.com?subject=Logistics%20AI%20conversation">Start a conversation <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    <div class="scroll-progress" aria-hidden="true"><span id="progressFill"></span></div>
   </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-    <a href="#work">Work <span>01</span></a><a href="#systems">Systems <span>02</span></a><a href="#scorecard">Free scorecard <span>03</span></a><a href="mailto:chibueze.onyekpere@gmail.com?subject=Logistics%20AI%20conversation">Start a conversation ↗</a>
+    <a href="#work">Work <span>01</span></a><a href="#systems">Systems <span>02</span></a><a href="#founder">Founder <span>03</span></a><a href="#scorecard">Free scorecard <span>04</span></a><a href="mailto:chibueze.onyekpere@gmail.com?subject=Logistics%20AI%20conversation">Start a conversation ↗</a>
   </nav>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero ambient-section" id="top" aria-labelledby="hero-title">
       <div class="hero__grain" aria-hidden="true"></div>
       <div class="hero__inner">
         <div class="hero__copy">
@@ -61,7 +63,7 @@
       <a class="hero__scroll" href="#work"><span>SCROLL TO EXPLORE</span><b>↓</b></a>
     </section>
 
-    <section class="work section-pad" id="work" aria-labelledby="work-title">
+    <section class="work section-pad ambient-section" id="work" aria-labelledby="work-title">
       <div class="section-heading reveal">
         <p class="section-index"><span>01</span> OPEN BUILD LOG</p>
         <h2 id="work-title">Proof lives in<br><em>the work.</em></h2>
@@ -71,7 +73,7 @@
       <div class="work__bottom"><a class="text-link text-link--dark" href="https://github.com/Chibueze-Wichris" target="_blank" rel="noopener">All repositories on GitHub <span aria-hidden="true">↗</span></a><span class="mono-tag">PUBLIC WORK / NO VAPORWARE</span></div>
     </section>
 
-    <section class="systems section-pad" id="systems" aria-labelledby="systems-title">
+    <section class="systems section-pad ambient-section" id="systems" aria-labelledby="systems-title">
       <div class="systems__intro reveal"><p class="section-index"><span>02</span> THE OPERATIONAL REALITY</p><h2 id="systems-title">A workflow breaks<br>at the <em>handoff.</em></h2><p>Three places where good people lose time because information stops moving. The fix starts with a clear baseline — not another dashboard.</p></div>
       <div class="leak-list">
         <article class="leak-card leak-card--dispatch reveal" data-leak="dispatch">
@@ -93,7 +95,7 @@
       <p class="systems__note reveal"><span class="note-mark">*</span> These are workflow patterns to investigate, not claimed client results. Your baseline starts with your own operation.</p>
     </section>
 
-    <section class="method section-pad" aria-labelledby="method-title">
+    <section class="method section-pad ambient-section" aria-labelledby="method-title">
       <div class="method__heading reveal"><p class="section-index"><span>03</span> HOW I WORK</p><h2 id="method-title">Measure first.<br><em>Then make it better.</em></h2></div>
       <div class="method-steps">
         <article class="method-step reveal"><span class="method-step__num">01</span><div><h3>Find the friction.</h3><p>Choose one team and one repeated workflow. Follow the hand-offs and record what actually happens before proposing a tool.</p></div><span class="method-step__mark">↘</span></article>
@@ -104,21 +106,44 @@
       <div class="method__aside reveal"><span class="aside-star">✳</span><p>AI won’t fix driver turnover, bad source data, or a process nobody owns. If that’s the real blocker, start there.</p></div>
     </section>
 
-    <section class="scorecard section-pad" id="scorecard" aria-labelledby="scorecard-title">
-      <div class="scorecard__top reveal"><p class="section-index"><span>04</span> FREE FIELD TOOL</p><span class="scorecard__badge"><i></i> NO SALES DECK REQUIRED</span></div>
+    <section class="founder section-pad ambient-section" id="founder" aria-labelledby="founder-title">
+      <div class="founder__head reveal"><p class="section-index"><span>04</span> THE FOUNDER / THE METHOD</p><p class="founder__signal">Operator-first.<br><em>Document-led.</em></p></div>
+      <div class="founder__layout">
+        <figure class="founder__portrait reveal">
+          <img src="assets/chibueze-kingsley.jpg" alt="Portrait of Chibueze Kingsley, founder of Kiyon Solutions" width="1024" height="1024" loading="lazy" decoding="async">
+          <figcaption><span>CHIBUEZE KINGSLEY</span><span>FOUNDER / KIYON SOLUTIONS</span></figcaption>
+          <span class="founder__portrait-index" aria-hidden="true">CK—01</span>
+        </figure>
+        <div class="founder__story">
+          <p class="founder__eyebrow reveal">Built for teams running on phones, spreadsheets, and paper.</p>
+          <h2 id="founder-title" class="reveal">I build enterprise AI software that captures a detail <em>once</em> — then gets it where it needs to go.</h2>
+          <p class="founder__body reveal">In paper-heavy operations, the same detail gets typed again and again: a delivery note, a carrier invoice, a dispatch job. Each retype costs time and creates another chance for error. I build software that captures it once and passes it to every place that needs it.</p>
+          <div class="founder__practice reveal"><p class="founder__practice-label">BEFORE THE CODE, I FOLLOW THE DOCUMENT.</p><p>I trace one real page from the person who creates it to the person who files it, note who touches each step, and write the software’s job in one sentence based on what that document shows.</p></div>
+          <div class="founder__details">
+            <article class="founder-detail reveal"><span>01 / BUILD</span><p>Build, test, and keep a log of what broke and what changed.</p></article>
+            <article class="founder-detail reveal"><span>02 / DATA</span><p>Flag data problems first. Automation repeats bad data faster, so I put in writing what the software will not fix.</p></article>
+            <article class="founder-detail reveal"><span>03 / AUDIT</span><p>When a workflow needs mapping before a build, I run a fixed-scope audit.</p></article>
+          </div>
+          <div class="founder__footer reveal"><p>I build for operators in the US and UK, with freight and wholesale distribution as my main focus. Every Wednesday on Substack, I publish the method one step at a time — with the working shown.</p><a href="mailto:chibueze.onyekpere@gmail.com?subject=Workflow%20audit%20or%20software%20build" class="text-link text-link--dark">Tell me about your workflow <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scorecard section-pad ambient-section" id="scorecard" aria-labelledby="scorecard-title">
+      <div class="scorecard__top reveal"><p class="section-index"><span>05</span> FREE FIELD TOOL</p><span class="scorecard__badge"><i></i> NO SALES DECK REQUIRED</span></div>
       <div class="scorecard__layout">
         <div class="scorecard__copy reveal"><p class="scorecard__overline">A better first question than “Should we use AI?”</p><h2 id="scorecard-title">Is this workflow<br><em>ready for AI?</em></h2><p class="scorecard__lede">A practical readiness scorecard for one logistics workflow. Check whether the process is owned, the inputs are usable, and the hand-offs are clear — before you automate the wrong thing.</p><ul class="scorecard__checks"><li><span>✓</span> Workflow ownership</li><li><span>✓</span> Data and hand-off readiness</li><li><span>✓</span> A measurable baseline</li></ul></div>
         <div class="scorecard-panel reveal"><div class="scorecard-panel__head"><span class="mono-tag">FIELD TOOL / V1</span><span class="panel-spark">✳</span></div><div class="scorecard-panel__preview" aria-hidden="true"><div class="scoreline"><span>PROCESS OWNER</span><i><b style="--fill:72%"></b></i><span>CHECK</span></div><div class="scoreline"><span>INPUT QUALITY</span><i><b style="--fill:48%"></b></i><span>CHECK</span></div><div class="scoreline"><span>BASELINE</span><i><b style="--fill:34%"></b></i><span>CHECK</span></div><div class="scorecard-panel__seal">BEFORE<br>YOU BUILD</div></div><p class="scorecard-panel__caption">A simple starting point for one team, one workflow, one honest baseline.</p><div class="lead-form kit-form-wrap" id="kitScorecardForm"><p class="kit-form-label">Send me the free scorecard</p><script async data-uid="16051170d4" src="https://chibueze-consultants-ai-playbook.kit.com/16051170d4/index.js"></script><p class="lead-form__fine">Delivered by email. No spam. Unsubscribe whenever you like.</p></div></div>
       </div>
     </section>
 
-    <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
-      <div class="contact__inner reveal"><p class="section-index"><span>05</span> NEXT STEP</p><h2 id="contact-title">Let’s find the<br><em>stuck hand-off.</em></h2><p>Tell me where work gets repeated, delayed, or disputed. We’ll start with the workflow and the baseline — then decide if software is the right next move.</p><a class="button button--lime" href="mailto:chibueze.onyekpere@gmail.com?subject=Let%E2%80%99s%20map%20a%20logistics%20workflow">Talk through a workflow <span aria-hidden="true">↗</span></a><span class="contact__scribble" aria-hidden="true">NO DECK.<br>JUST THE WORK.</span></div>
+    <section class="contact section-pad ambient-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner reveal"><p class="section-index"><span>06</span> NEXT STEP</p><h2 id="contact-title">Let’s find the<br><em>stuck hand-off.</em></h2><p>Tell me where work gets repeated, delayed, or disputed. We’ll start with the workflow and the baseline — then decide if software is the right next move.</p><a class="button button--lime" href="mailto:chibueze.onyekpere@gmail.com?subject=Let%E2%80%99s%20map%20a%20logistics%20workflow">Talk through a workflow <span aria-hidden="true">↗</span></a><span class="contact__scribble" aria-hidden="true">NO DECK.<br>JUST THE WORK.</span></div>
       <div class="contact__grid" aria-hidden="true"></div>
     </section>
   </main>
 
-  <footer class="footer"><a class="brand brand--footer" href="#top"><span class="brand__glyph">K<span>.</span></span><span class="brand__name">KIYON<span> / </span>CHIBUEZE KINGSLEY</span></a><p>Building AI software for logistics operations.</p><div class="footer__links"><a href="https://github.com/Chibueze-Wichris" target="_blank" rel="noopener">GitHub ↗</a><a href="mailto:chibueze.onyekpere@gmail.com">Email ↗</a><a href="#top">Back to top ↑</a></div><small>© <span id="year">2026</span> Chibueze Kingsley · Kiyon Solutions</small><small class="footer__privacy">Email addresses submitted for the scorecard are processed by ConvertKit for delivery and any newsletter subscription you choose. No client, driver, or load data appears here.</small></footer>
+  <footer class="footer ambient-section"><a class="brand brand--footer" href="#top"><span class="brand__glyph">K<span>.</span></span><span class="brand__name">KIYON<span> / </span>CHIBUEZE KINGSLEY</span></a><p>Building AI software for logistics operations.</p><div class="footer__links"><a href="https://github.com/Chibueze-Wichris" target="_blank" rel="noopener">GitHub ↗</a><a href="mailto:chibueze.onyekpere@gmail.com">Email ↗</a><a href="#top">Back to top ↑</a></div><small>© <span id="year">2026</span> Chibueze Kingsley · Kiyon Solutions</small><small class="footer__privacy">Email addresses submitted for the scorecard are processed by Kit to deliver your requested resource. No client, driver, or load data appears here.</small></footer>
 
   <div class="popup success-popup" id="successPopup" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-describedby="successMessage" hidden>
     <button class="popup__scrim" type="button" data-success-close aria-label="Close confirmation"></button>
