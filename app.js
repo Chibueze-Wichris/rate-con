@@ -1,9 +1,7 @@
-/* Kiyon Solutions — interactive frontend only; ConvertKit ID is configured below. */
+/* Kiyon Solutions — frontend-only interactions. ConvertKit embed handles form submission. */
 (function () {
   'use strict';
 
-  var CONVERTKIT_FORM_ID = 'YOUR_CONVERTKIT_FORM_ID';
-  var CONVERTKIT_ENDPOINT = 'https://app.convertkit.com/forms/' + CONVERTKIT_FORM_ID + '/subscriptions';
   var GITHUB_USER = 'Chibueze-Wichris';
   var GITHUB_API = 'https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=updated';
   var FALLBACK_REPOS = [
@@ -13,13 +11,6 @@
     { name: 'Contract-Soup', html_url: 'https://github.com/Chibueze-Wichris/Contract-Soup', description: 'Open the repository to explore the latest build.', language: 'TypeScript', stargazers_count: 0, updated_at: null }
   ];
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var popup = document.getElementById('popup');
-  var popupWasShown = false;
-  var popupDismissed = false;
-  try {
-    popupDismissed = sessionStorage.getItem('kiyon-scorecard-dismissed') === '1';
-    popupWasShown = sessionStorage.getItem('kiyon-scorecard-sent') === '1';
-  } catch (error) {}
 
   // Reveal sections as they enter the reading column; reduced-motion users see all content immediately.
   var revealNodes = document.querySelectorAll('.reveal');
@@ -37,7 +28,7 @@
     revealNodes.forEach(function (node) { revealObserver.observe(node); });
   }
 
-  // Scroll-linked operational story: each leak becomes the active hand-off as it reaches the reader.
+  // Scroll-linked operational story: each leak becomes active as it reaches the reading column.
   var leakCards = document.querySelectorAll('[data-leak]');
   var systemsSection = document.querySelector('.systems');
   if ('IntersectionObserver' in window && leakCards.length) {
@@ -51,7 +42,7 @@
     leakCards.forEach(function (card) { leakObserver.observe(card); });
   }
 
-  // Render every public repository from the user's GitHub account. Fallback cards remain linkable offline.
+  // Render every public repository from the user's GitHub account; cache a short list for API failures.
   var projectBoard = document.getElementById('ghRail');
   var githubStatus = document.getElementById('ghStatus');
   function formatDate(date) {
@@ -69,7 +60,6 @@
     var metadata = document.createElement('span');
     metadata.textContent = repo.fork ? 'FORK' : 'PUBLIC REPOSITORY';
     top.append(number, metadata);
-
     var title = document.createElement('h3');
     var titleLink = document.createElement('a');
     titleLink.href = repo.html_url;
@@ -77,11 +67,9 @@
     titleLink.rel = 'noopener noreferrer';
     titleLink.textContent = repo.name;
     title.appendChild(titleLink);
-
     var description = document.createElement('p');
     description.className = 'project-card__desc';
     description.textContent = (repo.description || '').trim() || 'Open the repository to explore the latest build.';
-
     var bottom = document.createElement('div');
     bottom.className = 'project-card__bottom';
     var tags = document.createElement('div');
@@ -140,82 +128,81 @@
     return nextPage();
   }
   if (projectBoard) {
-    fetchAllPublicRepos()
-      .then(function (data) {
-        if (!data.length) throw new Error('No public repositories returned');
-        data.sort(function (a, b) { return new Date(b.updated_at || 0) - new Date(a.updated_at || 0); });
-        renderProjects(data, true);
-      })
-      .catch(function () { renderProjects(FALLBACK_REPOS, false); });
+    fetchAllPublicRepos().then(function (repos) {
+      if (!repos.length) throw new Error('No public repositories returned');
+      repos.sort(function (a, b) { return new Date(b.updated_at || 0) - new Date(a.updated_at || 0); });
+      renderProjects(repos, true);
+    }).catch(function () { renderProjects(FALLBACK_REPOS, false); });
   }
 
-  function setFormStatus(form, message, success) {
-    var status = form.querySelector('.lead-form__status');
-    if (!status) return;
-    status.textContent = message;
-    status.classList.toggle('is-ok', Boolean(success));
-    status.classList.toggle('is-err', !success);
-  }
-  function handleLeadForm(form) {
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var input = form.querySelector('input[name="email"]');
-      var email = input ? input.value.trim() : '';
-      var button = form.querySelector('button[type="submit"]');
-      if (!input || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setFormStatus(form, 'Enter a valid email address to receive the scorecard.', false);
-        if (input) input.focus();
-        return;
-      }
-      if (CONVERTKIT_FORM_ID === 'YOUR_CONVERTKIT_FORM_ID') {
-        setFormStatus(form, 'Signup is not active yet: add your ConvertKit form ID to app.js. Your email has not been sent.', false);
-        return;
-      }
-      if (button) button.disabled = true;
-      fetch(CONVERTKIT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body: new URLSearchParams({ email: email })
-      }).then(function (response) {
-        if (!response.ok) throw new Error('ConvertKit returned ' + response.status);
-        setFormStatus(form, 'You’re on the list — check your inbox for the scorecard.', true);
-        form.reset();
-        if (button) button.disabled = false;
-        try { sessionStorage.setItem('kiyon-scorecard-sent', '1'); } catch (error) {}
-        closePopup(false);
-      }).catch(function () {
-        setFormStatus(form, 'Could not reach ConvertKit. Please try again or email hello@kiyonsolutions.com.', false);
-        if (button) button.disabled = false;
-      });
-    });
-  }
-  document.querySelectorAll('[data-convertkit-form]').forEach(handleLeadForm);
-
-  function openPopup() {
-    if (!popup || popupWasShown || popupDismissed || !popup.hidden) return;
-    popupWasShown = true;
-    popup.hidden = false;
+  // Kit's JavaScript embed submits inline and handles server responses without navigating away.
+  // Observe the embed's generated form, tune its copy to this scorecard, and show the requested success popup.
+  var successPopup = document.getElementById('successPopup');
+  var successWasShown = false;
+  var lastFocus = null;
+  var watchedKitForms = new WeakSet();
+  function openSuccessPopup() {
+    if (!successPopup || successWasShown || !successPopup.hidden) return;
+    successWasShown = true;
+    lastFocus = document.activeElement;
+    successPopup.hidden = false;
     document.body.style.overflow = 'hidden';
-    var input = popup.querySelector('input[name="email"]');
-    if (input) window.setTimeout(function () { input.focus(); }, 30);
+    var closeButton = successPopup.querySelector('[data-success-close]');
+    if (closeButton) window.setTimeout(function () { closeButton.focus(); }, 20);
   }
-  function closePopup(markDismissed) {
-    if (!popup || popup.hidden) return;
-    popup.hidden = true;
+  function closeSuccessPopup() {
+    if (!successPopup || successPopup.hidden) return;
+    successPopup.hidden = true;
     document.body.style.overflow = '';
-    if (markDismissed !== false) {
-      popupDismissed = true;
-      try { sessionStorage.setItem('kiyon-scorecard-dismissed', '1'); } catch (error) {}
-    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
-  if (popup) {
-    popup.querySelectorAll('[data-popup-close]').forEach(function (button) {
-      button.addEventListener('click', function () { closePopup(true); });
+  function customizeKitForm(form) {
+    if (watchedKitForms.has(form)) return;
+    watchedKitForms.add(form);
+    var emailInput = form.querySelector('input[name="email_address"], input[type="email"], input[type="text"]');
+    if (emailInput) {
+      emailInput.type = 'email';
+      emailInput.placeholder = 'Work email';
+      emailInput.setAttribute('aria-label', 'Work email');
+      emailInput.setAttribute('autocomplete', 'email');
+      emailInput.required = true;
+    }
+    var heading = form.querySelector('.formkit-header h2');
+    if (heading) heading.textContent = 'Get the free AI readiness scorecard';
+    var submitLabel = form.querySelector('.formkit-submit span');
+    if (submitLabel) submitLabel.textContent = 'Get my scorecard';
+    var disclaimer = form.querySelector('.formkit-disclaimer');
+    if (disclaimer) disclaimer.textContent = 'No spam. Unsubscribe whenever you like.';
+
+    var formObserver = new MutationObserver(function () {
+      var success = form.querySelector('.formkit-alert-success, [data-element="success"]');
+      if (success && success.textContent.trim()) {
+        var sourceMessage = success.textContent.trim();
+        var popupMessage = document.getElementById('successMessage');
+        // If Kit still requests a confirmation email, do not imply the address is fully subscribed.
+        if (popupMessage && /confirm your subscription|confirm your email/i.test(sourceMessage)) {
+          popupMessage.textContent = 'Your email was received. Kit’s current form settings still require an email confirmation; that setting must be turned off in Kit to finish signup without a confirmation email.';
+        }
+        openSuccessPopup();
+      }
+    });
+    formObserver.observe(form, { childList: true, characterData: true, subtree: true, attributes: true });
+  }
+  function scanKitForms() {
+    document.querySelectorAll('.formkit-form[data-uid="16051170d4"]').forEach(customizeKitForm);
+  }
+  scanKitForms();
+  var kitObserver = new MutationObserver(scanKitForms);
+  kitObserver.observe(document.documentElement, { childList: true, subtree: true });
+
+  if (successPopup) {
+    successPopup.querySelectorAll('[data-success-close]').forEach(function (button) {
+      button.addEventListener('click', closeSuccessPopup);
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !popup.hidden) closePopup(true);
-      if (event.key === 'Tab' && !popup.hidden) {
-        var focusables = popup.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])');
+      if (event.key === 'Escape' && !successPopup.hidden) closeSuccessPopup();
+      if (event.key === 'Tab' && !successPopup.hidden) {
+        var focusables = successPopup.querySelectorAll('button:not([disabled]),a[href]');
         if (!focusables.length) return;
         var first = focusables[0];
         var last = focusables[focusables.length - 1];
@@ -223,22 +210,6 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     });
-    if (!popupDismissed && !popupWasShown) {
-      window.setTimeout(openPopup, 32000);
-      var scrollTriggered = false;
-      window.addEventListener('scroll', function () {
-        if (scrollTriggered) return;
-        var root = document.documentElement;
-        var range = root.scrollHeight - root.clientHeight;
-        if (range > 0 && root.scrollTop / range > 0.55) {
-          scrollTriggered = true;
-          openPopup();
-        }
-      }, { passive: true });
-      document.addEventListener('mouseout', function (event) {
-        if (event.clientY <= 0 && !event.relatedTarget) openPopup();
-      });
-    }
   }
 
   var menuButton = document.querySelector('.menu-toggle');
